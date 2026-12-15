@@ -1,0 +1,8 @@
+{
+  "name": "senior-fde",
+  "version": "1.0.0",
+  "description": "Senior Forward Deployed Engineer spec-to-MVP methodology with deterministic traceability gates and wave planning.",
+  "skills": "./skills"
+,
+  "author": {"name": "Harry Patria", "url": "https://www.patriaco.co.uk"}
+}

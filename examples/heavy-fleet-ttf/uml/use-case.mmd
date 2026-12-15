@@ -1,0 +1,7 @@
+flowchart LR
+  Telematics["Field Telematics Gateway (CAN-Bus)"] --> UC1(["REQ-02: Stream Vibration & Oil Temp"])
+  Engineer["Fleet Reliability Engineer"] --> UC2(["REQ-01: Inspect Kaplan-Meier Curves"])
+  UC1 -.->|evaluates against| UC2
+  UC1 --> UC3(["REQ-03: Depot Stock & Deduplication Gate"])
+  Planner["Maintenance & Parts Planner"] --> UC4(["REQ-04: Monitor Fleet & Close Orders"])
+  UC3 --> ERP["Enterprise ERP / CMMS (15 req/min)"]

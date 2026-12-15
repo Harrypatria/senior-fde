@@ -1,0 +1,35 @@
+erDiagram
+  HEAVY_ASSET ||--o{ WORK_ORDER : triggers
+  HEAVY_ASSET ||--o{ AUDIT_LOG : records
+  COMPONENT_HISTORY }o--|| HEAVY_ASSET : calibrates_regime
+  HEAVY_ASSET {
+    string asset_id PK
+    string sector
+    string asset_name
+    float engine_hours
+    string spare_part_code
+    int spare_qty
+    string health_status
+  }
+  COMPONENT_HISTORY {
+    int id PK
+    string regime
+    float duration_hours
+    int event_observed
+  }
+  WORK_ORDER {
+    string id PK
+    string asset_id FK
+    string idempotency_key UK
+    string priority
+    string status
+    string erp_wo_number
+    int attempts
+  }
+  AUDIT_LOG {
+    int id PK
+    string asset_id
+    string decision
+    string detail
+    datetime created_at
+  }

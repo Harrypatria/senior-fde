@@ -1,0 +1,35 @@
+sequenceDiagram
+  autonumber
+  actor OT as Field Telematics Gateway
+  participant API as PdM Survival Service
+  participant KM as Kaplan-Meier Engine
+  participant Gate as ERP Governance Gate
+  participant Worker as Rate-Limit Worker
+  participant ERP as Enterprise ERP / CMMS
+  OT->>API: POST /api/v1/telemetry (vibration, oil_temp, load_pct, engine_hours)
+  alt load_factor_pct < 15 (Cold Idle / Warmup)
+    API-->>OT: 202 Accepted (IGNORED_IDLE)
+  else Active Field Load
+    API->>KM: Select regime (SEVERE_DUTY if vib > 4.5 or temp > 82) & compute RUL
+    KM-->>API: survival_prob S(t), median_ttf, rul_hours
+    alt rul_hours >= 240 (Above 10-day spare-part lead time)
+      API-->>OT: 202 Accepted (HEALTHY_MONITORING)
+    else rul_hours < 240 (Maintenance Window Triggered)
+      API->>Gate: Check open WorkOrder & depot spare_qty
+      alt Duplicate Open WorkOrder Exists
+        Gate-->>API: SUPPRESSED_DUPLICATE
+        API-->>OT: 202 Accepted (SUPPRESSED_DUPLICATE)
+      else No Open WorkOrder
+        Gate-->>API: Enqueue QUEUED WorkOrder with idempotency_key
+        API-->>OT: 202 Accepted (WORK_ORDER_QUEUED)
+      end
+    end
+  end
+  loop Every 5.0s (Max 12 req/min, Circuit Breaker <= 3 retries)
+    Worker->>ERP: POST /mock-erp/work-orders (Idempotency-Key)
+    alt 201 Created
+      Worker->>Gate: Mark DISPATCHED & save erp_wo_number
+    else 429 Rate Limit
+      Worker->>Gate: Backoff & increment attempts
+    end
+  end

@@ -1,0 +1,27 @@
+name: Validate senior-fde skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Link skills
+        run: bash setup.sh
+      - name: Check SKILL.md presence
+        run: |
+          set -e
+          for d in skills/*/; do
+            test -f "${d}SKILL.md" || { echo "Missing SKILL.md in $d"; exit 1; }
+          done
+      - name: Spec gate on showcase
+        run: |
+          cp -r examples/heavy-fleet-ttf docs
+          python3 skills/senior-fde-mvp/scripts/validate_spec.py
+          rm -rf docs

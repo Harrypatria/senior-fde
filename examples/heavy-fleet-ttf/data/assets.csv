@@ -1,0 +1,5 @@
+asset_id,sector,asset_name,engine_hours,spare_part_code,spare_qty
+MIN-HT-01,MINING,Ultra-class Haul Truck Final Drive,3800.0,FD-KIT-HT,2
+AGR-HV-02,AGRICULTURE,Combine Harvester Rotor Drive,2100.0,RD-KIT-HV,1
+OG-PMP-03,OIL_GAS,Wellhead Injection Pump,4550.0,TP-KIT-PMP,0
+CON-EX-04,CONSTRUCTION,Hydraulic Crawler Excavator,3200.0,HP-KIT-EX,3

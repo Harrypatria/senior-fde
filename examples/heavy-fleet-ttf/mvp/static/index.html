@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heavy Fleet PdM — Reliability Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto p-6 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Multi-Sector Heavy Fleet PdM</h1>
+        <p class="text-slate-400 text-sm">Kaplan-Meier TTF · Governed ERP · Senior FDE MVP</p>
+      </div>
+      <div class="flex gap-2 flex-wrap" id="filters"></div>
+    </header>
+
+    <section class="grid md:grid-cols-2 gap-4">
+      <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+        <h2 class="font-semibold mb-2">Survival Curves S(t)</h2>
+        <svg id="km-chart" viewBox="0 0 400 220" class="w-full h-56 bg-slate-950 rounded"></svg>
+        <div class="flex gap-4 text-xs mt-2 text-slate-400">
+          <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> STANDARD_DUTY</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-400 inline-block"></span> SEVERE_DUTY</span>
+        </div>
+      </div>
+      <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+        <h2 class="font-semibold mb-2">Fleet Assets</h2>
+        <div id="assets" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <section class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="font-semibold">Governance Audit Trail</h2>
+        <button onclick="refresh()" class="text-xs px-3 py-1 rounded bg-slate-800 hover:bg-slate-700">Refresh</button>
+      </div>
+      <div id="audit" class="font-mono text-xs space-y-1 max-h-48 overflow-auto text-slate-300"></div>
+    </section>
+  </div>
+
+  <script>
+    const SECTORS = ["ALL", "MINING", "AGRICULTURE", "OIL_GAS", "CONSTRUCTION"];
+    let activeSector = "ALL";
+    let curves = {};
+
+    function filterBtn(s) {
+      const active = s === activeSector ? "bg-indigo-600" : "bg-slate-800 hover:bg-slate-700";
+      return `<button onclick="setSector('${s}')" class="text-xs px-3 py-1 rounded ${active}">${s}</button>`;
+    }
+
+    function setSector(s) {
+      activeSector = s;
+      document.getElementById("filters").innerHTML = SECTORS.map(filterBtn).join("");
+      renderAssets();
+    }
+
+    function drawCurves() {
+      const svg = document.getElementById("km-chart");
+      svg.innerHTML = "";
+      const W = 400, H = 220, pad = 30;
+      const maxT = Math.max(
+        ...(curves.STANDARD_DUTY?.times || [1]),
+        ...(curves.SEVERE_DUTY?.times || [1]),
+        1
+      );
+      function x(t) { return pad + (t / maxT) * (W - 2 * pad); }
+      function y(s) { return H - pad - s * (H - 2 * pad); }
+
+      // axes
+      const axis = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      axis.setAttribute("d", `M${pad} ${pad} V${H - pad} H${W - pad}`);
+      axis.setAttribute("stroke", "#475569");
+      axis.setAttribute("fill", "none");
+      svg.appendChild(axis);
+
+      function stepPath(regime, color) {
+        const c = curves[regime];
+        if (!c || !c.times.length) return;
+        let d = `M${x(0)} ${y(1)}`;
+        let lastS = 1;
+        for (let i = 0; i < c.times.length; i++) {
+          d += ` H${x(c.times[i])} V${y(c.survival[i])}`;
+          lastS = c.survival[i];
+        }
+        d += ` H${x(maxT)}`;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", d);
+        p.setAttribute("stroke", color);
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke-width", "2");
+        svg.appendChild(p);
+      }
+      stepPath("STANDARD_DUTY", "#34d399");
+      stepPath("SEVERE_DUTY", "#fb7185");
+    }
+
+    async function simulate(assetId, severe) {
+      const payload = severe
+        ? { asset_id: assetId, engine_hours: 4120, vibration_rms_mms: 5.1, oil_temp_c: 84.5, load_factor_pct: 88 }
+        : { asset_id: assetId, engine_hours: 3000, vibration_rms_mms: 2.0, oil_temp_c: 70, load_factor_pct: 50 };
+      await fetch("/api/v1/telemetry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      await refresh();
+    }
+
+    async function replayBurst(assetId) {
+      for (let i = 0; i < 8; i++) {
+        await fetch("/api/v1/telemetry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            asset_id: assetId,
+            engine_hours: 4550,
+            vibration_rms_mms: 5.5,
+            oil_temp_c: 85,
+            load_factor_pct: 90,
+          }),
+        });
+      }
+      await refresh();
+    }
+
+    function renderAssets(data) {
+      const el = document.getElementById("assets");
+      if (!data) return;
+      const filtered = data.filter(a => activeSector === "ALL" || a.sector === activeSector);
+      el.innerHTML = filtered.map(a => `
+        <div class="flex flex-wrap items-center justify-between gap-2 border border-slate-800 rounded-lg p-2">
+          <div>
+            <div class="font-medium">${a.asset_id} <span class="text-slate-500">· ${a.sector}</span></div>
+            <div class="text-xs text-slate-400">${a.asset_name}</div>
+            <div class="text-xs mt-1">RUL <b>${a.rul_hours}h</b> · S(t)=${a.survival_prob} · spare=${a.spare_qty} · <span class="text-amber-300">${a.health_status}</span></div>
+          </div>
+          <div class="flex gap-1">
+            <button onclick="simulate('${a.asset_id}', true)" class="text-xs px-2 py-1 rounded bg-rose-700 hover:bg-rose-600">Severe Spike</button>
+            <button onclick="replayBurst('${a.asset_id}')" class="text-xs px-2 py-1 rounded bg-amber-700 hover:bg-amber-600">Replay Burst</button>
+          </div>
+        </div>
+      `).join("") || "<p class='text-slate-500'>No assets in this sector.</p>";
+    }
+
+    async function refresh() {
+      const [cRes, aRes, auditRes] = await Promise.all([
+        fetch("/api/v1/survival-curves"),
+        fetch("/api/v1/assets"),
+        fetch("/api/v1/audit?limit=20"),
+      ]);
+      curves = await cRes.json();
+      drawCurves();
+      const assets = await aRes.json();
+      window._assets = assets;
+      renderAssets(assets);
+      const audit = await auditRes.json();
+      document.getElementById("audit").innerHTML = audit.map(r =>
+        `<div><span class="text-slate-500">${r.created_at || ""}</span> [${r.decision}] ${r.asset_id || ""} — ${r.detail || ""}</div>`
+      ).join("") || "<div class='text-slate-500'>No audit events yet.</div>";
+    }
+
+    document.getElementById("filters").innerHTML = SECTORS.map(filterBtn).join("");
+    refresh();
+    setInterval(refresh, 8000);
+  </script>
+</body>
+</html>

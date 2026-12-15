@@ -1,0 +1,30 @@
+sequenceDiagram
+  autonumber
+  actor OPS as Store/DC Ops
+  participant API as Supply Risk Service
+  participant LT as Lead-Time Engine
+  participant Gate as Transfer Gate
+  participant Worker as Rate-Limit Worker
+  participant ERP as Enterprise ERP
+  OPS->>API: POST /api/v1/risk (on_hand, velocity, promo)
+  API->>LT: P50/P90 lead time for supplier lane
+  LT-->>API: lead percentiles
+  API->>API: dos_days = on_hand / (velocity * uplift)
+  alt dos_days >= promo_cover_days
+    API-->>OPS: 202 HEALTHY
+  else dos_days < promo_cover_days
+    API->>Gate: Check open TransferOrder
+    alt Duplicate exists
+      Gate-->>API: SUPPRESSED_DUPLICATE
+    else New
+      Gate-->>API: Enqueue QUEUED transfer
+    end
+  end
+  loop Every 4.0s (≤18 req/min, ≤3 retries)
+    Worker->>ERP: POST /mock-erp/transfer-orders
+    alt 201 Created
+      Worker->>Gate: Mark DISPATCHED
+    else 429
+      Worker->>Gate: Backoff & increment attempts
+    end
+  end

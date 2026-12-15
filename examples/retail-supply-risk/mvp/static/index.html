@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retail Supply Risk — Senior FDE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+    <header>
+      <h1 class="text-2xl font-bold">Retail Multi-Node Supply Risk</h1>
+      <p class="text-slate-400 text-sm">Senior FDE showcase · Harry Patria · patriaco.co.uk</p>
+    </header>
+    <div id="nodes" class="space-y-2 text-sm"></div>
+    <div id="audit" class="font-mono text-xs text-slate-400"></div>
+  </div>
+  <script>
+    async function load() {
+      const nodes = await (await fetch('/api/v1/nodes')).json();
+      document.getElementById('nodes').innerHTML = nodes.map(n => `
+        <div class="border border-slate-800 rounded-lg p-3 flex flex-wrap justify-between gap-2">
+          <div>
+            <b>${n.node_id}</b> · ${n.sku} <span class="text-slate-500">${n.sku_name}</span>
+            <div class="text-xs mt-1">DOS ${n.dos_days}d · cover ${n.promo_cover_days}d · lead P50=${n.lead_p50} P90=${n.lead_p90}
+              · <span class="${n.risk==='HIGH'?'text-rose-400':'text-emerald-400'}">${n.risk}</span></div>
+          </div>
+          <button class="text-xs px-2 py-1 rounded bg-amber-700 hover:bg-amber-600"
+            onclick="spike('${n.node_id}','${n.sku}')">Promo Spike</button>
+        </div>`).join('');
+    }
+    async function spike(node_id, sku) {
+      await fetch('/api/v1/risk', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({node_id, sku, promo_uplift: 3.0})});
+      await load();
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "senior-fde",
+  "version": "1.0.0",
+  "description": "Senior Forward Deployed Engineer framework: convert customer discovery and OT/ERP constraints into validated BRD, SRD, Mermaid UML, wave plan, governed MVP, and eval-verified handoff.",
+  "author": {
+    "name": "Harry Patria",
+    "url": "https://www.patriaco.co.uk"
+  },
+  "license": "MIT",
+  "skills": "./skills",
+  "keywords": ["senior-fde", "fde", "brd", "srd", "uml", "mermaid", "kaplan-meier", "predictive-maintenance"]
+}

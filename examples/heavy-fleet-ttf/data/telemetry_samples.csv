@@ -1,0 +1,9 @@
+asset_id,engine_hours,vibration_rms_mms,oil_temp_c,load_factor_pct,note
+MIN-HT-01,3800,2.1,72.0,55,baseline_healthy
+MIN-HT-01,4120,5.1,84.5,88,severe_spike
+AGR-HV-02,2100,1.8,68.0,40,baseline_healthy
+AGR-HV-02,2500,4.8,83.0,85,severe_spike
+OG-PMP-03,4550,5.5,85.0,90,critical_replay_candidate
+CON-EX-04,3200,2.4,75.0,60,baseline_healthy
+CON-EX-04,3600,5.2,86.0,82,severe_spike
+MIN-HT-01,100,1.0,45.0,8,idle_warmup

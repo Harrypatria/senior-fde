@@ -1,0 +1,18 @@
+{
+  "name": "Senior FDE — Spec-to-MVP Cloud Sandbox",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.11" }
+  },
+  "postCreateCommand": "bash setup.sh && pip install -r examples/heavy-fleet-ttf/mvp/requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bierner.markdown-mermaid",
+        "GitHub.copilot"
+      ]
+    }
+  },
+  "forwardPorts": [3000, 8000]
+}

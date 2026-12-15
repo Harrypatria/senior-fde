@@ -1,0 +1,32 @@
+erDiagram
+  NODE_SKU ||--o{ TRANSFER_ORDER : triggers
+  NODE_SKU ||--o{ AUDIT_LOG : records
+  LEAD_TIME_HISTORY }o--|| NODE_SKU : calibrates_lane
+  NODE_SKU {
+    string node_id
+    string sku
+    float on_hand
+    float velocity_per_day
+    float promo_uplift
+    int promo_cover_days
+  }
+  LEAD_TIME_HISTORY {
+    int id PK
+    string supplier_lane
+    float lead_days
+    int event_observed
+  }
+  TRANSFER_ORDER {
+    string id PK
+    string sku
+    string node_id
+    string idempotency_key UK
+    string status
+    int attempts
+  }
+  AUDIT_LOG {
+    int id PK
+    string decision
+    string detail
+    datetime created_at
+  }

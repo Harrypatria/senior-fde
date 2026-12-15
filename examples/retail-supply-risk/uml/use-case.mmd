@@ -1,0 +1,7 @@
+flowchart LR
+  POS["Store POS / DC WMS"] --> UC1(["REQ-02: Stream On-Hand & Velocity"])
+  Planner["Demand Planner"] --> UC2(["REQ-01: Inspect Lead-Time Risk"])
+  UC1 -.->|feeds| UC2
+  UC1 --> UC3(["REQ-03: Transfer Gate & EDI Dedup"])
+  Analyst["Replenishment Analyst"] --> UC4(["REQ-04: Monitor Nodes & Orders"])
+  UC3 --> ERP["Enterprise ERP (20 req/min)"]

@@ -1,0 +1,14 @@
+{
+  "name": "senior-fde-marketplace",
+  "owner": {
+    "name": "Harry Patria",
+    "url": "https://www.patriaco.co.uk"
+  },
+  "plugins": [
+    {
+      "name": "senior-fde",
+      "source": "./",
+      "description": "End-to-end Senior FDE pipeline: Discovery -> Recon -> BRD -> SRD -> UML -> Plan -> MVP -> Verify -> Handoff."
+    }
+  ]
+}
