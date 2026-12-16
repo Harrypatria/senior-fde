@@ -1,4 +1,6 @@
-<svg xmlns="http://w3.org" viewBox="0 0 1200 460" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="banner-title banner-desc" fill="none">
+  <title id="banner-title">Senior FDE</title>
+  <desc id="banner-desc">Senior FDE banner. Forward Deployed Engineer Skills.</desc>
   <style>
     .title {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
