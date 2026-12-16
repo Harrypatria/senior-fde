@@ -10,7 +10,8 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](#license)
 [![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot-0EA5E9?style=flat-square)](#install-into-any-agent-harness)
-[![npx install](https://img.shields.io/badge/npx-github%3AHarrypatria%2Fsenior--fde-F59E0B?style=flat-square&logo=npm&logoColor=white)](#install)
+[![npm version](https://img.shields.io/npm/v/senior-fde?style=flat-square&logo=npm&logoColor=white&color=F59E0B&label=npm)](https://www.npmjs.com/package/senior-fde)
+[![npm downloads](https://img.shields.io/npm/dm/senior-fde?style=flat-square&color=10B981&label=downloads)](https://www.npmjs.com/package/senior-fde)
 
 <br/>
 
@@ -33,17 +34,23 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 One command, any project directory:
 
 ```bash
-npx github:Harrypatria/senior-fde
+npx senior-fde
 ```
 
-That drops the 11 skills + harness context files (`AGENTS.md`, `GEMINI.md`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`) into your current folder and mirrors them into `.claude/skills` + `.agents/skills` so every supported agent harness sees them. No npm publish required — `npx` runs the `bin` straight from this repo.
+That drops the 11 skills + harness context files (`AGENTS.md`, `GEMINI.md`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`) into your current folder and mirrors them into `.claude/skills` + `.agents/skills` so every supported agent harness sees them.
 
 ```bash
 # target a specific directory
-npx github:Harrypatria/senior-fde install --target ./my-project
+npx senior-fde install --target ./my-project
 
 # see flags
-npx github:Harrypatria/senior-fde --help
+npx senior-fde --help
+```
+
+Prefer the git source (always matches `main`)?
+
+```bash
+npx github:Harrypatria/senior-fde
 ```
 
 ## Before / after
