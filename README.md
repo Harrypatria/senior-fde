@@ -22,6 +22,25 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 
 <br/>
 
+## Why this exists
+
+Your AI coding agent can write code. It cannot write a traceable specification, enforce an ERP contract, or prove a right-censored model is correct before it ships. That gap is where industrial AI deployments die: two weeks of plausible-looking FastAPI, zero audit trail, a demo that collapses the first time real telemetry hits it.
+
+`senior-fde` closes the gap with the one invariant that distinguishes a Forward Deployed Engineer from a code generator: **no file inside `mvp/` exists until the specification passes a deterministic gate**.
+
+| | Bare agent (what you have today) | With `senior-fde` |
+| :-- | :-- | :-- |
+| **First artifact written** | ~300 lines of `main.py` | `docs/DISCOVERY.md` (≤5 gap questions) |
+| **Requirements traceability** | None | Every `REQ-XX` in BRD maps to a `SYS-XX` in SRD; checked by script |
+| **Math for censored data** | Invented or dropped | Kaplan-Meier with right-censoring, verifiable against seed data |
+| **ERP write-back** | Hand-coded, no governance | Token-bucket rate limit, idempotency keys, circuit breaker, audit log |
+| **"Done" signal** | "The code compiles" | `VERIFICATION.md` written from real HTTP responses on a live server |
+| **Second agent picks up work** | Starts over, loses context | Reads `docs/STATE.md`, resumes at the exact phase |
+| **Typical path to a production-plausible MVP** | 2 to 5 days, then field failures | Half a day per phase, verified before handoff |
+| **Blast radius of a bad prompt** | Silent drift until a customer notices | Spec gate exits non-zero; agent refuses to proceed |
+
+The deeper [Before / after](#before--after) section lower in this README shows the exact prompt, the exact file chain, and the exact check commands.
+
 ## What it does
 
 `senior-fde` codifies the Senior Forward Deployed Engineer deployment methodology into 11 modular, token-efficient Agent Skills built on the [Agent Skills Open Standard](https://agentskills.io/). It replaces ad-hoc prompting with five enforced invariants:
