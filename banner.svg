@@ -1,0 +1,182 @@
+<svg xmlns="http://w3.org" viewBox="0 0 1200 460" width="100%" height="100%" fill="none">
+  <style>
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      fill: url(#platinum-text);
+    }
+    .subtitle {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      fill: url(#electric-text);
+    }
+    .orbit-ring {
+      transform-origin: 600px 142px;
+      animation: spin-slow 18s linear infinite;
+    }
+    .orbit-ring-reverse {
+      transform-origin: 600px 142px;
+      animation: spin-reverse 12s linear infinite;
+    }
+    .core-pulse {
+      transform-origin: 600px 142px;
+      animation: heartbeat 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .beam-sweep {
+      animation: sweep 6s ease-in-out infinite;
+    }
+    .horizon-glow {
+      animation: breathe 4.5s ease-in-out infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.06); filter: brightness(1.3); }
+    }
+    @keyframes sweep {
+      0%, 100% { transform: translateX(-260px); opacity: 0; }
+      50% { transform: translateX(260px); opacity: 0.9; }
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    <!-- Deep Cosmic Obsidian Canvas -->
+    <linearGradient id="void-bg" x1="0" y1="0" x2="1200" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06060A" />
+      <stop offset="50%" stop-color="#030306" />
+      <stop offset="100%" stop-color="#080911" />
+    </linearGradient>
+
+    <!-- Energetic Aurora Glows -->
+    <radialGradient id="top-aurora" cx="50%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.32" />
+      <stop offset="45%" stop-color="#06B6D4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#030306" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="bottom-horizon" cx="50%" cy="100%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#030306" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Perspective Cyber Grid -->
+    <pattern id="fine-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="1" />
+    </pattern>
+
+    <!-- Border & Prism Gradients -->
+    <linearGradient id="outer-rim" x1="0" y1="0" x2="1200" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
+      <stop offset="35%" stop-color="rgba(129,140,248,0.45)" />
+      <stop offset="65%" stop-color="rgba(56,189,248,0.45)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.12)" />
+    </linearGradient>
+
+    <linearGradient id="logo-core" x1="555" y1="97" x2="645" y2="187" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#09090F" />
+    </linearGradient>
+
+    <linearGradient id="blade-fire" x1="572" y1="112" x2="634" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#A5B4FC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Typography Gradients -->
+    <linearGradient id="platinum-text" x1="0" y1="245" x2="0" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <linearGradient id="electric-text" x1="340" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" />
+      <stop offset="50%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+
+    <!-- Light Beam Sweep -->
+    <linearGradient id="sweep-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Soft Glow Filter -->
+    <filter id="neon-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="30" fill="url(#void-bg)" />
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="30" fill="url(#fine-grid)" />
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="30" fill="url(#top-aurora)" />
+  <rect class="horizon-glow" x="1.5" y="1.5" width="1197" height="457" rx="30" fill="url(#bottom-horizon)" />
+
+  <!-- Dynamic Horizon Energy Arc -->
+  <path d="M 180 458 Q 600 375 1020 458" stroke="url(#electric-text)" stroke-width="1.5" stroke-opacity="0.35" fill="none" />
+
+  <!-- Kinetic Aerospace Monogram Emblem (Center: 600, 142) -->
+  <g>
+    <!-- Outer Telemetry Orbit Ring -->
+    <g class="orbit-ring">
+      <circle cx="600" cy="142" r="76" stroke="rgba(129, 140, 248, 0.25)" stroke-width="1" stroke-dasharray="18 10 4 10" />
+      <circle cx="600" cy="66" r="3" fill="#38BDF8" filter="url(#neon-blur)" />
+      <circle cx="600" cy="218" r="2.5" fill="#818CF8" />
+    </g>
+
+    <!-- Inner Counter-Rotating Precision Ring -->
+    <g class="orbit-ring-reverse">
+      <circle cx="600" cy="142" r="62" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.2" stroke-dasharray="42 28" />
+    </g>
+
+    <!-- Pulsing Core Prism -->
+    <g class="core-pulse">
+      <!-- Octagonal / Diamond Cut Shield -->
+      <rect x="556" y="98" width="88" height="88" rx="24" fill="url(#logo-core)" stroke="url(#outer-rim)" stroke-width="1.75" />
+      
+      <!-- Forward-Thrust FDE Vector Blade -->
+      <path d="M580 116H626L617 128H593V137H613L606 149H593V168H580V116Z" fill="url(#blade-fire)" />
+      <!-- Velocity Forward Slash -->
+      <path d="M618 148L630 168H615L607 153L618 148Z" fill="#FFFFFF" />
+      <!-- Ignition Spark Node -->
+      <circle cx="625" cy="135" r="5.5" fill="#38BDF8" filter="url(#neon-blur)" />
+    </g>
+  </g>
+
+  <!-- Primary Display Title -->
+  <text x="600" y="302" text-anchor="middle" class="title">Senior FDE</text>
+
+  <!-- Sweeping Laser Divider Line -->
+  <line x1="360" y1="334" x2="840" y2="334" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+  <rect class="beam-sweep" x="520" y="332.75" width="160" height="2.5" rx="1.25" fill="url(#sweep-grad)" filter="url(#neon-blur)" />
+
+  <!-- Energetic Subtitle -->
+  <text x="600" y="378" text-anchor="middle" class="subtitle">Forward Deployed Engineer Skills</text>
+
+  <!-- Crisp Outer Glass Border -->
+  <rect x="1.5" y="1.5" width="1197" height="457" rx="30" stroke="url(#outer-rim)" stroke-width="1.5" />
+</svg>

@@ -1,8 +1,5 @@
 <div align="center">
-
-# senior-fde
-
-**Forward Deployed Engineering, as 11 Agent Skills.**
+  <img src="./.github/banner.svg" alt="Senior FDE — Forward Deployed Engineer Skills" width="100%" />
 
 Turn customer discovery notes and real-world OT/ERP constraints into a validated BRD, SRD, Mermaid UML blueprints, an atomic wave plan, and a verified vertical-slice MVP. The agent never writes code ahead of spec.
 
