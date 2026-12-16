@@ -221,6 +221,16 @@ Multi-node grocery/GM allocation with censored supplier lead times, promotion DO
 
 `examples/heavy-fleet-ttf/` is a complete end-to-end deployment modeling **Kaplan-Meier Time-to-Failure** predictive maintenance across Mining, Agriculture, Oil & Gas, and Construction fleets — right-censored overhaul logs, live vibration/oil-temp telemetry, and governed ERP work-order dispatch. The runnable app lives in `examples/heavy-fleet-ttf/mvp/`.
 
+## Tutorial
+
+Full walkthrough for a live cohort (up to ~100 participants) from **Discovery → MVP** using either showcase:
+
+- 🇬🇧 **English** — [`tutorial.en.md`](tutorial.en.md)
+- 🇮🇩 **Bahasa Indonesia** — [`tutorial.id.md`](tutorial.id.md)
+- 🗂️ **Bilingual index with the pipeline diagram and track comparison** — [`tutorial.md`](tutorial.md)
+
+Each milestone (M0 → M9) is one chat prompt plus one shell check. The tutorial parameterises both `examples/heavy-fleet-ttf/` and `examples/retail-supply-risk/`, so the same instructions work for the industrial or the retail track.
+
 ## Continuing Development
 
 See [PROMPT.md](PROMPT.md) for a ready-to-use prompt to audit skill compliance, expand the MVP, and generate CI checks with another AI coding agent.
@@ -239,4 +249,4 @@ Found something that looks like a vulnerability in a skill, the installer, or th
 
 ## License
 
-MIT
+Released under the [MIT License](LICENSE). You may use, modify, and redistribute the skills, installer, and showcases freely — including in commercial deployments — provided the copyright notice is kept.
