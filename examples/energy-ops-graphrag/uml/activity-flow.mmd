@@ -1,0 +1,13 @@
+%% Activity flow. From query to provenance-tagged answer.
+flowchart TD
+  Q([User query in Streamlit]) --> M{Mode<br/>local or global}
+  M -->|local| L1[TF-IDF rank anchors]
+  L1 --> L2[ego_graph radius 2]
+  L2 --> L3[Collect edges on paths]
+  L3 --> P[Template summary + provenance]
+  M -->|global| G1[Resolve query to community]
+  G1 --> G2[Pull precomputed rollup]
+  G2 --> G3[List key edges from community]
+  G3 --> P
+  P --> OUT([Answer card<br/>nodes_used + edges_used shown])
+  OUT -. logs .-> AUDIT[(audit log, append-only)]

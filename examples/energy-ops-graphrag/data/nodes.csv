@@ -1,0 +1,51 @@
+id,label,type,segment,color,radius,description
+seg-ds,Downstream Oil,segment,Downstream Oil,#c0392b,14,"Crude intake, refinery operations, product blending, and export logistics across three coastal refineries in Asia Pacific. Q1 2025 throughput: 2.45M KL."
+seg-gas,Natural Gas,segment,Natural Gas,#c0392b,14,High-pressure transmission pipelines and city-gate delivery network serving industrial and power customers nationally. 4.5M KL equivalent Q1 2025.
+seg-lpg,LPG,segment,LPG,#c0392b,14,"Bulk LPG reception, automated cylinder bottling (3/12/50 kg), and nationwide dealer distribution with RFID asset tracking. 185,000 KL Q1 2025."
+seg-lube,Lubricants,segment,Lubricants,#c0392b,14,"OEM-approved specialty oil formulations with field technical service and QC batch release. 42,000 KL Q1 2025. Lowest volume, highest margin."
+seg-ret,Fuel Stations,segment,Fuel Stations,#c0392b,14,"Company-owned and dealer-operated stations with forecourt automation and loyalty programmes. 620,000 KL dispensed Q1 2025."
+seg-int,Integrated Planning,segment,Cross-Segment,#c0392b,14,"Monthly cross-segment coordination aligning feedstock, pipelines, cylinder demand, and retail stock-out prevention."
+seg-petro,Petrochemical,segment,Petrochemical,#c0392b,14,"Steam cracking of naphtha/LPG to ethylene, propylene, benzene. 650 ktpa ethylene capacity at 94% availability."
+seg-avi,Aviation Fuels,segment,Aviation Fuels,#c0392b,14,"Jet fuel supply to 12 airports. KLIA hub at 120,000 KL cover. SAF programme targeting 5% of supply by 2027."
+seg-mar,Marine Fuels,segment,Marine Fuels,#c0392b,14,"Bunkering at Port Klang. VLSFO, MGO, and LNG bunker supply to international shipping. IMO 2020 compliant."
+seg-trd,Trading & Commercial,segment,Trading & Commercial,#c0392b,14,"Crude procurement (70% term / 30% spot), product arbitrage, commodity hedging on ICE/CME. 180 vessel liftings per quarter."
+prod-crude,Crude Oil,product,Downstream Oil,#d4680a,11,"Light sweet and medium sour crude blends. 1,250,000 KL processed Q1 2025."
+prod-fuel,Gasoline & Diesel,product,Downstream Oil,#d4680a,11,"Finished fuels to octane/cetane spec. 890,000 KL produced Q1 2025."
+prod-natgas,Natural Gas,product,Natural Gas,#d4680a,11,"Treated gas at high pressure. 4,500,000 KL equivalent delivered Q1 2025."
+prod-lpg,LPG Cylinders,product,LPG,#d4680a,11,"3 kg, 12 kg and 50 kg cylinders. 185,000 KL distributed Q1 2025."
+prod-lube,Engine & Industrial Oils,product,Lubricants,#d4680a,11,"Automotive and industrial lubricants. 42,000 KL blended Q1 2025."
+prod-exp,Export Products,product,Downstream Oil,#d4680a,11,"Clean-product exports via coastal berths. 310,000 KL Q1 2025."
+prod-eth,Ethylene & Propylene,product,Petrochemical,#d4680a,11,"Polymer-grade olefins from steam cracking. 650 ktpa ethylene, 420 ktpa propylene."
+prod-jet,Jet Fuel (Avtur),product,Aviation Fuels,#d4680a,11,"DEF STAN 91-091 jet fuel to 12 airports. 285,000 KL Q1 2025."
+prod-vlsfo,VLSFO & MGO,product,Marine Fuels,#d4680a,11,"VLSFO (0.5% S max, IMO 2020) and MGO. 125,000 KL delivered Q1 2025."
+prod-nap,Naphtha,product,Downstream Oil,#d4680a,11,"Light: petrochemical feedstock. Heavy: feeds reformer. 340,000 KL Q1 2025."
+prod-benz,Benzene,product,Petrochemical,#d4680a,11,"BTX aromatics from reformate and pyrolysis gasoline separation. 92,000 KL Q1 2025."
+prod-saf,Sust. Aviation Fuel,product,Aviation Fuels,#d4680a,11,"10% HEFA SAF at KLIA (used cooking oil, ISCC). 65% lifecycle carbon reduction."
+proc-intake,Crude Intake,process,Downstream Oil,#1a6aaa,10,"Marine berth scheduling, tank farm allocation, quality cert before processing. 18 to 22 days cover."
+proc-blend,Product Blending,process,Downstream Oil,#1a6aaa,10,FCC + reformer + hydrocracker streams with ethanol/biodiesel. Inline analyser drives automated recipes.
+proc-trans,Gas Transmission,process,Natural Gas,#1a6aaa,10,"Pressure reduction, odorization, custody-transfer metering at city-gate stations."
+proc-bot,Cylinder Bottling,process,LPG,#1a6aaa,10,Automated filling lines (NFPA 58). RFID tracks empty-cylinder returns. Three cylinder sizes.
+proc-lb,Lube Blending,process,Lubricants,#1a6aaa,10,Base oil + additive package blending to OEM specs. QC lab release required.
+proc-exp,Export Loading,process,Downstream Oil,#1a6aaa,10,"Berth scheduling, vapour recovery, cargo docs. Demurrage mitigated by readiness checks."
+proc-crack,Steam Cracking,process,Petrochemical,#1a6aaa,10,"Naphtha/LPG cracking to ethylene, propylene, butadiene. 650 ktpa at 94% on-stream."
+proc-hydrant,Hydrant Fueling,process,Aviation Fuels,#1a6aaa,10,"KLIA hydrant delivers Avtur at 1,200 L/min to IATA IGOM standards."
+proc-bunker,Marine Bunkering,process,Marine Fuels,#1a6aaa,10,Alongside bunkering at Westport/Northport via 8-barge fleet. 24-hour lead time.
+proc-hedge,Risk Hedging,process,Trading & Commercial,#1a6aaa,10,"ICE Brent, NYMEX RBOB, Singapore MOPS futures. 50 to 75% coverage, VaR USD 8M/day."
+proc-sched,Cargo Scheduling,process,Trading & Commercial,#1a6aaa,10,180 vessel liftings per quarter. Demurrage reduced 22% YoY.
+proc-integ,Pipeline Integrity,process,Natural Gas,#1a6aaa,10,Intelligent pigging on 380 km pipeline. MFL + ultrasonic tools. Two corrosion repairs Q1 2025.
+sys-scada,SCADA,system,Natural Gas,#1a7a4a,9,Controls 43 block-valve stations. Cybersecurity upgrade cut ESD response from 4.2 to 1.8 min.
+sys-rfid,RFID Tracking,system,LPG,#1a7a4a,9,Cylinder asset tracking across bottling and dealer return cycle.
+sys-fc,Forecourt Automation,system,Fuel Stations,#1a7a4a,9,Transaction recording and auto-replenishment triggers. Integrates with loyalty app.
+sys-ana,Inline Analyser,system,Downstream Oil,#1a7a4a,9,Real-time quality measurement drives automated blending recipes.
+sys-qc,QC Laboratory,system,Lubricants,#1a7a4a,9,"Viscosity, additive treat rate, cleanliness tests. Mandatory before dispatch."
+sys-mfm,MFM Metering,system,Marine Fuels,#1a7a4a,9,Mass flow metering (SOLAS). Dispute rate 0.8% of stems.
+sys-trd,Trading Platform,system,Trading & Commercial,#1a7a4a,9,"ICE/CME derivatives execution, VaR reporting to risk committee weekly."
+sys-erm,ERM System,system,Cross-Segment,#1a7a4a,9,"Enterprise risk register. Top Q1 risks: crude supply disruption, cybersecurity, regulatory change."
+org-ptns,Petronas Carigali,organization,Downstream Oil,#7d3c98,12,Primary domestic crude supplier under PSC with Petronas. Key term-contract counterparty.
+org-sara,Saudi Aramco,organization,Downstream Oil,#7d3c98,12,Key crude and LPG supplier. Saudi Arab Light under term. CP index for LPG price reference.
+org-rmaf,Royal Malaysian AF,organization,Aviation Fuels,#7d3c98,12,Avgas 100LL + military Avtur under 3-year agreement. Bases across Peninsular Malaysia.
+org-klia,KLIA Airport,organization,Aviation Fuels,#7d3c98,12,"Primary aviation hub. Hydrant system, 120,000 KL cover, hub for 12-airport network."
+org-port,Port Klang,organization,Marine Fuels,#7d3c98,12,Primary bunkering location. Westport and Northport. 8-barge fleet.
+org-tnb,TNB Power,organization,Natural Gas,#7d3c98,12,IPP on 15-year take-or-pay gas agreement. Daily nominations; 15% swing in line-pack.
+org-ice,ICE / CME Exchange,organization,Trading & Commercial,#7d3c98,12,"Exchange for ICE Brent, NYMEX RBOB, Singapore MOPS used in crude/product hedging."
+org-iso,ISO Standards Body,organization,Cross-Segment,#7d3c98,12,"ISO 9001, 14001, 45001, 55001 certifications across refinery, pipeline, terminal operations."

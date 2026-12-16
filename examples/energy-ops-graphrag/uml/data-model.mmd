@@ -1,0 +1,34 @@
+%% Data model. Entity classes and the directed edge relation.
+classDiagram
+  class Node {
+    +string id
+    +string label
+    +string type
+    +string segment
+    +string color
+    +int radius
+    +string description
+  }
+  class Edge {
+    +string source
+    +string target
+    +string label
+  }
+  class Community {
+    +string segment
+    +list~string~ members
+    +string rollup_text
+  }
+  class SearchResult {
+    +string query
+    +string mode
+    +list~Node~ anchors
+    +list~Node~ neighbours
+    +list~Edge~ edges_used
+    +string summary
+  }
+  Node "1" -- "many" Edge : source
+  Node "1" -- "many" Edge : target
+  Community "1" o-- "many" Node : contains
+  SearchResult "1" o-- "many" Node : anchors + neighbours
+  SearchResult "1" o-- "many" Edge : edges_used

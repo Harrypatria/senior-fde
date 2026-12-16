@@ -1,0 +1,11 @@
+%% Use-case diagram. Analyst plus Integrated Planning lead consume GraphRAG retrieval.
+flowchart LR
+  A([Segment Analyst]) -->|asks local question| UC1([Local Search<br/>SYS-01])
+  A -->|asks disambiguation| UC2([Resolve Entity<br/>SYS-02])
+  IP([Integrated Planning Lead]) -->|asks global rollup| UC3([Global Search<br/>SYS-03])
+  UC1 --> UC4([Return Provenance<br/>SYS-04])
+  UC2 --> UC4
+  UC3 --> UC4
+  UC4 --> OUT([Streamlit answer card])
+  UC1 -. reads .-> DB[(nodes.csv + links.csv)]
+  UC3 -. reads .-> DB
