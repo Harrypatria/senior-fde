@@ -2,7 +2,7 @@
 
 # senior-fde
 
-**Forward Deployed Engineering, as 11 agent skills.**
+**Forward Deployed Engineering Skills.**
 Turn customer discovery notes and real-world OT/ERP constraints into a validated BRD, SRD, Mermaid UML blueprints, an atomic wave plan, and a verified vertical-slice MVP — without the agent ever writing code ahead of spec.
 
 [![CI](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml)
@@ -10,6 +10,7 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](#license)
 [![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot-0EA5E9?style=flat-square)](#install-into-any-agent-harness)
+[![npx install](https://img.shields.io/badge/npx-github%3AHarrypatria%2Fsenior--fde-F59E0B?style=flat-square&logo=npm&logoColor=white)](#install)
 
 <br/>
 
@@ -26,6 +27,62 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 - **Governed ERP writeback** — token-bucket rate limits, idempotency keys, and a circuit breaker are built into the showcase, not bolted on.
 - **Runtime verification before completion** — `run_simulation.py` drives the live app from HTTP and writes `VERIFICATION.md` from real responses.
 - **Skill-trigger regression tests** — `senior-fde-eval` proves each skill still fires on target prompts and stays silent on unrelated coding asks.
+
+## Install
+
+One command, any project directory:
+
+```bash
+npx github:Harrypatria/senior-fde
+```
+
+That drops the 11 skills + harness context files (`AGENTS.md`, `GEMINI.md`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`) into your current folder and mirrors them into `.claude/skills` + `.agents/skills` so every supported agent harness sees them. No npm publish required — `npx` runs the `bin` straight from this repo.
+
+```bash
+# target a specific directory
+npx github:Harrypatria/senior-fde install --target ./my-project
+
+# see flags
+npx github:Harrypatria/senior-fde --help
+```
+
+## Before / after
+
+One brief, same agent, two runs — the only difference is whether `senior-fde` is installed.
+
+**Before — bare agent, no skills**
+
+> _"Build me a predictive maintenance dashboard for our heavy fleet; we track overhaul logs and some telemetry."_
+
+```text
+agent:  "Got it! Let me create a FastAPI app with a dashboard."
+        <writes 300 lines of code>
+        <invents random thresholds>
+        <no requirements traceability>
+        <no mathematical model for right-censored data>
+        <no ERP governance, no rate limits, no idempotency>
+        <no verification step before declaring done>
+```
+
+**After — same brief, same agent, `senior-fde` installed**
+
+> _"Build me a predictive maintenance dashboard for our heavy fleet; we track overhaul logs and some telemetry."_
+
+```text
+agent:  invokes using-senior-fde  → sets docs/STATE.md, phase 01-DISCOVERY
+        invokes senior-fde-discover → writes DISCOVERY.md, asks ≤5 gap questions
+        invokes senior-fde-recon    → RECON.md (ontology, API quirks, censoring rules)
+        invokes senior-fde-brd      → BRD.md (REQ-01..REQ-04, numbered)
+        invokes senior-fde-srd      → SRD.md (SYS-01..SYS-04, 100% REQ→SYS map)
+        invokes senior-fde-uml      → uml/use-case.mmd, data-model.mmd, activity-flow.mmd
+        invokes senior-fde-plan     → PLAN.md (3 waves, atomic tasks)
+        runs validate_spec.py --target-phase 07-MVP   # BLOCKS if PLAN is missing
+        invokes senior-fde-mvp      → mvp/ scaffold (Kaplan-Meier + governed ERP + dashboard)
+        invokes senior-fde-verify   → run_simulation.py drives live uvicorn, writes VERIFICATION.md
+        invokes senior-fde-handoff  → HANDOFF.md (3-min demo + hardening checklist)
+```
+
+Every artifact above is a real file in [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/). The spec gate blocks code generation until the chain is complete; `senior-fde-eval` blocks skill releases that would misroute.
 
 ## Quick Start
 
@@ -160,6 +217,14 @@ Multi-node grocery/GM allocation with censored supplier lead times, promotion DO
 ## Continuing Development
 
 See [PROMPT.md](PROMPT.md) for a ready-to-use prompt to audit skill compliance, expand the MVP, and generate CI checks with another AI coding agent.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the five PR shapes (new `SKILL.md`, script change, showcase change, CLI/installer, docs), the required local checks (`scripts/test_repo.py` + `eval_triggers.py`), and the PR checklist. Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Found something that looks like a vulnerability in a skill, the installer, or the showcase? Follow [SECURITY.md](SECURITY.md) — email `hpatria85@gmail.com`, don't open a public issue. Acknowledgement within 72 hours, fix merged within 30 days.
 
 ## Author
 
