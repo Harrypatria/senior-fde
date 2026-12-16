@@ -1,13 +1,31 @@
+<div align="center">
+
 # senior-fde
 
-Turn customer discovery notes and real-world OT/ERP constraints into a validated BRD, SRD, Mermaid UML blueprints, an atomic wave plan, and a verified vertical-slice MVP.
+**Forward Deployed Engineering, as 11 agent skills.**
+Turn customer discovery notes and real-world OT/ERP constraints into a validated BRD, SRD, Mermaid UML blueprints, an atomic wave plan, and a verified vertical-slice MVP — without the agent ever writing code ahead of spec.
 
-**senior-fde** codifies the Senior Forward Deployed Engineer (FDE) deployment methodology into 10 modular, token-efficient Agent Skills built on the Agent Skills Open Standard. Unlike generic "vibe-coding" prompts or rigid off-the-shelf SaaS tools, senior-fde enforces:
+[![CI](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](#license)
+[![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot-0EA5E9?style=flat-square)](#install-into-any-agent-harness)
 
-- Cross-session state persistence (`docs/STATE.md`)
-- Deterministic spec traceability (`validate_spec.py`)
-- Governed ERP writeback gates
-- Multi-step runtime verification before completion
+<br/>
+
+<img src="https://img.shields.io/badge/01%20Discover-18181B?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/02%20Recon-27272A?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/03%20BRD-3F3F46?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/04%20SRD-52525B?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/05%20UML-71717A?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/06%20Plan-A1A1AA?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/07%20MVP-D4D4D8?style=flat-square&labelColor=D4D4D8" height="24"/> <img src="https://img.shields.io/badge/08%20Verify-10B981?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/09%20Handoff-059669?style=flat-square" height="24"/> <img src="https://img.shields.io/badge/✎%20Eval-8B5CF6?style=flat-square" height="24"/>
+
+</div>
+
+<br/>
+
+**senior-fde** codifies the Senior Forward Deployed Engineer (FDE) deployment methodology into 11 modular, token-efficient Agent Skills built on the [Agent Skills Open Standard](https://agentskills.io/). Unlike generic "vibe-coding" prompts or rigid off-the-shelf SaaS tools, senior-fde enforces:
+
+- **Cross-session state persistence** — `docs/STATE.md` survives context resets, so a fresh agent picks up at the exact phase the previous one exited.
+- **Deterministic spec traceability** — `validate_spec.py` refuses to let the agent scaffold `mvp/` until every `REQ-XX` in BRD traces to a `SYS-XX` in SRD and UML diagrams validate.
+- **Governed ERP writeback** — token-bucket rate limits, idempotency keys, and a circuit breaker are built into the showcase, not bolted on.
+- **Runtime verification before completion** — `run_simulation.py` drives the live app from HTTP and writes `VERIFICATION.md` from real responses.
+- **Skill-trigger regression tests** — `senior-fde-eval` proves each skill still fires on target prompts and stays silent on unrelated coding asks.
 
 ## Quick Start
 
@@ -48,13 +66,70 @@ Live eval (with server running):
 python3 mvp/simulate_eval.py --write-report ../VERIFICATION.md
 ```
 
-### 4. Install into agent harnesses
+### 4. Install into any agent harness
 
-- **Claude Code**: marketplace + plugin install via `.claude-plugin/`
-- **Gemini CLI**: `gemini-extension.json` + `GEMINI.md`
-- **Codex / Cursor / OpenCode / Copilot**: `AGENTS.md` + `bash setup.sh` (symlinks `skills/` → `.agents/skills` and `.claude/skills`)
+```bash
+git clone https://github.com/Harrypatria/senior-fde.git
+cd senior-fde
+bash setup.sh
+```
 
-## The 10-Stage Senior FDE Pipeline
+`setup.sh` links `skills/` into both `.agents/skills` (Codex/Cursor/OpenCode/Copilot convention) and `.claude/skills` (Claude Code convention), falling back to a copy on filesystems that disallow symlinks.
+
+| Harness | One-liner | Context file |
+|---------|-----------|--------------|
+| **Claude Code** | Install from `.claude-plugin/marketplace.json` (local marketplace) or copy `.claude-plugin/plugin.json` into your plugin dir. | `.claude-plugin/plugin.json` |
+| **Codex CLI** | `bash setup.sh` (picks up `AGENTS.md` + `.codex-plugin/`) | `AGENTS.md` |
+| **Gemini CLI** | `bash setup.sh` — `gemini-extension.json` points the CLI at `GEMINI.md` and `skills/`. | `GEMINI.md` |
+| **OpenCode** | `bash setup.sh` (uses `AGENTS.md` + `.agents/skills`) | `AGENTS.md` |
+| **Cursor** | `bash setup.sh` + enable `.cursor-plugin/plugin.json` in Cursor Settings → MCP/Plugins. | `AGENTS.md` |
+| **GitHub Copilot (Workspaces)** | `bash setup.sh`; Copilot consumes `AGENTS.md`. | `AGENTS.md` |
+
+### 5. Try it in VS Code or GitHub Codespaces (zero local install)
+
+Everything needed for the live demo is in `.devcontainer/devcontainer.json`.
+
+- **Codespaces (one click):** `Code ▸ Codespaces ▸ Create codespace on main`. The devcontainer bootstraps Node 20 + Python 3.11, runs `bash setup.sh`, and pre-installs `examples/heavy-fleet-ttf/mvp/requirements.txt`.
+- **VS Code locally:** install the *Dev Containers* extension and run `Dev Containers: Reopen in Container`.
+
+Then inside the container:
+
+```bash
+cd examples/heavy-fleet-ttf
+PYTHONPATH=. uvicorn mvp.main:app --host 127.0.0.1 --port 8000 &
+python3 mvp/run_simulation.py       # drives the live server, writes VERIFICATION.md
+```
+
+Port 8000 is auto-forwarded; open the dashboard from the Codespaces *Ports* tab.
+
+## Architecture — the 11-skill pipeline
+
+```mermaid
+flowchart LR
+  subgraph Spec["Spec phases (no code written)"]
+    A[using-senior-fde<br/>docs/STATE.md] --> B[senior-fde-discover<br/>DISCOVERY.md]
+    B --> C[senior-fde-recon<br/>RECON.md]
+    C --> D[senior-fde-brd<br/>BRD.md · REQ-XX]
+    D --> E[senior-fde-srd<br/>SRD.md · SYS-XX]
+    E --> F[senior-fde-uml<br/>uml/*.mmd]
+    F --> G[senior-fde-plan<br/>PLAN.md]
+  end
+  G -->|validate_spec.py| H[senior-fde-mvp<br/>mvp/ scaffold]
+  H --> I[senior-fde-verify<br/>VERIFICATION.md]
+  I --> J[senior-fde-handoff<br/>HANDOFF.md]
+  K[[senior-fde-eval<br/>eval_triggers.py]] -. guards .-> A
+  K -. guards .-> B
+  K -. guards .-> C
+  K -. guards .-> D
+  K -. guards .-> E
+  K -. guards .-> F
+  K -. guards .-> G
+  K -. guards .-> H
+  K -. guards .-> I
+  K -. guards .-> J
+```
+
+## The Senior FDE Pipeline (10 pipeline stages + 1 skill-quality gate)
 
 | Stage | Skill | Deliverable | Gate |
 |-------|-------|-------------|------|
@@ -68,6 +143,7 @@ python3 mvp/simulate_eval.py --write-report ../VERIFICATION.md
 | 07. Spec Gate & MVP | `senior-fde-mvp` | `mvp/` | `validate_spec.py` |
 | 08. Verify & Eval | `senior-fde-verify` | `docs/VERIFICATION.md` | Runtime proof |
 | 09. Handoff | `senior-fde-handoff` | `docs/HANDOFF.md` | Demo + roadmap |
+| ✎. Skill Eval (cross-cutting) | `senior-fde-eval` | `skills/senior-fde-eval/scripts/eval_triggers.py` | Positive/negative trigger tests |
 
 ## Included Showcases
 
@@ -87,7 +163,7 @@ See [PROMPT.md](PROMPT.md) for a ready-to-use prompt to audit skill compliance, 
 
 ## Author
 
-**Harry Patria** — [patriaco.co.uk](https://www.patriaco.co.uk)
+**Harry Patria** — [github.com/Harrypatria](https://github.com/Harrypatria) · [patriaco.co.uk](https://www.patriaco.co.uk) · [convergeni.com](https://convergeni.com/)
 
 ## License
 

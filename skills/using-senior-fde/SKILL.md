@@ -22,3 +22,9 @@ Do NOT write application code before `docs/BRD.md`, `docs/SRD.md`, `docs/uml/*.m
    - `07-MVP` -> `senior-fde-mvp` (run `validate_spec.py --target-phase 07-MVP` gate, then build `mvp/`)
    - `08-VERIFY` -> `senior-fde-verify` (run multi-step simulation & eval suite into `docs/VERIFICATION.md`)
    - `09-HANDOFF` -> `senior-fde-handoff` (`docs/HANDOFF.md` customer deliverable package)
+
+## Skill-quality gate
+Before releasing or editing any `SKILL.md`, run `senior-fde-eval`
+(`python3 skills/senior-fde-eval/scripts/eval_triggers.py`) to confirm every
+skill still triggers on its target prompts and stays silent on unrelated coding
+requests. Runs offline, stdlib only, deterministic.

@@ -1,0 +1,50 @@
+name: senior-fde CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Skills + Spec Gate + Live MVP
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Link skills into harness paths
+        run: bash setup.sh
+
+      - name: Repo structural gate (frontmatter + spec-gate positive/negative)
+        run: python3 scripts/test_repo.py
+
+      - name: Skill trigger eval (11 positives, 7 negatives)
+        run: python3 skills/senior-fde-eval/scripts/eval_triggers.py
+
+      - name: Spec gate on heavy-fleet-ttf (07-MVP transition)
+        run: |
+          python3 skills/senior-fde-mvp/scripts/validate_spec.py \
+            --docs-dir examples/heavy-fleet-ttf \
+            --target-phase 07-MVP
+
+      - name: Install MVP runtime deps
+        run: pip install -r examples/heavy-fleet-ttf/mvp/requirements.txt
+
+      - name: End-to-end live simulation (starts uvicorn, 4 perturbations, writes VERIFICATION.md)
+        run: python3 examples/heavy-fleet-ttf/mvp/run_simulation.py
+
+      - name: Upload runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: examples/heavy-fleet-ttf/VERIFICATION.md
+          if-no-files-found: ignore

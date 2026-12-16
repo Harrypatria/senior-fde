@@ -8,3 +8,5 @@ When starting any customer deployment, industrial workflow, or prototype in this
 3. Never scaffold `mvp/` until `docs/PLAN.md` exists and
    `python3 skills/senior-fde-mvp/scripts/validate_spec.py --target-phase 07-MVP` exits with code `0`.
 4. Never declare completion without runtime evidence recorded in `docs/VERIFICATION.md`.
+5. After any edit under `skills/*/SKILL.md`, run `python3 skills/senior-fde-eval/scripts/eval_triggers.py`
+   and confirm it exits `0` before shipping.
