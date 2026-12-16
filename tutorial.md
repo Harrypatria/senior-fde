@@ -46,27 +46,39 @@ Both tracks pass the same gates; only the customer notes and the `examples/<show
 | --- | --- | --- | --- |
 | **A. Heavy Fleet TTF** | PdM for mining, agriculture, oil & gas, construction. *PdM alat berat (tambang, pertanian, migas, konstruksi).* | Kaplan-Meier on right-censored rebuild logs. *Kaplan-Meier pada log rebuild right-censored.* | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **B. Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions. *Alokasi ritel grosir multi-node dengan promo.* | Kaplan-Meier on cancelled / partial PO lead times. *Kaplan-Meier pada lead-time PO yang dibatalkan/parsial.* | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
+| **C. Energy Ops GraphRAG** | Retrieval over 50 nodes and 66 edges of downstream energy operations. *Retrieval di atas 50 node dan 66 relasi operasi hilir migas.* | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval. *Baseline Flat TF-IDF vs retrieval multi-hop berbasis graf.* | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
 
-**EN** — Industrial cohort? Track A. Retail cohort? Track B. If unsure, pick A — it's the default used throughout the tutorial examples.
+**EN** — Industrial cohort? Track A. Retail cohort? Track B. Knowledge-graph / retrieval cohort? Track C. If unsure, pick A. It is the default used throughout the tutorial examples.
 
-**ID** — Kelompok industri? Jalur A. Kelompok ritel? Jalur B. Jika ragu, pilih A — itu default yang dipakai di seluruh contoh tutorial.
+**ID** — Kelompok industri? Jalur A. Kelompok ritel? Jalur B. Kelompok retrieval / knowledge graph? Jalur C. Jika ragu, pilih A. Itu default yang dipakai di seluruh contoh tutorial.
+
+### Why Track C is special / Kenapa Jalur C spesial
+
+Track C ships **two apps side by side** so the gap is visible on demo day. `flat-rag/` has no spec work; `mvp/` goes through the full senior-fde pipeline. *Jalur C membawa dua aplikasi berdampingan supaya perbedaannya terlihat saat demo. `flat-rag/` tanpa pekerjaan spec; `mvp/` lewat pipeline senior-fde lengkap.*
+
+| Without senior-fde / Tanpa senior-fde | With senior-fde / Dengan senior-fde |
+| :-- | :-- |
+| ![Flat RAG answer — isolated rows, no provenance](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![GraphRAG answer — anchors, multi-hop, provenance](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| TF-IDF over row descriptions. Returns three lexically closest rows. No entity model, no edge traversal, no provenance. *TF-IDF di atas deskripsi baris. Mengembalikan tiga baris terdekat. Tanpa model entitas, tanpa traversal relasi, tanpa provenance.* | Same query, one spec gate later. 2-hop ego from TF-IDF anchors. Returns `nodes_used` and `edges_used` as data. *Pertanyaan sama, satu gerbang spec kemudian. Ego 2-hop dari jangkar TF-IDF. Mengembalikan `nodes_used` dan `edges_used` sebagai data.* |
+
+Full runtime proof / Bukti runtime lengkap: [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 ---
 
-## How the two tracks compare / Perbandingan kedua jalur
+## How the three tracks compare / Perbandingan ketiga jalur
 
-| Dimension / Dimensi | Track A — Heavy Fleet | Track B — Retail Supply Risk |
-| --- | --- | --- |
-| Primary data / Data utama | Engine-hour overhaul logs | PO lead-time history |
-| Censoring source / Sumber censoring | Scheduled rebuilds (log selesai sebelum rusak) | Cancelled / partial POs (PO dibatalkan/parsial) |
-| Live telemetry / Telemetri live | Vibration, oil temp, load factor | POS velocity, on-hand, ASN ETA |
-| Regime split / Pemisahan rezim | STANDARD vs SEVERE_DUTY | Normal vs promotion-uplift |
-| Decision threshold / Ambang keputusan | RUL < 240 h | Projected DOS < promotion cover |
-| ERP rate limit | 15 req/min | 18 req/min |
-| Failure cost / Biaya kegagalan | USD 18k–45k/day remote downtime | £8k–£25k/day promo stockout |
-| MVP endpoint | `POST /api/v1/telemetry` | `POST /api/v1/risk` |
+| Dimension / Dimensi | Track A — Heavy Fleet | Track B — Retail Supply Risk | Track C — Energy Ops GraphRAG |
+| --- | --- | --- | --- |
+| Primary data / Data utama | Engine-hour overhaul logs | PO lead-time history | 50 typed nodes + 66 directed edges |
+| Censoring source / Sumber censoring | Scheduled rebuilds | Cancelled / partial POs | n/a (retrieval, not survival) |
+| Live signal / Sinyal live | Vibration, oil temp, load factor | POS velocity, on-hand, ASN ETA | Free-text operator queries |
+| Regime split / Pemisahan rezim | STANDARD vs SEVERE_DUTY | Normal vs promotion-uplift | Local search vs global rollup |
+| Decision threshold / Ambang keputusan | RUL < 240 h | Projected DOS < promo cover | TF-IDF anchor score + 2-hop ego |
+| Governed write-back | ERP CMMS, 15 req/min | ERP transfer order, 18 req/min | Audit log of nodes + edges used |
+| Failure cost / Biaya kegagalan | USD 18k–45k/day remote downtime | £8k–£25k/day promo stockout | Analyst spends half a day tracing dependencies by hand |
+| MVP entry point | `POST /api/v1/telemetry` | `POST /api/v1/risk` | Streamlit `/` with mode toggle |
 
-Both end in the same architectural pattern: **Kaplan-Meier on censored data + idempotent rate-limited write-back to a legacy ERP.** *Keduanya berakhir dengan pola arsitektur yang sama: Kaplan-Meier di atas data tersensor + penulisan balik ke ERP legacy yang idempoten dan rate-limited.*
+Tracks A and B end in the same architectural pattern: Kaplan-Meier on censored data plus idempotent rate-limited ERP write-back. Track C ends in a different pattern: TF-IDF anchor plus graph traversal plus provenance tables. All three go through the same senior-fde pipeline. *Jalur A dan B berakhir di pola arsitektur yang sama: Kaplan-Meier di atas data tersensor plus write-back ERP idempoten. Jalur C berakhir di pola berbeda: jangkar TF-IDF plus traversal graf plus tabel provenance. Ketiganya melewati pipeline senior-fde yang sama.*
 
 ---
 

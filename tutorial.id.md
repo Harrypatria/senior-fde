@@ -4,16 +4,26 @@
 
 Panduan ini untuk sesi langsung yang diikuti sekitar 100 orang. Setiap peserta bekerja di cloud IDE lewat browser. Laptop peserta tidak perlu memasang Python, Git, atau editor.
 
-## Dua jalur showcase (pilih salah satu)
+## Tiga jalur showcase (pilih salah satu)
 
-Repo berisi dua studi kasus lengkap. Pilih **satu** di awal sesi — setiap milestone di bawah bekerja untuk keduanya; hanya catatan rapat pelanggan dan folder `examples/<showcase>/` yang berbeda.
+Repo berisi tiga studi kasus lengkap. Pilih **satu** di awal sesi. Setiap milestone di bawah bekerja untuk ketiganya; hanya catatan rapat pelanggan dan folder `examples/<showcase>/` yang berbeda.
 
-| Jalur | Domain | Matematika | File rujukan |
+| Jalur | Domain | Metode inti | File rujukan |
 | --- | --- | --- | --- |
 | **A. Heavy Fleet TTF** (default) | PdM alat berat (tambang, pertanian, migas, konstruksi) | Kaplan-Meier untuk log rebuild right-censored | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **B. Retail Supply Risk** | Alokasi multi-node ritel + promo | Kaplan-Meier untuk lead-time PO yang dibatalkan/parsial | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
+| **C. Energy Ops GraphRAG** | Retrieval di atas 50 entitas + 66 relasi operasi hilir migas | Flat TF-IDF sebagai baseline vs retrieval multi-hop pakai graf | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
 
-Jika sesi Anda **tambang / industri**, pakai Jalur A. Jika sesi Anda **ritel / supply chain**, pakai Jalur B. Semua perintah `workshop_check.py`, `validate_spec.py`, dan `smoke_test.py` identik; yang berubah hanya isi dokumen fase.
+Jika sesi Anda **tambang / industri**, pakai Jalur A. Jika sesi Anda **ritel / supply chain**, pakai Jalur B. Jika sesi Anda **retrieval / knowledge graph**, pakai Jalur C. Semua perintah `workshop_check.py`, `validate_spec.py`, dan `smoke_test.py` identik; yang berubah hanya isi dokumen fase.
+
+**Kenapa Jalur C spesial.** Folder `energy-ops-graphrag` membawa dua aplikasi berdampingan: **`flat-rag/`** yang dibangun tanpa senior-fde, dan **`mvp/`** yang dibangun melalui pipeline lengkap. Perbedaannya terlihat di layar:
+
+| Tanpa senior-fde (Flat RAG) | Dengan senior-fde (GraphRAG) |
+| :-- | :-- |
+| ![Jawaban Flat RAG, baris terpisah](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![Jawaban GraphRAG dengan provenance](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| TF-IDF di atas deskripsi baris. Mengembalikan tiga baris terdekat. Tidak ada model entitas, tidak ada traversal relasi, tidak ada provenance. | Pertanyaan sama, satu kali gerbang spec kemudian. Jangkar diselesaikan TF-IDF lalu ego-graph 2-hop menarik seluruh rantai pemasok, proses, dan sistem yang bergantung. Kartu jawaban membawa `nodes_used` dan `edges_used` sebagai data. |
+
+Bukti runtime lengkap ada di [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 Catatan rapat pelanggan untuk kedua jalur ada di bagian [Catatan rapat pelanggan](#catatan-rapat-pelanggan-dipakai-di-m1). Gunakan hanya satu, sesuai jalur yang Anda pilih.
 
@@ -223,6 +233,31 @@ promo merugikan £8k–£25k/hari; expedited carrier menambah 12–18% biaya log
 MVP yang diminta: skor risiko lead-time Kaplan-Meier dari history PO tersensor,
 API risiko gabungan on-hand + velocity + uplift promo → projected days-of-supply,
 dan transfer order ERP idempoten + rate-limited saat DOS di bawah cover promo.
+```
+
+### Jalur C — Energy Ops GraphRAG (retrieval knowledge graph)
+
+```text
+Pelanggan adalah operator hilir migas yang mencakup 10 segmen (kilang, gas alam,
+LPG, pelumas, SPBU, petrokimia, bahan bakar penerbangan, bahan bakar marin,
+trading, dan integrated planning lintas segmen) dengan 50 entitas dan
+66 relasi berarah (SUPPLIES, PRODUCES, MONITORS, COORDINATES, ...).
+
+Lead Integrated Planning menjalankan pilot RAG tradisional di atas 300+ dokumen
+operasi. Hasilnya hanya tiga baris terdekat dan melewatkan setiap rantai
+multi-hop yang penting: supplier → segmen → proses → produk → sistem. Para
+analis selalu bertanya, "Kenapa baris ini? Terhubung ke apa lagi?" dan RAG itu
+tidak punya jawaban.
+
+Dataset: data/nodes.csv (50 baris: id,label,type,segment,color,radius,description)
+dan data/links.csv (66 baris: source,target,relation). Batasan ketat:
+sepenuhnya offline, tanpa .env, tanpa kunci LLM eksternal, tanpa Ollama.
+
+MVP yang diminta: layanan retrieval dua mode (Local = anchor + ego 2-hop;
+Global = rollup komunitas segmen) yang mengembalikan jawaban bersama
+nodes_used dan edges_used sebagai data. Visualisasi graf interaktif memakai
+warna NCOL dan radius NRAD persis dari node.js sumber. Baseline Flat RAG di
+flat-rag/ tetap di repo supaya kesenjangannya terlihat di hari demo.
 ```
 
 ## M0 — Router FDE
@@ -670,10 +705,10 @@ Jalur ini menyalin artefak referensi supaya Anda bisa masuk lagi ke fase ruang. 
 
 Dari root repo:
 
-Ganti `<showcase>` dengan `heavy-fleet-ttf` (Jalur A) atau `retail-supply-risk` (Jalur B) sesuai yang dipilih peserta.
+Ganti `<showcase>` dengan `heavy-fleet-ttf` (Jalur A), `retail-supply-risk` (Jalur B), atau `energy-ops-graphrag` (Jalur C) sesuai yang dipilih peserta.
 
 ```bash
-SHOWCASE=heavy-fleet-ttf          # atau retail-supply-risk
+SHOWCASE=heavy-fleet-ttf          # atau retail-supply-risk, atau energy-ops-graphrag
 mkdir -p docs/uml
 cp examples/$SHOWCASE/DISCOVERY.md docs/DISCOVERY.md
 cp examples/$SHOWCASE/RECON.md docs/RECON.md

@@ -71,7 +71,16 @@ npx github:Harrypatria/senior-fde              # install straight from main
 
 ## Before / after
 
-Same brief, same agent, two runs. The only difference is whether `senior-fde` is installed.
+Same brief, same agent, two runs. The only difference is whether `senior-fde` is installed. The two screenshots below are the actual output from the [`energy-ops-graphrag`](examples/energy-ops-graphrag/) showcase on the same operator query, taken from the live Streamlit app.
+
+| Without `senior-fde` | With `senior-fde` |
+| :-- | :-- |
+| ![Flat TF-IDF RAG, no provenance](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![GraphRAG with 2-hop ego and provenance tables](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| Three lexically closest rows. No entity model, no edge traversal, no provenance. Analyst still has to trace the dependency chain by hand. | Same query, one spec gate later. TF-IDF picks the anchors; the graph returns the 2-hop neighbourhood plus `nodes_used` and `edges_used` as data. Provenance ships with the answer. |
+
+Full runtime evidence of this comparison is in [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
+
+### Same brief, in code
 
 **Before** (bare agent)
 
@@ -208,14 +217,34 @@ Port 8000 is auto-forwarded; open the dashboard from the Codespaces *Ports* tab.
 
 ## Showcases
 
-Two end-to-end case studies ship with the repo. Both pass the same spec gate, smoke test, and simulation harness; only the domain, data, and customer notes differ.
+Three end-to-end case studies ship with the repo. Each passes the same spec gate before any code is written.
 
-| Showcase | Domain | Core math | Folder |
+| Showcase | Domain | Core method | Folder |
 | :-- | :-- | :-- | :-- |
 | **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
+| **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
 
-Both end in the same architectural pattern: Kaplan-Meier on censored data plus idempotent, rate-limited write-back to a legacy ERP. Once you see that pattern twice, porting it to a third domain is an afternoon's work.
+The first two end in the same architectural pattern: Kaplan-Meier on censored data plus idempotent, rate-limited write-back to a legacy ERP. The third is a head-to-head: an identical question put to a flat RAG built without senior-fde (`flat-rag/`) and to a GraphRAG built through the full senior-fde pipeline (`mvp/`), so the retrieval gap is visible on the page.
+
+### What the spec gate buys you: before and after
+
+<table>
+  <tr>
+    <th>Without senior-fde (Flat RAG)</th>
+    <th>With senior-fde (GraphRAG)</th>
+  </tr>
+  <tr>
+    <td><img src="examples/energy-ops-graphrag/assets/rag_without_fde.png" alt="Flat RAG answer on energy operations: three isolated rows, no relationships, no provenance" width="100%"></td>
+    <td><img src="examples/energy-ops-graphrag/assets/graph_rag_with_fde.png" alt="GraphRAG answer on the same query: anchors, multi-hop neighbours, relation-tagged edges, graph view with provenance" width="100%"></td>
+  </tr>
+  <tr>
+    <td>TF-IDF over row descriptions. Returns the three rows that lexically match. No entity model, no edge traversal, no provenance. The user cannot tell <em>why</em> any row was returned or how the matches relate to one another.</td>
+    <td>The same question, one spec gate later. Anchor nodes resolved by TF-IDF, then a 2-hop ego-graph pulls every supplier chain, process, and system that depends on them. The answer card ships with <code>nodes_used</code> and <code>edges_used</code> as data, so the Integrated Planning lead can audit the path.</td>
+  </tr>
+</table>
+
+Full runtime proof lives in [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 ## Tutorial
 
@@ -227,7 +256,7 @@ Full walkthrough for a live cohort (up to ~100 participants) from Discovery to M
 | 🇮🇩 Bahasa Indonesia | [`tutorial.id.md`](tutorial.id.md) |
 | 🗂️ Bilingual index (pipeline diagram and track comparison) | [`tutorial.md`](tutorial.md) |
 
-Each milestone (M0 to M9) is one chat prompt plus one shell check. The tutorial parameterises both `examples/heavy-fleet-ttf/` and `examples/retail-supply-risk/`, so the same instructions work for the industrial or the retail track.
+Each milestone (M0 to M9) is one chat prompt plus one shell check. The tutorial parameterises `examples/heavy-fleet-ttf/`, `examples/retail-supply-risk/`, and `examples/energy-ops-graphrag/`, so the same instructions work whether you take the industrial, the retail, or the retrieval track.
 
 ## Continuing development
 

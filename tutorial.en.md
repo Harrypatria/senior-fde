@@ -10,14 +10,24 @@ The role being practiced is **Forward Deployed Engineer (FDE)**: hear the custom
 
 ## 1. Choose your showcase (do this first)
 
-The repository ships two end-to-end case studies. Pick **one** at the start of the session — every milestone below works for both; only the customer notes and the `examples/<showcase>/` path differ.
+The repository ships three end-to-end case studies. Pick **one** at the start of the session. Every milestone below works for all three; only the customer notes and the `examples/<showcase>/` path differ.
 
-| Track | Domain | Core math | Reference folder |
+| Track | Domain | Core method | Reference folder |
 | --- | --- | --- | --- |
 | **A. Heavy Fleet TTF** (default) | Predictive maintenance for mining, agriculture, oil & gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **B. Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled / partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
+| **C. Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
 
-Industrial cohort → Track A. Retail / supply-chain cohort → Track B. Both tracks pass the same `workshop_check.py`, `validate_spec.py`, and `smoke_test.py` gates; only the content of the phase documents changes.
+Industrial cohort → Track A. Retail / supply-chain cohort → Track B. Retrieval / knowledge-graph cohort → Track C. All three pass the same `workshop_check.py`, `validate_spec.py`, and `smoke_test.py` gates; only the content of the phase documents changes.
+
+**Why Track C is special.** The `energy-ops-graphrag` folder ships two apps side by side: a **`flat-rag/`** built without any senior-fde spec work, and a **`mvp/`** built through the full pipeline. The before/after is on the page:
+
+| Without senior-fde (Flat RAG) | With senior-fde (GraphRAG) |
+| :-- | :-- |
+| ![Flat RAG answer, isolated rows](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![GraphRAG answer with provenance](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| TF-IDF over row descriptions. Returns the three closest rows. No entity model, no edge traversal, no provenance. | Same question, 2-hop ego-graph from the anchors. Returns `nodes_used` and `edges_used` as data, not as a template. |
+
+Full runtime evidence lives in [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 ---
 
@@ -141,6 +151,32 @@ MVP requested: Kaplan-Meier lead-time risk from censored PO history, a live
 risk API that blends on-hand + velocity + promotion uplift into projected
 days-of-supply, and idempotent rate-limited ERP transfer orders when projected
 DOS drops below the promotion-cover threshold.
+```
+
+### Track C — Energy Ops GraphRAG
+
+```text
+The customer is a downstream energy operator spanning 10 segments (refining,
+natural gas, LPG, lubricants, retail fuel stations, petrochemical, aviation
+fuels, marine fuels, trading, and cross-segment integrated planning) with
+50 entities and 66 directed operational / contractual relationships
+(SUPPLIES, PRODUCES, MONITORS, COORDINATES, ...).
+
+The Integrated Planning lead ran a traditional RAG pilot over 300+ ops Word
+docs. It returned the three closest rows and missed every multi-hop chain
+that mattered: supplier → segment → process → product → system. Analysts
+kept asking, "Why this row? What else does it connect to?" and the RAG had
+no answer.
+
+Dataset: data/nodes.csv (50 rows: id,label,type,segment,color,radius,description)
+and data/links.csv (66 rows: source,target,relation). Hard constraints: fully
+offline, no .env, no external LLM keys, no Ollama.
+
+MVP requested: a two-mode retrieval service (Local = anchor + 2-hop ego;
+Global = segment community rollup) that returns the answer alongside
+nodes_used and edges_used as data. Interactive graph view using the exact
+NCOL colors and NRAD node radii from the source node.js. The Flat RAG
+baseline in flat-rag/ stays in the repo so the gap is visible on demo day.
 ```
 
 ---
@@ -306,10 +342,10 @@ Verify: `python3 scripts/workshop_check.py --expect M9`
 
 ## 8. If a participant is stuck — the recovery path
 
-The `examples/` folder is the reference answer set. On the main path nobody copies from `examples/`. On the recovery path, replace `<showcase>` with the chosen track:
+The `examples/` folder is the reference answer set. On the main path nobody copies from `examples/`. On the recovery path, replace `<showcase>` with the chosen track (`heavy-fleet-ttf`, `retail-supply-risk`, or `energy-ops-graphrag`):
 
 ```bash
-SHOWCASE=heavy-fleet-ttf          # or retail-supply-risk
+SHOWCASE=heavy-fleet-ttf          # or retail-supply-risk, or energy-ops-graphrag
 mkdir -p docs/uml
 cp examples/$SHOWCASE/DISCOVERY.md docs/DISCOVERY.md
 cp examples/$SHOWCASE/RECON.md docs/RECON.md
@@ -326,20 +362,21 @@ Then re-run the checks in order. Participants who used the recovery path still f
 
 ## 9. Comparing the two tracks
 
-The two tracks are **not** random — they are deliberate inverses that show the method generalises across domains.
+The three tracks are **not** random. They are deliberate inverses that prove the method generalises across domains and across problem classes (prediction vs retrieval).
 
-| Dimension | Track A — Heavy Fleet TTF | Track B — Retail Supply Risk |
-| --- | --- | --- |
-| Primary data | Engine-hour overhaul logs | PO lead-time history |
-| Censoring source | Scheduled rebuilds | Cancelled / partially-received POs |
-| Live telemetry | Vibration, oil temp, load factor | POS velocity, on-hand, ASN ETA |
-| Regime split | STANDARD_DUTY vs SEVERE_DUTY | Normal vs promotion-uplift |
-| Decision threshold | RUL < 240 h | Projected DOS < promotion cover |
-| Governance invariant | Idempotent ERP work orders, 15 req/min cap | Idempotent transfer orders, 18 req/min cap |
-| Failure cost | USD 18k–45k/day remote downtime | £8k–£25k/day promo stockout |
-| MVP endpoint | `POST /api/v1/telemetry` | `POST /api/v1/risk` |
+| Dimension | Track A — Heavy Fleet TTF | Track B — Retail Supply Risk | Track C — Energy Ops GraphRAG |
+| --- | --- | --- | --- |
+| Problem class | Survival / prediction | Survival / prediction | Retrieval over a knowledge graph |
+| Primary data | Engine-hour overhaul logs | PO lead-time history | 50 nodes, 66 directed edges, 10 segments |
+| Censoring / gap source | Scheduled rebuilds | Cancelled / partial POs | Multi-hop chains invisible to flat RAG |
+| Live telemetry | Vibration, oil temp, load factor | POS velocity, on-hand, ASN ETA | n/a (static ontology) |
+| Regime split | STANDARD_DUTY vs SEVERE_DUTY | Normal vs promotion-uplift | Local anchor + 2-hop vs global community rollup |
+| Decision threshold | RUL < 240 h | Projected DOS < promotion cover | Return anchors + 2-hop neighbours with provenance |
+| Governance invariant | Idempotent ERP work orders, 15 req/min | Idempotent transfer orders, 18 req/min | `nodes_used` + `edges_used` surfaced as data |
+| Failure cost | USD 18k–45k/day remote downtime | £8k–£25k/day promo stockout | Lost analyst trust after one bad RAG answer |
+| MVP endpoint | `POST /api/v1/telemetry` | `POST /api/v1/risk` | `GET /api/v1/search?mode=local\|global` (Streamlit UI) |
 
-Both end in the same pattern: Kaplan-Meier on censored data + rate-limited idempotent write-back to a legacy ERP. Once a participant sees that pattern twice, they can port it to any third domain (energy, logistics, manufacturing) in an afternoon.
+Tracks A and B end in the same pattern: Kaplan-Meier on censored data + rate-limited idempotent write-back to a legacy ERP. Track C ends in a different pattern: anchor + N-hop graph traversal with provenance-by-construction. Seeing the method work on both shapes of problem is the point.
 
 ---
 
@@ -355,6 +392,6 @@ Both end in the same pattern: Kaplan-Meier on censored data + rate-limited idemp
 ## 11. Where to go next
 
 - Dive into the full installer and architecture in [`README.md`](README.md).
-- Add a third showcase of your own: copy `examples/heavy-fleet-ttf/` as a template, replace the data + customer notes, and run the whole pipeline from M0.
+- Add a fourth showcase of your own: copy any of the three existing `examples/<showcase>/` folders as a template, replace the data + customer notes, and run the whole pipeline from M0.
 - Contribute back via [`CONTRIBUTING.md`](CONTRIBUTING.md) — the PR template lists the local checks your change must still pass.
 - Security concerns: see [`SECURITY.md`](SECURITY.md).
