@@ -1,0 +1,18 @@
+# files to exclude from the npm tarball (keeps the package small)
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.db
+
+# repo-local scaffolding not needed at install time
+.github/
+.devcontainer/
+.vscode/
+tests/
+scripts/
+docs/
+examples/
+bootstrap_senior_fde.py
+PROMPT.md
+.claude/
+.agents/
