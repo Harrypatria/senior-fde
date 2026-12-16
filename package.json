@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "Forward Deployed Engineering as 11 Agent Skills. Turn discovery and OT/ERP constraints into a validated BRD, SRD, UML, plan, MVP, and verification — without the agent writing code ahead of spec.",
   "bin": {
-    "senior-fde": "./cli/index.mjs"
+    "senior-fde": "cli/index.mjs"
   },
   "scripts": {
-    "install-skills": "node ./cli/index.mjs install"
+    "install-skills": "node cli/index.mjs install"
   },
   "files": [
     "cli/",
@@ -20,7 +20,19 @@
     "README.md",
     "LICENSE"
   ],
-  "keywords": ["agent-skills", "fde", "claude-code", "codex", "gemini-cli", "cursor", "opencode", "copilot", "brd", "srd", "uml"],
+  "keywords": [
+    "agent-skills",
+    "fde",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "cursor",
+    "opencode",
+    "copilot",
+    "brd",
+    "srd",
+    "uml"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Harrypatria/senior-fde.git"
