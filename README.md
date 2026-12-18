@@ -25,6 +25,27 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 
 <br/>
 
+## Same question. Two agents. One spec gate between them.
+
+<table>
+  <tr>
+    <th width="50%">Without senior-fde (Flat RAG)</th>
+    <th width="50%">With senior-fde (GraphRAG)</th>
+  </tr>
+  <tr>
+    <td><img src="examples/energy-ops-graphrag/assets/rag_without_fde.png" alt="Flat RAG answer on energy operations: three isolated rows, no relationships, no provenance" width="100%"></td>
+    <td><img src="examples/energy-ops-graphrag/assets/graph_rag_with_fde.png" alt="GraphRAG answer on the same query: anchors, multi-hop neighbours, relation-tagged edges, graph view with provenance" width="100%"></td>
+  </tr>
+  <tr>
+    <td>TF-IDF over row descriptions. Returns the three rows that lexically match. No entity model, no edge traversal, no provenance. The user cannot tell <em>why</em> any row was returned or how the matches relate to one another.</td>
+    <td>The same question, one spec gate later. Anchor nodes resolved by TF-IDF, then a 2-hop ego-graph pulls every supplier chain, process, and system that depends on them. The answer card ships with <code>nodes_used</code> and <code>edges_used</code> as data, so the Integrated Planning lead can audit the path.</td>
+  </tr>
+</table>
+
+Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). Runtime evidence in [`VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
+
+<br/>
+
 ## Why this exists
 
 Your AI coding agent can write code. It cannot write a traceable specification, enforce an ERP contract, or prove a right-censored model is correct before it ships. That gap is where industrial AI deployments die: two weeks of plausible-looking FastAPI, zero audit trail, a demo that collapses the first time real telemetry hits it.
@@ -71,17 +92,6 @@ npx senior-fde install --target ./my-project   # pick a target folder
 npx senior-fde --help                          # list flags
 npx github:Harrypatria/senior-fde              # install straight from main
 ```
-
-## Before / after
-
-Same brief, same agent, two runs. The only difference is whether `senior-fde` is installed. The two screenshots below are the actual output from the [`energy-ops-graphrag`](examples/energy-ops-graphrag/) showcase on the same operator query, taken from the live Streamlit app.
-
-| Without `senior-fde` | With `senior-fde` |
-| :-- | :-- |
-| ![Flat TF-IDF RAG, no provenance](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![GraphRAG with 2-hop ego and provenance tables](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
-| Three lexically closest rows. No entity model, no edge traversal, no provenance. Analyst still has to trace the dependency chain by hand. | Same query, one spec gate later. TF-IDF picks the anchors; the graph returns the 2-hop neighbourhood plus `nodes_used` and `edges_used` as data. Provenance ships with the answer. |
-
-Full runtime evidence of this comparison is in [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 ### Same brief, in code
 
@@ -233,25 +243,6 @@ Three end-to-end case studies ship with the repo. Each passes the same spec gate
 | **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
 
 The first two end in the same architectural pattern: Kaplan-Meier on censored data plus idempotent, rate-limited write-back to a legacy ERP. The third is a head-to-head: an identical question put to a flat RAG built without senior-fde (`flat-rag/`) and to a GraphRAG built through the full senior-fde pipeline (`mvp/`), so the retrieval gap is visible on the page.
-
-### What the spec gate buys you: before and after
-
-<table>
-  <tr>
-    <th>Without senior-fde (Flat RAG)</th>
-    <th>With senior-fde (GraphRAG)</th>
-  </tr>
-  <tr>
-    <td><img src="examples/energy-ops-graphrag/assets/rag_without_fde.png" alt="Flat RAG answer on energy operations: three isolated rows, no relationships, no provenance" width="100%"></td>
-    <td><img src="examples/energy-ops-graphrag/assets/graph_rag_with_fde.png" alt="GraphRAG answer on the same query: anchors, multi-hop neighbours, relation-tagged edges, graph view with provenance" width="100%"></td>
-  </tr>
-  <tr>
-    <td>TF-IDF over row descriptions. Returns the three rows that lexically match. No entity model, no edge traversal, no provenance. The user cannot tell <em>why</em> any row was returned or how the matches relate to one another.</td>
-    <td>The same question, one spec gate later. Anchor nodes resolved by TF-IDF, then a 2-hop ego-graph pulls every supplier chain, process, and system that depends on them. The answer card ships with <code>nodes_used</code> and <code>edges_used</code> as data, so the Integrated Planning lead can audit the path.</td>
-  </tr>
-</table>
-
-Full runtime proof lives in [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 ## Tutorial
 
