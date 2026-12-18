@@ -17,3 +17,5 @@ venv/
 Thumbs.db
 .vscode/*.log
 *.verify.db
+*.db-shm
+*.db-wal
