@@ -3,8 +3,6 @@
     <img src=".github/banner.png" alt="Senior FDE. Forward Deployed Engineer Skills." width="1200" />
   </a>
 
-Turn customer discovery notes and real-world OT/ERP constraints into a validated BRD, SRD, Mermaid UML blueprints, an atomic wave plan, and a verified vertical-slice MVP. The agent never writes code ahead of spec.
-
 [![CI](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
@@ -21,7 +19,7 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 
 <br/>
 
-> **Release — v1.1.1 (2026-12-18).** Monochrome light-mode redesign across all three showcases (Claude.ai / Perplexity aesthetic). Energy-ops GraphRAG becomes a two-pane chat interface with color-coded node types. Four new harness plugins: Antigravity, Hermes, Kimi, Muse. Windows PowerShell and cmd.exe run docs. Fixes retail MVP bugs around SQLite file-locking, `init_db(reset=False)`, and the default ERP URL on non-default ports. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.1) · `npx senior-fde@1.1.1 install`
+> **Release — v1.1.1 (2026-12-18).** Monochrome light-mode redesign across all three showcases. Energy-ops GraphRAG becomes a two-pane chat interface with color-coded node types. Four new harness plugins: Antigravity, Hermes, Kimi, Muse. Windows PowerShell and cmd.exe run docs. Fixes retail MVP bugs around SQLite file-locking, `init_db(reset=False)`, and the default ERP URL on non-default ports. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.1) · `npx senior-fde@1.1.1 install`
 
 <br/>
 
