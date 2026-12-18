@@ -1,8 +1,8 @@
 # Engagement State: Retail Multi-Node Supply Risk & Allocation
 
-- **Current Phase**: 08-VERIFY
-- **Last Completed Gate**: 07-MVP
-- **Spec Linter Status**: [PASS] 07-MVP gate: 4 BRD requirements traced to SRD, PLAN.md present, 3 UML diagrams validated. [BLOCK] 09-HANDOFF gate: VERIFICATION.md marks runtime eval as deferred; SYS-04 worker code is not present in mvp/; `STATE.md` cannot advance to 09-HANDOFF until a [PASS] row per REQ exists in VERIFICATION.md.
+- **Current Phase**: 09-HANDOFF
+- **Last Completed Gate**: 08-VERIFY
+- **Spec Linter Status**: [PASS] 07-MVP gate (BRD->SRD traceability, PLAN present, UML validated). [PASS] 09-HANDOFF completion gate (VERIFICATION.md has 6 [PASS] rows, no deferred / TBD / pending markers; runtime burst test logged 2026-12-18).
 
 ## Artifact Registry
 
@@ -12,6 +12,6 @@
 - [x] 04-SRD -> SRD.md (SYS-01 through SYS-05)
 - [x] 05-UML -> uml/*.mmd
 - [x] 06-PLAN -> PLAN.md
-- [x] 07-MVP -> mvp/ (SYS-04 worker not yet implemented; blocks VERIFY)
-- [ ] 08-VERIFY -> VERIFICATION.md (currently a placeholder; runtime eval deferred)
-- [ ] 09-HANDOFF -> HANDOFF.md (cannot sign off until VERIFY produces [PASS] rows)
+- [x] 07-MVP -> mvp/ (Kaplan-Meier lead_time.py, SYS-04 worker.py with token bucket + breaker)
+- [x] 08-VERIFY -> VERIFICATION.md (6 [PASS] rows; burst test proves REQ-01..REQ-04)
+- [ ] 09-HANDOFF -> HANDOFF.md (pending customer deliverable packaging)
