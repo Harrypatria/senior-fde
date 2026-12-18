@@ -3,167 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Heavy Fleet PdM — Reliability Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Multi-Sector Heavy Fleet PdM · Senior FDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-900:#1C1917; --ink-700:#44403C; --ink-500:#78716C; --ink-400:#A8A29E;
+      --ink-300:#D6D3D1; --ink-200:#E7E5E4; --ink-100:#F5F5F4; --ink-50:#FAFAF9; --paper:#FFFFFF;
+      --danger:#B91C1C; --warn:#A16207; --ok:#15803D;
+      --warn-bg:#FEF3C7; --warn-br:#FDE68A; --warn-ink:#78350F;
+      --ok-bg:#DCFCE7;   --ok-br:#BBF7D0;   --ok-ink:#14532D;
+      --danger-bg:#FEE2E2; --danger-br:#FECACA; --danger-ink:#7F1D1D;
+      --radius:10px; --radius-sm:6px;
+      --shadow:0 1px 2px rgba(28,25,23,.04), 0 0 0 1px var(--ink-200);
+      --focus:0 0 0 2px var(--paper), 0 0 0 4px var(--ink-900);
+      --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:var(--sans); color:var(--ink-900); background:var(--ink-50);
+      font-size:14px; line-height:1.5; font-feature-settings:'cv11','ss01','ss03';
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    a{color:inherit}
+    button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+    button:focus-visible{outline:none; box-shadow:var(--focus); border-radius:var(--radius-sm)}
+    .shell{max-width:1360px; margin:0 auto; padding:28px 24px 48px}
+    .top{display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:24px; flex-wrap:wrap}
+    .brand h1{font-size:20px; font-weight:600; letter-spacing:-.01em; margin:0}
+    .brand p{margin:4px 0 0; color:var(--ink-500); font-size:13px}
+    .brand .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--ink-900); margin-right:8px; vertical-align:middle}
+
+    /* Segmented control */
+    .seg{display:inline-flex; background:var(--paper); border:1px solid var(--ink-200); border-radius:var(--radius); padding:3px; gap:2px; box-shadow:var(--shadow)}
+    .seg button{padding:6px 12px; font-size:12px; font-weight:500; color:var(--ink-500); border-radius:7px; transition:background .12s, color .12s}
+    .seg button:hover{color:var(--ink-900)}
+    .seg button[aria-pressed="true"]{background:var(--ink-900); color:var(--paper)}
+
+    /* KPI row */
+    .kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px}
+    .kpi{background:var(--paper); border:1px solid var(--ink-200); border-radius:var(--radius); padding:14px 16px}
+    .kpi .lbl{font-size:11px; font-weight:500; color:var(--ink-500); text-transform:uppercase; letter-spacing:.06em}
+    .kpi .val{font-size:24px; font-weight:600; letter-spacing:-.02em; margin-top:4px; font-variant-numeric:tabular-nums}
+    .kpi .delta{font-size:11px; color:var(--ink-500); margin-top:4px; font-family:var(--mono)}
+
+    /* Cards / grid */
+    .grid{display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:16px}
+    @media (max-width: 960px){ .grid{grid-template-columns:1fr} }
+    .card{background:var(--paper); border:1px solid var(--ink-200); border-radius:var(--radius); overflow:hidden}
+    .card h2{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-500); margin:0; padding:14px 16px 10px; display:flex; align-items:center; justify-content:space-between}
+    .card h2 small{font-family:var(--mono); font-weight:400; text-transform:none; letter-spacing:0; color:var(--ink-400); font-size:11px}
+    .card .body{padding:12px 16px 16px}
+
+    /* Chart */
+    .chart-wrap{padding:8px 16px 16px}
+    .chart-legend{display:flex; gap:16px; padding:0 16px 10px; font-size:11px; color:var(--ink-500); font-family:var(--mono)}
+    .chart-legend .lg{display:inline-flex; align-items:center; gap:6px}
+    .chart-legend .sw{width:12px; height:2px; background:var(--ink-900)}
+    .chart-legend .sw.alt{background:var(--danger)}
+    svg.km{width:100%; height:260px; display:block}
+    svg.km .axis path,svg.km .axis line{stroke:var(--ink-300); fill:none; stroke-width:1}
+    svg.km .grid line{stroke:var(--ink-100); stroke-dasharray:3 3}
+    svg.km .tick text{fill:var(--ink-500); font-family:var(--mono); font-size:10px}
+    svg.km .curve.std{stroke:var(--ink-900); stroke-width:2; fill:none}
+    svg.km .curve.sev{stroke:var(--danger); stroke-width:2; fill:none}
+    svg.km .axlabel{fill:var(--ink-400); font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em}
+
+    /* Asset rows */
+    .asset{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 16px; border-top:1px solid var(--ink-100)}
+    .asset:first-child{border-top:0}
+    .asset .id{font-weight:600; font-size:13px; letter-spacing:-.005em}
+    .asset .id .sector{color:var(--ink-400); font-weight:500; margin-left:6px; font-size:11px; text-transform:uppercase; letter-spacing:.06em}
+    .asset .name{color:var(--ink-500); font-size:12px; margin-top:1px}
+    .asset .meta{display:flex; gap:14px; margin-top:8px; font-size:11px; font-family:var(--mono); color:var(--ink-500); flex-wrap:wrap}
+    .asset .meta b{color:var(--ink-900); font-weight:500}
+    .asset .rulbar{position:relative; height:4px; background:var(--ink-100); border-radius:2px; overflow:hidden; margin-top:8px; max-width:360px}
+    .asset .rulbar > span{position:absolute; inset:0; background:var(--ink-900); transform-origin:left; border-radius:2px}
+
+    /* Status badge */
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:3px 8px; font-size:11px; font-weight:500; border-radius:999px; border:1px solid var(--ink-200); background:var(--ink-100); color:var(--ink-700); font-family:var(--mono); letter-spacing:.02em}
+    .badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--ink-500)}
+    .badge.warn{background:var(--warn-bg); border-color:var(--warn-br); color:var(--warn-ink)}
+    .badge.warn::before{background:var(--warn)}
+    .badge.ok{background:var(--ok-bg); border-color:var(--ok-br); color:var(--ok-ink)}
+    .badge.ok::before{background:var(--ok)}
+    .badge.danger{background:var(--danger-bg); border-color:var(--danger-br); color:var(--danger-ink)}
+    .badge.danger::before{background:var(--danger)}
+
+    /* Actions */
+    .actions{display:flex; gap:6px}
+    .btn{padding:6px 10px; font-size:11px; font-weight:500; border-radius:var(--radius-sm); border:1px solid var(--ink-200); background:var(--paper); color:var(--ink-700); transition:background .12s, color .12s, border-color .12s; white-space:nowrap}
+    .btn:hover{background:var(--ink-100); color:var(--ink-900)}
+    .btn.primary{background:var(--ink-900); color:var(--paper); border-color:var(--ink-900)}
+    .btn.primary:hover{background:var(--ink-700); border-color:var(--ink-700)}
+
+    /* Audit log */
+    .audit{font-family:var(--mono); font-size:11.5px; line-height:1.7; color:var(--ink-700); max-height:260px; overflow:auto; padding:4px 16px 14px}
+    .audit .row{display:grid; grid-template-columns:150px 170px 1fr; gap:12px; padding:3px 0; border-bottom:1px dashed var(--ink-100)}
+    .audit .row:last-child{border-bottom:0}
+    .audit .t{color:var(--ink-400)}
+    .audit .d{color:var(--ink-900); font-weight:500}
+    .audit .n{color:var(--ink-500); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+    .audit .empty{color:var(--ink-400); font-style:italic; padding:14px 0}
+
+    .foot{margin-top:28px; font-size:11px; color:var(--ink-400); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:var(--mono)}
+
+    @media (prefers-reduced-motion:no-preference){
+      .seg button,.btn,.badge{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <div class="max-w-6xl mx-auto p-6 space-y-6">
-    <header class="flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight">Multi-Sector Heavy Fleet PdM</h1>
-        <p class="text-slate-400 text-sm">Kaplan-Meier TTF · Governed ERP · Senior FDE MVP</p>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <h1><span class="dot" aria-hidden="true"></span>Multi-Sector Heavy Fleet PdM</h1>
+        <p>Kaplan-Meier TTF &middot; Governed ERP &middot; Senior FDE MVP</p>
       </div>
-      <div class="flex gap-2 flex-wrap" id="filters"></div>
+      <nav class="seg" id="filters" role="group" aria-label="Sector filter"></nav>
     </header>
 
-    <section class="grid md:grid-cols-2 gap-4">
-      <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
-        <h2 class="font-semibold mb-2">Survival Curves S(t)</h2>
-        <svg id="km-chart" viewBox="0 0 400 220" class="w-full h-56 bg-slate-950 rounded"></svg>
-        <div class="flex gap-4 text-xs mt-2 text-slate-400">
-          <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> STANDARD_DUTY</span>
-          <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-400 inline-block"></span> SEVERE_DUTY</span>
+    <section class="kpis" aria-label="Fleet overview">
+      <div class="kpi"><div class="lbl">Fleet assets</div><div class="val" id="kpi-total">—</div><div class="delta" id="kpi-sectors">—</div></div>
+      <div class="kpi"><div class="lbl">Mean RUL</div><div class="val" id="kpi-rul">—</div><div class="delta">hours to failure</div></div>
+      <div class="kpi"><div class="lbl">At risk</div><div class="val" id="kpi-risk">—</div><div class="delta">S(t) &lt; 0.5 or severe duty</div></div>
+      <div class="kpi"><div class="lbl">Spare coverage</div><div class="val" id="kpi-spare">—</div><div class="delta">units on hand</div></div>
+    </section>
+
+    <section class="grid">
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h2>Survival curves S(t) <small id="km-range">—</small></h2>
+          <div class="chart-legend">
+            <span class="lg"><span class="sw"></span>Standard duty</span>
+            <span class="lg"><span class="sw alt"></span>Severe duty</span>
+          </div>
+          <div class="chart-wrap"><svg class="km" id="km-chart" viewBox="0 0 800 260" preserveAspectRatio="none" aria-label="Kaplan-Meier survival curves"></svg></div>
+        </div>
+        <div class="card">
+          <h2>Governance audit trail <small><button class="btn" onclick="refresh()">Refresh</button></small></h2>
+          <div class="audit" id="audit" aria-live="polite"></div>
         </div>
       </div>
-      <div class="bg-slate-900 rounded-xl p-4 border border-slate-800">
-        <h2 class="font-semibold mb-2">Fleet Assets</h2>
-        <div id="assets" class="space-y-2 text-sm"></div>
+      <div class="card">
+        <h2>Fleet assets <small id="assets-count">—</small></h2>
+        <div id="assets" role="list"></div>
       </div>
     </section>
 
-    <section class="bg-slate-900 rounded-xl p-4 border border-slate-800">
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="font-semibold">Governance Audit Trail</h2>
-        <button onclick="refresh()" class="text-xs px-3 py-1 rounded bg-slate-800 hover:bg-slate-700">Refresh</button>
-      </div>
-      <div id="audit" class="font-mono text-xs space-y-1 max-h-48 overflow-auto text-slate-300"></div>
-    </section>
+    <footer class="foot">
+      <span>senior-fde &middot; github.com/Harrypatria/senior-fde</span>
+      <span id="now">—</span>
+    </footer>
   </div>
 
-  <script>
-    const SECTORS = ["ALL", "MINING", "AGRICULTURE", "OIL_GAS", "CONSTRUCTION"];
-    let activeSector = "ALL";
-    let curves = {};
+<script>
+const SECTORS = ["ALL", "MINING", "AGRICULTURE", "OIL_GAS", "CONSTRUCTION"];
+let activeSector = "ALL";
+let curves = {};
+let assetsCache = [];
 
-    function filterBtn(s) {
-      const active = s === activeSector ? "bg-indigo-600" : "bg-slate-800 hover:bg-slate-700";
-      return `<button onclick="setSector('${s}')" class="text-xs px-3 py-1 rounded ${active}">${s}</button>`;
-    }
+function fmt(n){ return (n ?? "—").toString(); }
 
-    function setSector(s) {
-      activeSector = s;
-      document.getElementById("filters").innerHTML = SECTORS.map(filterBtn).join("");
-      renderAssets();
-    }
+function renderFilters(){
+  const el = document.getElementById("filters");
+  el.innerHTML = SECTORS.map(s => `<button type="button" aria-pressed="${s===activeSector}" onclick="setSector('${s}')">${s.replace('_',' ')}</button>`).join("");
+}
+function setSector(s){ activeSector = s; renderFilters(); renderAssets(assetsCache); }
 
-    function drawCurves() {
-      const svg = document.getElementById("km-chart");
-      svg.innerHTML = "";
-      const W = 400, H = 220, pad = 30;
-      const maxT = Math.max(
-        ...(curves.STANDARD_DUTY?.times || [1]),
-        ...(curves.SEVERE_DUTY?.times || [1]),
-        1
-      );
-      function x(t) { return pad + (t / maxT) * (W - 2 * pad); }
-      function y(s) { return H - pad - s * (H - 2 * pad); }
+function drawCurves(){
+  const svg = document.getElementById("km-chart");
+  const W = 800, H = 260, padL = 40, padR = 16, padT = 14, padB = 28;
+  const maxT = Math.max(...(curves.STANDARD_DUTY?.times || [1]), ...(curves.SEVERE_DUTY?.times || [1]), 1);
+  const xs = t => padL + (t/maxT) * (W - padL - padR);
+  const ys = s => H - padB - s * (H - padT - padB);
+  let out = "";
+  // grid + axes
+  out += `<g class="grid">`;
+  for (let i=0; i<=4; i++){ const y = ys(i/4); out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}"/>`; }
+  out += `</g>`;
+  out += `<g class="axis"><path d="M${padL} ${padT} V${H-padB} H${W-padR}"/></g>`;
+  out += `<g class="tick">`;
+  for (let i=0; i<=4; i++){ const v = (i/4).toFixed(2); out += `<text x="${padL-6}" y="${ys(i/4)+3}" text-anchor="end">${v}</text>`; }
+  for (let i=0; i<=5; i++){ const t = (maxT*i/5); const x = xs(t); out += `<text x="${x}" y="${H-padB+14}" text-anchor="middle">${Math.round(t)}h</text>`; }
+  out += `</g>`;
+  out += `<text class="axlabel" x="${padL}" y="${padT-2}">S(t)</text>`;
+  out += `<text class="axlabel" x="${W-padR}" y="${H-6}" text-anchor="end">engine hours</text>`;
+  function path(regime, cls){
+    const c = curves[regime];
+    if (!c || !c.times.length) return "";
+    let d = `M${xs(0)} ${ys(1)}`;
+    for (let i=0;i<c.times.length;i++){ d += ` H${xs(c.times[i])} V${ys(c.survival[i])}`; }
+    d += ` H${xs(maxT)}`;
+    return `<path class="curve ${cls}" d="${d}"/>`;
+  }
+  out += path("STANDARD_DUTY","std");
+  out += path("SEVERE_DUTY","sev");
+  svg.innerHTML = out;
+  document.getElementById("km-range").textContent = `0 - ${Math.round(maxT)}h`;
+}
 
-      // axes
-      const axis = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      axis.setAttribute("d", `M${pad} ${pad} V${H - pad} H${W - pad}`);
-      axis.setAttribute("stroke", "#475569");
-      axis.setAttribute("fill", "none");
-      svg.appendChild(axis);
+function statusBadge(status){
+  const s = (status||"").toUpperCase();
+  if (s.includes("HEALTHY")) return `<span class="badge ok">${status}</span>`;
+  if (s.includes("SEVERE") || s.includes("CRITICAL") || s.includes("FAILED")) return `<span class="badge danger">${status}</span>`;
+  if (s.includes("DUPLICATE") || s.includes("QUEUED") || s.includes("WARN")) return `<span class="badge warn">${status}</span>`;
+  return `<span class="badge">${status||"—"}</span>`;
+}
 
-      function stepPath(regime, color) {
-        const c = curves[regime];
-        if (!c || !c.times.length) return;
-        let d = `M${x(0)} ${y(1)}`;
-        let lastS = 1;
-        for (let i = 0; i < c.times.length; i++) {
-          d += ` H${x(c.times[i])} V${y(c.survival[i])}`;
-          lastS = c.survival[i];
-        }
-        d += ` H${x(maxT)}`;
-        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        p.setAttribute("d", d);
-        p.setAttribute("stroke", color);
-        p.setAttribute("fill", "none");
-        p.setAttribute("stroke-width", "2");
-        svg.appendChild(p);
-      }
-      stepPath("STANDARD_DUTY", "#34d399");
-      stepPath("SEVERE_DUTY", "#fb7185");
-    }
+async function simulate(assetId, severe){
+  const payload = severe
+    ? { asset_id: assetId, engine_hours: 4120, vibration_rms_mms: 5.1, oil_temp_c: 84.5, load_factor_pct: 88 }
+    : { asset_id: assetId, engine_hours: 3000, vibration_rms_mms: 2.0, oil_temp_c: 70, load_factor_pct: 50 };
+  await fetch("/api/v1/telemetry", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload) });
+  await refresh();
+}
+async function replayBurst(assetId){
+  for (let i=0;i<8;i++){
+    await fetch("/api/v1/telemetry", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ asset_id:assetId, engine_hours:4550, vibration_rms_mms:5.5, oil_temp_c:85, load_factor_pct:90 })});
+  }
+  await refresh();
+}
 
-    async function simulate(assetId, severe) {
-      const payload = severe
-        ? { asset_id: assetId, engine_hours: 4120, vibration_rms_mms: 5.1, oil_temp_c: 84.5, load_factor_pct: 88 }
-        : { asset_id: assetId, engine_hours: 3000, vibration_rms_mms: 2.0, oil_temp_c: 70, load_factor_pct: 50 };
-      await fetch("/api/v1/telemetry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      await refresh();
-    }
-
-    async function replayBurst(assetId) {
-      for (let i = 0; i < 8; i++) {
-        await fetch("/api/v1/telemetry", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            asset_id: assetId,
-            engine_hours: 4550,
-            vibration_rms_mms: 5.5,
-            oil_temp_c: 85,
-            load_factor_pct: 90,
-          }),
-        });
-      }
-      await refresh();
-    }
-
-    function renderAssets(data) {
-      const el = document.getElementById("assets");
-      if (!data) return;
-      const filtered = data.filter(a => activeSector === "ALL" || a.sector === activeSector);
-      el.innerHTML = filtered.map(a => `
-        <div class="flex flex-wrap items-center justify-between gap-2 border border-slate-800 rounded-lg p-2">
-          <div>
-            <div class="font-medium">${a.asset_id} <span class="text-slate-500">· ${a.sector}</span></div>
-            <div class="text-xs text-slate-400">${a.asset_name}</div>
-            <div class="text-xs mt-1">RUL <b>${a.rul_hours}h</b> · S(t)=${a.survival_prob} · spare=${a.spare_qty} · <span class="text-amber-300">${a.health_status}</span></div>
-          </div>
-          <div class="flex gap-1">
-            <button onclick="simulate('${a.asset_id}', true)" class="text-xs px-2 py-1 rounded bg-rose-700 hover:bg-rose-600">Severe Spike</button>
-            <button onclick="replayBurst('${a.asset_id}')" class="text-xs px-2 py-1 rounded bg-amber-700 hover:bg-amber-600">Replay Burst</button>
-          </div>
+function renderAssets(data){
+  const el = document.getElementById("assets");
+  const list = (data||[]).filter(a => activeSector === "ALL" || a.sector === activeSector);
+  document.getElementById("assets-count").textContent = `${list.length} of ${(data||[]).length}`;
+  if (!list.length){ el.innerHTML = `<div class="audit empty" style="padding:24px 16px">No assets in this sector.</div>`; return; }
+  el.innerHTML = list.map(a => {
+    const rulPct = Math.max(0, Math.min(1, (a.rul_hours||0)/5000)) * 100;
+    return `
+    <div class="asset" role="listitem">
+      <div>
+        <div class="id">${a.asset_id} <span class="sector">${a.sector}</span></div>
+        <div class="name">${a.asset_name}</div>
+        <div class="meta">
+          <span>RUL <b>${a.rul_hours}h</b></span>
+          <span>S(t) <b>${a.survival_prob}</b></span>
+          <span>spare <b>${a.spare_qty}</b></span>
+          ${statusBadge(a.health_status)}
         </div>
-      `).join("") || "<p class='text-slate-500'>No assets in this sector.</p>";
-    }
+        <div class="rulbar" aria-label="RUL ${a.rul_hours} hours of 5000"><span style="width:${rulPct}%"></span></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="simulate('${a.asset_id}', true)">Severe spike</button>
+        <button class="btn primary" onclick="replayBurst('${a.asset_id}')">Replay burst</button>
+      </div>
+    </div>`;
+  }).join("");
+}
 
-    async function refresh() {
-      const [cRes, aRes, auditRes] = await Promise.all([
-        fetch("/api/v1/survival-curves"),
-        fetch("/api/v1/assets"),
-        fetch("/api/v1/audit?limit=20"),
-      ]);
-      curves = await cRes.json();
-      drawCurves();
-      const assets = await aRes.json();
-      window._assets = assets;
-      renderAssets(assets);
-      const audit = await auditRes.json();
-      document.getElementById("audit").innerHTML = audit.map(r =>
-        `<div><span class="text-slate-500">${r.created_at || ""}</span> [${r.decision}] ${r.asset_id || ""} — ${r.detail || ""}</div>`
-      ).join("") || "<div class='text-slate-500'>No audit events yet.</div>";
-    }
+function renderKpis(assets){
+  document.getElementById("kpi-total").textContent = assets.length;
+  const sectors = new Set(assets.map(a => a.sector));
+  document.getElementById("kpi-sectors").textContent = `${sectors.size} sectors`;
+  const rul = assets.length ? Math.round(assets.reduce((s,a)=>s+(a.rul_hours||0),0)/assets.length) : 0;
+  document.getElementById("kpi-rul").textContent = rul.toLocaleString() + "h";
+  const atRisk = assets.filter(a => (a.survival_prob ?? 1) < 0.5 || /SEVERE|CRITICAL/i.test(a.health_status||"")).length;
+  document.getElementById("kpi-risk").textContent = atRisk;
+  const spare = assets.reduce((s,a)=>s+(a.spare_qty||0),0);
+  document.getElementById("kpi-spare").textContent = spare;
+}
 
-    document.getElementById("filters").innerHTML = SECTORS.map(filterBtn).join("");
-    refresh();
-    setInterval(refresh, 8000);
-  </script>
+function renderAudit(audit){
+  const el = document.getElementById("audit");
+  if (!audit.length){ el.innerHTML = `<div class="empty">No audit events yet.</div>`; return; }
+  el.innerHTML = audit.map(r => `
+    <div class="row">
+      <span class="t">${(r.created_at||"").replace("T"," ").replace("Z","")}</span>
+      <span class="d">${r.decision||""}</span>
+      <span class="n">${r.asset_id||""} ${r.detail ? "— "+r.detail : ""}</span>
+    </div>`).join("");
+}
+
+async function refresh(){
+  try {
+    const [cRes, aRes, auditRes] = await Promise.all([
+      fetch("/api/v1/survival-curves"),
+      fetch("/api/v1/assets"),
+      fetch("/api/v1/audit?limit=20"),
+    ]);
+    curves = await cRes.json();
+    drawCurves();
+    assetsCache = await aRes.json();
+    renderKpis(assetsCache);
+    renderAssets(assetsCache);
+    renderAudit(await auditRes.json());
+    document.getElementById("now").textContent = new Date().toISOString().replace("T"," ").split(".")[0] + "Z";
+  } catch (e) { console.warn(e); }
+}
+
+renderFilters();
+refresh();
+setInterval(refresh, 8000);
+</script>
 </body>
 </html>

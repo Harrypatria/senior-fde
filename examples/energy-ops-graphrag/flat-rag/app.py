@@ -70,9 +70,42 @@ def template_summary(query: str, hits):
     return "\n".join(parts)
 
 
-st.set_page_config(page_title="Flat RAG. Energy Ops", layout="wide")
+st.set_page_config(page_title="Flat RAG · Energy Ops", layout="wide", initial_sidebar_state="collapsed")
+
+_CSS = """
+<style>
+:root {
+  --ink-900:#1C1917; --ink-700:#44403C; --ink-500:#78716C; --ink-400:#A8A29E;
+  --ink-200:#E7E5E4; --ink-100:#F5F5F4; --ink-50:#FAFAF9; --paper:#FFFFFF;
+}
+html, body, [data-testid="stAppViewContainer"] { background: var(--ink-50) !important; color: var(--ink-900) !important; font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif; }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1240px; padding-top: 1.75rem; padding-bottom: 3rem; }
+h1 { font-size: 22px !important; font-weight: 600 !important; letter-spacing: -.01em; color: var(--ink-900) !important; margin-bottom: 4px !important; }
+h2 { font-size: 12px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing:.06em; color: var(--ink-500) !important; margin-top: 18px !important; }
+h3 { font-size: 14px !important; font-weight: 600 !important; color: var(--ink-700) !important; }
+.stCaption, [data-testid="stCaptionContainer"] { color: var(--ink-500) !important; }
+.stTextInput > div > div > input { background: var(--paper) !important; border:1px solid var(--ink-200) !important; border-radius:10px !important; color: var(--ink-900) !important; }
+.stTextInput > div > div > input:focus { border-color: var(--ink-900) !important; box-shadow: 0 0 0 3px rgba(28,25,23,.08) !important; }
+pre, code, .stCode { font-family:'JetBrains Mono', monospace !important; font-size:12.5px !important; }
+.stCode > div { background: var(--paper) !important; border:1px solid var(--ink-200) !important; border-radius:10px !important; color: var(--ink-900) !important; }
+.stTable, .stDataFrame { border:1px solid var(--ink-200); border-radius:10px; overflow:hidden; background: var(--paper); }
+.stTable table, .stDataFrame table { font-size:12px; font-family:'Inter', sans-serif; }
+.stTable th, .stDataFrame th { background: var(--ink-100) !important; color: var(--ink-500) !important; font-weight:500 !important; font-size:10.5px !important; text-transform:uppercase; letter-spacing:.06em; }
+.stTable td, .stDataFrame td { color: var(--ink-700) !important; }
+.streamlit-expanderHeader, [data-testid="stExpander"] summary { background: var(--paper) !important; border:1px solid var(--ink-200) !important; border-radius:10px !important; font-size:13px !important; font-weight:500 !important; color: var(--ink-900) !important; }
+[data-testid="stExpander"] { border: 0 !important; }
+hr, [data-testid="stDividerHorizontalLine"] { border-color: var(--ink-200) !important; background: var(--ink-200) !important; }
+.stSlider > div > div { color: var(--ink-500) !important; }
+#MainMenu, footer, [data-testid="stToolbar"] { visibility: hidden; height: 0; }
+.fde-brand { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:500; color:var(--ink-500); font-family:'JetBrains Mono', monospace; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; background:var(--paper); border:1px solid var(--ink-200); border-radius:999px; margin-bottom:16px; }
+.fde-brand::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--ink-500); }
+</style>
+"""
+st.markdown(_CSS, unsafe_allow_html=True)
+st.markdown('<div class="fde-brand">Track A · no FDE pipeline</div>', unsafe_allow_html=True)
 st.title("Flat RAG over downstream energy operations")
-st.caption("TF-IDF on 50 node descriptions. No graph, no multi-hop, no LLM.")
+st.caption("TF-IDF on 50 node descriptions. No graph, no multi-hop, no LLM. Baseline for comparison with Track B.")
 
 corpus = load_corpus()
 vec, matrix = build_index(corpus)

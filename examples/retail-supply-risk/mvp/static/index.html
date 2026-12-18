@@ -3,38 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Retail Supply Risk — Senior FDE</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Retail Supply Risk · Senior FDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-900:#1C1917; --ink-700:#44403C; --ink-500:#78716C; --ink-400:#A8A29E;
+      --ink-300:#D6D3D1; --ink-200:#E7E5E4; --ink-100:#F5F5F4; --ink-50:#FAFAF9; --paper:#FFFFFF;
+      --danger:#B91C1C; --warn:#A16207; --ok:#15803D;
+      --warn-bg:#FEF3C7; --warn-br:#FDE68A; --warn-ink:#78350F;
+      --ok-bg:#DCFCE7;   --ok-br:#BBF7D0;   --ok-ink:#14532D;
+      --danger-bg:#FEE2E2; --danger-br:#FECACA; --danger-ink:#7F1D1D;
+      --radius:10px; --radius-sm:6px;
+      --shadow:0 1px 2px rgba(28,25,23,.04), 0 0 0 1px var(--ink-200);
+      --focus:0 0 0 2px var(--paper), 0 0 0 4px var(--ink-900);
+      --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:var(--sans); color:var(--ink-900); background:var(--ink-50);
+      font-size:14px; line-height:1.5; font-feature-settings:'cv11','ss01','ss03';
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+    button:focus-visible{outline:none; box-shadow:var(--focus); border-radius:var(--radius-sm)}
+    .shell{max-width:1240px; margin:0 auto; padding:28px 24px 48px}
+    .top{display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:24px; flex-wrap:wrap}
+    .brand h1{font-size:20px; font-weight:600; letter-spacing:-.01em; margin:0}
+    .brand p{margin:4px 0 0; color:var(--ink-500); font-size:13px}
+    .brand .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--ink-900); margin-right:8px; vertical-align:middle}
+    .seg{display:inline-flex; background:var(--paper); border:1px solid var(--ink-200); border-radius:var(--radius); padding:3px; gap:2px}
+    .seg button{padding:6px 12px; font-size:12px; font-weight:500; color:var(--ink-500); border-radius:7px}
+    .seg button:hover{color:var(--ink-900)}
+    .seg button[aria-pressed="true"]{background:var(--ink-900); color:var(--paper)}
+
+    .kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px}
+    .kpi{background:var(--paper); border:1px solid var(--ink-200); border-radius:var(--radius); padding:14px 16px}
+    .kpi .lbl{font-size:11px; font-weight:500; color:var(--ink-500); text-transform:uppercase; letter-spacing:.06em}
+    .kpi .val{font-size:24px; font-weight:600; letter-spacing:-.02em; margin-top:4px; font-variant-numeric:tabular-nums}
+    .kpi .delta{font-size:11px; color:var(--ink-500); margin-top:4px; font-family:var(--mono)}
+
+    .card{background:var(--paper); border:1px solid var(--ink-200); border-radius:var(--radius); overflow:hidden}
+    .card h2{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-500); margin:0; padding:14px 16px 10px; display:flex; align-items:center; justify-content:space-between}
+    .card h2 small{font-family:var(--mono); font-weight:400; text-transform:none; letter-spacing:0; color:var(--ink-400); font-size:11px}
+
+    /* Table-like node rows */
+    .node{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto; gap:16px; align-items:center; padding:12px 16px; border-top:1px solid var(--ink-100)}
+    .node:first-child{border-top:0}
+    .node .id{font-weight:600; font-size:13px; letter-spacing:-.005em}
+    .node .id .kv{color:var(--ink-400); font-weight:500; font-family:var(--mono); font-size:11px; margin-left:6px}
+    .node .name{color:var(--ink-500); font-size:12px; margin-top:1px}
+    .node .meta{display:flex; gap:14px; font-size:11px; font-family:var(--mono); color:var(--ink-500); flex-wrap:wrap}
+    .node .meta b{color:var(--ink-900); font-weight:500}
+    .node .meta .mono-null{color:var(--ink-400); font-style:italic}
+
+    /* Cover bar: visual encoding of DOS vs cover */
+    .coverbar{position:relative; height:4px; background:var(--ink-100); border-radius:2px; overflow:hidden; margin-top:8px}
+    .coverbar .fill{position:absolute; inset:0 auto 0 0; background:var(--ink-900); border-radius:2px}
+    .coverbar .marker{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink-500)}
+
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:3px 8px; font-size:11px; font-weight:500; border-radius:999px; border:1px solid var(--ink-200); background:var(--ink-100); color:var(--ink-700); font-family:var(--mono); letter-spacing:.02em}
+    .badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--ink-500)}
+    .badge.ok{background:var(--ok-bg); border-color:var(--ok-br); color:var(--ok-ink)} .badge.ok::before{background:var(--ok)}
+    .badge.warn{background:var(--warn-bg); border-color:var(--warn-br); color:var(--warn-ink)} .badge.warn::before{background:var(--warn)}
+    .badge.danger{background:var(--danger-bg); border-color:var(--danger-br); color:var(--danger-ink)} .badge.danger::before{background:var(--danger)}
+
+    .btn{padding:6px 10px; font-size:11px; font-weight:500; border-radius:var(--radius-sm); border:1px solid var(--ink-200); background:var(--paper); color:var(--ink-700); white-space:nowrap}
+    .btn:hover{background:var(--ink-100); color:var(--ink-900)}
+    .btn.primary{background:var(--ink-900); color:var(--paper); border-color:var(--ink-900)}
+    .btn.primary:hover{background:var(--ink-700)}
+
+    .foot{margin-top:28px; font-size:11px; color:var(--ink-400); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:var(--mono)}
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen p-6">
-  <div class="max-w-5xl mx-auto space-y-4">
-    <header>
-      <h1 class="text-2xl font-bold">Retail Multi-Node Supply Risk</h1>
-      <p class="text-slate-400 text-sm">Senior FDE showcase · Harry Patria · patriaco.co.uk</p>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <h1><span class="dot" aria-hidden="true"></span>Retail Multi-Node Supply Risk</h1>
+        <p>Kaplan-Meier lead times &middot; Rate-limited ERP worker &middot; Senior FDE MVP</p>
+      </div>
+      <nav class="seg" id="filters" role="group" aria-label="Risk filter"></nav>
     </header>
-    <div id="nodes" class="space-y-2 text-sm"></div>
-    <div id="audit" class="font-mono text-xs text-slate-400"></div>
+
+    <section class="kpis" aria-label="Portfolio overview">
+      <div class="kpi"><div class="lbl">Node/SKU pairs</div><div class="val" id="kpi-total">—</div><div class="delta" id="kpi-stores">—</div></div>
+      <div class="kpi"><div class="lbl">High risk</div><div class="val" id="kpi-high">—</div><div class="delta">DoS below promo cover</div></div>
+      <div class="kpi"><div class="lbl">Median P50 lead</div><div class="val" id="kpi-p50">—</div><div class="delta">days, Kaplan-Meier</div></div>
+      <div class="kpi"><div class="lbl">Censored P90</div><div class="val" id="kpi-p90">—</div><div class="delta">lanes with null tail</div></div>
+    </section>
+
+    <div class="card">
+      <h2>Node-SKU portfolio <small id="list-count">—</small></h2>
+      <div id="nodes" role="list"></div>
+    </div>
+
+    <footer class="foot">
+      <span>senior-fde &middot; github.com/Harrypatria/senior-fde</span>
+      <span id="now">—</span>
+    </footer>
   </div>
-  <script>
-    async function load() {
-      const nodes = await (await fetch('/api/v1/nodes')).json();
-      document.getElementById('nodes').innerHTML = nodes.map(n => `
-        <div class="border border-slate-800 rounded-lg p-3 flex flex-wrap justify-between gap-2">
-          <div>
-            <b>${n.node_id}</b> · ${n.sku} <span class="text-slate-500">${n.sku_name}</span>
-            <div class="text-xs mt-1">DOS ${n.dos_days}d · cover ${n.promo_cover_days}d · lead P50=${n.lead_p50} P90=${n.lead_p90}
-              · <span class="${n.risk==='HIGH'?'text-rose-400':'text-emerald-400'}">${n.risk}</span></div>
-          </div>
-          <button class="text-xs px-2 py-1 rounded bg-amber-700 hover:bg-amber-600"
-            onclick="spike('${n.node_id}','${n.sku}')">Promo Spike</button>
-        </div>`).join('');
-    }
-    async function spike(node_id, sku) {
-      await fetch('/api/v1/risk', {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({node_id, sku, promo_uplift: 3.0})});
-      await load();
-    }
-    load();
-  </script>
+
+<script>
+const FILTERS = ["ALL", "HIGH", "LOW"];
+let activeFilter = "ALL";
+let cache = [];
+
+function renderFilters(){
+  document.getElementById("filters").innerHTML =
+    FILTERS.map(s => `<button type="button" aria-pressed="${s===activeFilter}" onclick="setFilter('${s}')">${s==='ALL'?'All':s}</button>`).join("");
+}
+function setFilter(s){ activeFilter = s; renderFilters(); render(); }
+
+function riskBadge(risk){
+  const r = (risk||"").toUpperCase();
+  if (r === "HIGH") return `<span class="badge danger">${risk}</span>`;
+  if (r === "LOW")  return `<span class="badge ok">${risk}</span>`;
+  return `<span class="badge">${risk||"—"}</span>`;
+}
+
+function render(){
+  const list = cache.filter(n => activeFilter === "ALL" || n.risk === activeFilter);
+  document.getElementById("list-count").textContent = `${list.length} of ${cache.length}`;
+  const el = document.getElementById("nodes");
+  if (!list.length){ el.innerHTML = `<div style="padding:24px 16px; color:var(--ink-400); font-style:italic">No nodes match this filter.</div>`; return; }
+  el.innerHTML = list.map(n => {
+    const cover = Number(n.promo_cover_days)||1;
+    const dos = Number(n.dos_days)||0;
+    const fillPct = Math.min(100, (dos/cover)*100);
+    const p90 = n.lead_p90 == null ? `<span class="mono-null">null</span>` : `<b>${n.lead_p90}</b>d`;
+    return `
+    <div class="node" role="listitem">
+      <div>
+        <div class="id">${n.node_id} <span class="kv">${n.sku}</span></div>
+        <div class="name">${n.sku_name||""}</div>
+        <div class="coverbar" aria-label="DoS ${dos} vs cover ${cover}">
+          <div class="fill" style="width:${fillPct}%"></div>
+          <div class="marker" style="left:100%"></div>
+        </div>
+        <div class="meta" style="margin-top:6px">
+          <span>DoS <b>${n.dos_days}</b>d</span>
+          <span>Cover <b>${n.promo_cover_days}</b>d</span>
+        </div>
+      </div>
+      <div class="meta" style="align-items:center">
+        <span>P50 <b>${n.lead_p50 ?? '—'}</b>d</span>
+        <span>P90 ${p90}</span>
+        ${riskBadge(n.risk)}
+      </div>
+      <button class="btn primary" onclick="spike('${n.node_id}','${n.sku}')">Promo spike</button>
+    </div>`;
+  }).join("");
+}
+
+function renderKpis(){
+  document.getElementById("kpi-total").textContent = cache.length;
+  const stores = new Set(cache.map(n => n.node_id)).size;
+  document.getElementById("kpi-stores").textContent = `${stores} nodes`;
+  document.getElementById("kpi-high").textContent = cache.filter(n => n.risk === "HIGH").length;
+  const p50s = cache.map(n => n.lead_p50).filter(v => v != null).map(Number).sort((a,b)=>a-b);
+  const med = p50s.length ? p50s[Math.floor(p50s.length/2)] : "—";
+  document.getElementById("kpi-p50").textContent = med === "—" ? "—" : med + "d";
+  document.getElementById("kpi-p90").textContent = cache.filter(n => n.lead_p90 == null).length;
+}
+
+async function load(){
+  cache = await (await fetch('/api/v1/nodes')).json();
+  renderKpis();
+  render();
+  document.getElementById("now").textContent = new Date().toISOString().replace("T"," ").split(".")[0] + "Z";
+}
+async function spike(node_id, sku){
+  await fetch('/api/v1/risk', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({node_id, sku, promo_uplift: 3.0})});
+  await load();
+}
+
+renderFilters();
+load();
+setInterval(load, 10000);
+</script>
 </body>
 </html>
