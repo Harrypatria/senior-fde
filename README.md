@@ -9,7 +9,7 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
-[![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot-0EA5E9?style=flat-square)](#install-into-any-agent-harness)
+[![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot%20·%20Antigravity%20·%20Hermes%20·%20Kimi%20·%20Muse-0EA5E9?style=flat-square)](#install-into-any-agent-harness)
 [![npm version](https://img.shields.io/npm/v/senior-fde?style=flat-square&logo=npm&logoColor=white&color=F59E0B&label=npm)](https://www.npmjs.com/package/senior-fde)
 [![npm downloads](https://img.shields.io/npm/dm/senior-fde?style=flat-square&color=10B981&label=downloads)](https://www.npmjs.com/package/senior-fde)
 
@@ -200,6 +200,10 @@ bash setup.sh
 | **OpenCode** | `bash setup.sh` (uses `AGENTS.md` and `.agents/skills`) | `AGENTS.md` |
 | **Cursor** | `bash setup.sh`, then enable `.cursor-plugin/plugin.json` in Cursor Settings → MCP/Plugins. | `AGENTS.md` |
 | **GitHub Copilot (Workspaces)** | `bash setup.sh`. Copilot consumes `AGENTS.md`. | `AGENTS.md` |
+| **Antigravity** | `bash setup.sh`, then register `.antigravity-plugin/plugin.json`. See [`.antigravity-plugin/INSTALL.md`](.antigravity-plugin/INSTALL.md). | `AGENTS.md` |
+| **Hermes** | `bash setup.sh`, then register `.hermes-plugin/plugin.json`. See [`.hermes-plugin/INSTALL.md`](.hermes-plugin/INSTALL.md). | `AGENTS.md` |
+| **Kimi** | `bash setup.sh`, then register `.kimi-plugin/plugin.json`. See [`.kimi-plugin/INSTALL.md`](.kimi-plugin/INSTALL.md). | `AGENTS.md` |
+| **Muse** | `bash setup.sh`, then register `.muse-plugin/plugin.json`. See [`.muse-plugin/INSTALL.md`](.muse-plugin/INSTALL.md). | `AGENTS.md` |
 
 ### 4. Try it in VS Code or GitHub Codespaces (no local install)
 
