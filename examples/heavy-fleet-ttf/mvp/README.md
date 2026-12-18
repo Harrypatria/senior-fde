@@ -15,7 +15,14 @@ pip install -r requirements.txt
 From `examples/heavy-fleet-ttf/`:
 
 ```bash
+# macOS / Linux / Git Bash
 PYTHONPATH=. uvicorn mvp.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Windows PowerShell
+$env:PYTHONPATH="."; uvicorn mvp.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Windows cmd.exe
+set PYTHONPATH=. && uvicorn mvp.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Open http://127.0.0.1:8000/

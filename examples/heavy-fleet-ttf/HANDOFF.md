@@ -7,7 +7,9 @@ Scope: Mining, Agriculture, Oil & Gas, Construction. Model: Kaplan-Meier TTF wit
 ```bash
 cd examples/heavy-fleet-ttf
 pip install -r mvp/requirements.txt
-PYTHONPATH=. uvicorn mvp.main:app --host 127.0.0.1 --port 8000
+PYTHONPATH=. uvicorn mvp.main:app --host 127.0.0.1 --port 8000       # macOS / Linux / Git Bash
+# Windows PowerShell:  $env:PYTHONPATH="."; uvicorn mvp.main:app --host 127.0.0.1 --port 8000
+# Windows cmd.exe:     set PYTHONPATH=. && uvicorn mvp.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## 3-Minute Live Demo Script

@@ -14,10 +14,17 @@ Runtime proof: `scripts/verify_sys04.py` passes all 9 checks in-process via `Tes
 
 ## 2. Three-Minute Live Demo Script
 
-Run from `examples/retail-supply-risk/`:
+Run from `examples/retail-supply-risk/` using the line that matches your shell:
 
 ```bash
+# macOS / Linux / Git Bash
 PYTHONPATH=. uvicorn mvp.main:app --port 8001
+
+# Windows PowerShell
+$env:PYTHONPATH="."; uvicorn mvp.main:app --port 8001
+
+# Windows cmd.exe
+set PYTHONPATH=. && uvicorn mvp.main:app --port 8001
 ```
 
 Then in a second terminal:
