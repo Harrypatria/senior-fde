@@ -26,7 +26,20 @@ def connect() -> sqlite3.Connection:
 
 def init_db(reset: bool = True) -> None:
     if reset and DB_PATH.exists():
-        DB_PATH.unlink()
+        try:
+            DB_PATH.unlink()
+        except PermissionError:
+            # Windows holds the file while a prior uvicorn child is alive;
+            # fall through and reuse the existing schema instead of crashing.
+            reset = False
+    # Short-circuit when the schema is already there and we are not resetting.
+    if not reset and DB_PATH.exists():
+        with connect() as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='node_sku'"
+            ).fetchone()
+        if exists:
+            return
     nodes = _read_csv("nodes.csv")
     history = _read_csv("lead_time_history.csv")
     with connect() as conn:

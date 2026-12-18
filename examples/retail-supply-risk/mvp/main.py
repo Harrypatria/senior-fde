@@ -1,12 +1,13 @@
 """Retail supply risk FastAPI MVP."""
 from __future__ import annotations
 
+import os
 import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -29,7 +30,9 @@ def _refresh() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    db.init_db(reset=True)
+    # reset only if explicitly requested; on Windows the DB file can be held
+    # by a prior uvicorn child that outlived its parent job and unlink would fail.
+    db.init_db(reset=bool(os.environ.get("RETAIL_FDE_RESET")))
     _refresh()
     yield
 
@@ -134,5 +137,8 @@ def mock_erp_force(on: bool = True):
 
 
 @app.post("/api/v1/dispatch-once")
-def dispatch_once(erp_url: str = "http://127.0.0.1:8000/mock-erp/transfer-orders"):
-    return worker.dispatch_one(erp_url)
+def dispatch_once(request: Request, erp_url: str | None = None):
+    # Default to the same process so the worker always talks to its own mock ERP,
+    # whatever port uvicorn is on. Override by passing ?erp_url=... in production.
+    url = erp_url or str(request.base_url).rstrip("/") + "/mock-erp/transfer-orders"
+    return worker.dispatch_one(url)
