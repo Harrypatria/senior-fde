@@ -107,6 +107,25 @@ def insert_transfer(tid: str, sku: str, node_id: str, idem: str) -> bool:
         return False
 
 
+def list_queued_transfers(limit: int = 50) -> list[dict[str, Any]]:
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT id, sku, node_id, idempotency_key, status, attempts FROM transfer_order "
+            "WHERE status='QUEUED' ORDER BY rowid LIMIT ?",
+            (limit,),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def mark_transfer(tid: str, status: str, attempts: int) -> None:
+    with connect() as conn:
+        conn.execute(
+            "UPDATE transfer_order SET status=?, attempts=? WHERE id=?",
+            (status, attempts, tid),
+        )
+        conn.commit()
+
+
 def log_audit(decision: str, detail: str) -> None:
     with connect() as conn:
         conn.execute("INSERT INTO audit_log (decision, detail) VALUES (?,?)", (decision, detail))

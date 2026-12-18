@@ -11,13 +11,14 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from mvp import db
+from mvp import db, worker
 from mvp.lead_time import fit_lead_times
 
 STATIC = Path(__file__).resolve().parent / "static"
 _lane_cache: dict[str, dict] = {}
 _erp_tokens = 20.0
 _erp_updated = time.monotonic()
+_erp_force_429 = False  # test-only: forces 429 for burst/circuit-breaker tests
 
 
 def _refresh() -> None:
@@ -84,7 +85,11 @@ def risk(body: RiskIn):
     on_hand = body.on_hand if body.on_hand is not None else float(n["on_hand"])
     velocity = body.velocity_per_day if body.velocity_per_day is not None else float(n["velocity_per_day"])
     uplift = body.promo_uplift if body.promo_uplift is not None else float(n["promo_uplift"])
-    cover = float(n["promo_cover_days"])
+    base_cover = float(n["promo_cover_days"])
+    lt = _lane_cache.get(n["supplier_lane"], {})
+    p50 = lt.get("p50")
+    # REQ-02: cover must absorb supplier lead time; use max(contract cover, P50 lead).
+    cover = max(base_cover, float(p50) if p50 is not None else 0.0)
     dos = on_hand / max(velocity * uplift, 1e-6)
     if dos >= cover:
         db.log_audit("HEALTHY", f"{body.node_id}/{body.sku} dos={dos:.2f}")
@@ -109,6 +114,8 @@ def risk(body: RiskIn):
 @app.post("/mock-erp/transfer-orders")
 def mock_erp():
     global _erp_tokens, _erp_updated
+    if _erp_force_429:
+        return JSONResponse({"error": "rate_limited"}, status_code=429)
     now = time.monotonic()
     _erp_tokens = min(20.0, _erp_tokens + (now - _erp_updated) * (20.0 / 60.0))
     _erp_updated = now
@@ -116,3 +123,16 @@ def mock_erp():
         return JSONResponse({"error": "rate_limited"}, status_code=429)
     _erp_tokens -= 1.0
     return JSONResponse({"status": "CREATED", "erp_id": f"ERP-{uuid.uuid4().hex[:6].upper()}"}, status_code=201)
+
+
+@app.post("/mock-erp/force-429")
+def mock_erp_force(on: bool = True):
+    """Test-only: toggle mock ERP into always-429 mode to exercise the breaker."""
+    global _erp_force_429
+    _erp_force_429 = bool(on)
+    return {"force_429": _erp_force_429}
+
+
+@app.post("/api/v1/dispatch-once")
+def dispatch_once(erp_url: str = "http://127.0.0.1:8000/mock-erp/transfer-orders"):
+    return worker.dispatch_one(erp_url)

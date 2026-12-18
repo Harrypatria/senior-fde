@@ -22,6 +22,10 @@ Do NOT write application code before `docs/BRD.md`, `docs/SRD.md`, `docs/uml/*.m
    - `07-MVP` -> `senior-fde-mvp` (run `validate_spec.py --target-phase 07-MVP` gate, then build `mvp/`)
    - `08-VERIFY` -> `senior-fde-verify` (run multi-step simulation & eval suite into `docs/VERIFICATION.md`)
    - `09-HANDOFF` -> `senior-fde-handoff` (`docs/HANDOFF.md` customer deliverable package)
+   - *(between `06-PLAN` and `07-MVP` for probabilistic deliverables)* `senior-fde-eval-design` (`docs/EVALS.md` rubric and golden set)
+   - *(after `09-HANDOFF`, production ramp)* `senior-fde-rollout` (`docs/ROLLOUT.md` staged ramp + runbook)
+   - *(parallel to rollout, customer team)* `senior-fde-enable` (`docs/ENABLEMENT.md` training plan)
+   - *(T+14 days post go-live)* `senior-fde-codify` (`docs/CODIFY.md` reusable assets + product feedback)
 
 ## Skill-quality gate
 Before releasing or editing any `SKILL.md`, run `senior-fde-eval`

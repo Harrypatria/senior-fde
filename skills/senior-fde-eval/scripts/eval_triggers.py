@@ -121,6 +121,14 @@ POSITIVE_CASES = [
     ("senior-fde-eval",
      "Test whether the senior-fde skills trigger on the right prompts and stay "
      "silent on unrelated ones."),
+    ("senior-fde-eval-design",
+     "Design the EVALS.md rubric and golden task set with graders and pass thresholds before the MVP."),
+    ("senior-fde-rollout",
+     "Plan the staged production rollout with canary ramp, dashboards, on-call rotation, and rollback runbook in ROLLOUT.md."),
+    ("senior-fde-enable",
+     "Produce ENABLEMENT.md with role-based training curriculum, hands-on labs, and competency checks for the customer team."),
+    ("senior-fde-codify",
+     "Harvest reusable skills, patterns, and product-feedback tickets from the engagement into CODIFY.md."),
 ]
 
 NEGATIVE_CASES = [
@@ -141,6 +149,8 @@ def main() -> int:
         "senior-fde-brd", "senior-fde-srd", "senior-fde-uml",
         "senior-fde-plan", "senior-fde-mvp", "senior-fde-verify",
         "senior-fde-handoff", "senior-fde-eval",
+        "senior-fde-eval-design", "senior-fde-rollout",
+        "senior-fde-enable", "senior-fde-codify",
     }
     missing = expected_skills - skills.keys()
     if missing:
