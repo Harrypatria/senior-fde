@@ -122,12 +122,101 @@ def check_missing_plan_blocks_mvp() -> list[str]:
     return errors
 
 
+def _clone_showcase(dst: Path) -> None:
+    import shutil
+    for child in SHOWCASE.iterdir():
+        target = dst / child.name
+        if child.is_dir():
+            shutil.copytree(child, target)
+        else:
+            shutil.copy2(child, target)
+
+
+def check_completion_gate_rejects_deferred() -> list[str]:
+    """Negative: --target-phase 09-HANDOFF must fail when VERIFICATION.md says 'deferred'.
+
+    Guards against the retail-supply-risk pattern: STATE.md marked COMPLETED while
+    VERIFICATION.md still said "Runtime eval: deferred".
+    """
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        docs = Path(tmp) / "ff"
+        docs.mkdir()
+        _clone_showcase(docs)
+        (docs / "STATE.md").write_text(
+            "# State\n- **Current Phase**: 08-VERIFY\n", encoding="utf-8"
+        )
+        (docs / "VERIFICATION.md").write_text(
+            "# Verification\n- Runtime eval: deferred to next sprint.\n",
+            encoding="utf-8",
+        )
+        proc = _run_validate(docs, target_phase="09-HANDOFF")
+        if proc.returncode == 0:
+            errors.append("Deferred VERIFICATION not blocked at 09-HANDOFF: exit 0.")
+        if "deferred" not in proc.stdout.lower():
+            errors.append(f"Expected 'deferred' marker to be reported: {proc.stdout!r}")
+    return errors
+
+
+def check_sys_in_plan_enforced() -> list[str]:
+    """Negative: a SYS-XX declared in SRD but absent from PLAN must fail the gate.
+
+    Guards against the retail-supply-risk pattern: SYS-04 in SRD, no mention in PLAN,
+    no implementation in mvp/.
+    """
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        docs = Path(tmp) / "ff"
+        docs.mkdir()
+        _clone_showcase(docs)
+        srd = docs / "SRD.md"
+        srd.write_text(
+            srd.read_text(encoding="utf-8") + "\n- **SYS-99**: Rogue system not in PLAN.\n",
+            encoding="utf-8",
+        )
+        proc = _run_validate(docs, target_phase="07-MVP")
+        if proc.returncode == 0:
+            errors.append("Missing SYS-99 in PLAN not blocked: exit 0.")
+        if "SYS-99" not in proc.stdout:
+            errors.append(f"Expected SYS-99 to be reported missing: {proc.stdout!r}")
+    return errors
+
+
+def check_rate_limit_drift_blocked() -> list[str]:
+    """Negative: three or more distinct '/min' values across BRD/SRD/PLAN must fail.
+
+    Guards against the retail-supply-risk pattern: 18 req/min in BRD, 15/min + 20/min
+    in SRD, 20/min in PLAN.
+    """
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        docs = Path(tmp) / "ff"
+        docs.mkdir()
+        _clone_showcase(docs)
+        for name, extra in (
+            ("BRD.md", "\n- Cap: 18 req/min.\n"),
+            ("SRD.md", "\n- Worker: 15/min. Ceiling: 20/min.\n"),
+            ("PLAN.md", "\n- Worker dispatch at 25/min.\n"),
+        ):
+            p = docs / name
+            p.write_text(p.read_text(encoding="utf-8") + extra, encoding="utf-8")
+        proc = _run_validate(docs, target_phase="07-MVP")
+        if proc.returncode == 0:
+            errors.append("Rate-limit drift not blocked: exit 0.")
+        if "Rate-limit spec drift" not in proc.stdout:
+            errors.append(f"Expected rate-limit drift message: {proc.stdout!r}")
+    return errors
+
+
 CHECKS = [
     ("frontmatter positive (all skills)", check_frontmatter_positive),
     ("frontmatter negative (broken SKILL.md rejected)", check_broken_frontmatter_rejected),
     ("spec gate positive (heavy-fleet-ttf)", check_spec_gate_positive),
     ("spec gate negative (illegal phase jump blocked)", check_illegal_phase_jump_blocked),
     ("spec gate negative (missing PLAN.md blocks 07-MVP)", check_missing_plan_blocks_mvp),
+    ("completion gate rejects 'deferred' VERIFICATION", check_completion_gate_rejects_deferred),
+    ("SYS-in-PLAN traceability enforced", check_sys_in_plan_enforced),
+    ("rate-limit drift (3+ values) blocked", check_rate_limit_drift_blocked),
 ]
 
 

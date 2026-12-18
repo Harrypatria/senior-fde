@@ -44,6 +44,7 @@ class RiskIn(BaseModel):
     on_hand: float | None = None
     velocity_per_day: float | None = None
     promo_uplift: float | None = None
+    promo_week: str | None = None  # ISO-week bucket; defaults to current UTC ISO week
 
 
 @app.get("/health")
@@ -91,7 +92,8 @@ def risk(body: RiskIn):
     if db.has_open_transfer(body.sku, body.node_id):
         db.log_audit("SUPPRESSED_DUPLICATE", f"{body.node_id}/{body.sku}")
         return JSONResponse({"decision": "SUPPRESSED_DUPLICATE", "dos_days": round(dos, 2)}, status_code=202)
-    promo_week = "W00"
+    import datetime as _dt
+    promo_week = body.promo_week or _dt.datetime.now(_dt.timezone.utc).strftime("%GW%V")
     idem = f"{body.sku}:{body.node_id}:{promo_week}"
     tid = f"TO-{uuid.uuid4().hex[:8].upper()}"
     if not db.insert_transfer(tid, body.sku, body.node_id, idem):

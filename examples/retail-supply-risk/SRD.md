@@ -7,7 +7,7 @@
 | REQ-01 | SYS-01 | Censored lead-time percentile estimator | Eval compares P50/P90 vs fixtures |
 | REQ-02 | SYS-02 | Risk + DOS endpoint with promo uplift | POST /api/v1/risk returns dos_days |
 | REQ-03 | SYS-03 | Transfer gate + EDI dedup | Replay returns SUPPRESSED_DUPLICATE |
-| REQ-04 | SYS-04 | Rate-limited worker (18/min, 3 retries) | 429 burst simulation |
+| REQ-04 | SYS-04 | Rate-limited worker (15/min, 3 retries) | 429 burst simulation |
 | REQ-04 | SYS-05 | Multi-node risk dashboard | GET /api/v1/nodes |
 
 ## 2. Architecture & Technology Stack
@@ -22,7 +22,7 @@
 - **SYS-01**: From (lead_days, event_observed) estimate P50/P90 lead time per supplier lane.
 - **SYS-02**: `dos_days = on_hand / max(velocity * promo_uplift, epsilon)`; risk = HIGH if dos_days < promo_cover_days.
 - **SYS-03**: When risk HIGH, enqueue transfer if no open order; idempotency_key = `{sku}:{node}:{promo_week}`.
-- **SYS-04**: Worker every 4s (~15/min), max 3 retries on 429.
+- **SYS-04**: Worker every 4.0s (15/min target, under 20/min ERP ceiling), max 3 retries on 429.
 
 ## 4. Data Models & API Contracts
 

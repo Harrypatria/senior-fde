@@ -63,6 +63,80 @@ def check_state_transition(docs_dir: Path, target_phase: str) -> list[str]:
     return errors
 
 
+def check_sys_in_plan(docs_dir: Path) -> list[str]:
+    """Every SYS-XX in SRD.md must appear in PLAN.md.
+
+    Catches the case where a SYS line is declared in SRD but never scheduled into
+    any PLAN wave (and therefore never implemented). First surfaced by the
+    retail-supply-risk SYS-04 worker gap.
+    """
+    srd = docs_dir / "SRD.md"
+    plan = docs_dir / "PLAN.md"
+    if not srd.exists() or not plan.exists():
+        return []
+    srd_sys = set(re.findall(r"\bSYS-\d+\b", srd.read_text(encoding="utf-8")))
+    plan_sys = set(re.findall(r"\bSYS-\d+\b", plan.read_text(encoding="utf-8")))
+    missing = sorted(srd_sys - plan_sys)
+    if missing:
+        return [
+            f"PLAN gap: {', '.join(missing)} declared in SRD.md but absent from PLAN.md."
+        ]
+    return []
+
+
+_RATE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:req\s*/\s*min|/\s*min|per\s+minute)", re.IGNORECASE)
+
+
+def check_rate_limit_consistency(docs_dir: Path) -> list[str]:
+    """Flag suspicious rate-limit drift across BRD, SRD, PLAN.
+
+    Policy: two distinct values are legitimate (one external ceiling, one worker
+    rate). Three or more values across BRD+SRD+PLAN indicates spec drift and is
+    rejected. First surfaced as finding #10 on retail-supply-risk (15 / 18 / 20).
+    """
+    seen: set[str] = set()
+    for name in ("BRD.md", "SRD.md", "PLAN.md"):
+        p = docs_dir / name
+        if not p.exists():
+            continue
+        for match in _RATE_RE.findall(p.read_text(encoding="utf-8")):
+            seen.add(match)
+    if len(seen) >= 3:
+        return [
+            f"Rate-limit spec drift: {sorted(seen)} distinct '/min' values across "
+            f"BRD/SRD/PLAN (expected at most two: external ceiling and worker rate)."
+        ]
+    return []
+
+
+def check_completion_evidence(docs_dir: Path) -> list[str]:
+    """Only runs when target phase is 09-HANDOFF or COMPLETED.
+
+    VERIFICATION.md must exist and must carry at least one `[PASS]` row AND must
+    not carry any `deferred` / `TBD` / `pending` markers in its acceptance claims.
+    Guards against the retail-supply-risk pattern: COMPLETED declared on a
+    VERIFICATION.md that only said "Runtime eval: deferred".
+    """
+    vfile = docs_dir / "VERIFICATION.md"
+    if not vfile.exists() or vfile.stat().st_size == 0:
+        return [f"Completion gate: {vfile} is missing or empty."]
+    text = vfile.read_text(encoding="utf-8")
+    errors: list[str] = []
+    for marker in ("deferred", "TBD", "tbd", "pending"):
+        if marker in text:
+            errors.append(
+                f"Completion gate: VERIFICATION.md still contains '{marker}'. "
+                f"Replace with a [PASS] or [FAIL] row before advancing to 09-HANDOFF."
+            )
+            break
+    if "[PASS]" not in text:
+        errors.append(
+            "Completion gate: VERIFICATION.md has no [PASS] rows; "
+            "runtime evidence per REQ-XX is required."
+        )
+    return errors
+
+
 def validate_docs(
     docs_dir: Path, target_phase: str | None = None
 ) -> tuple[bool, list[str], int]:
@@ -102,6 +176,12 @@ def validate_docs(
         errors.append(
             f"Traceability gap: {', '.join(missing_in_srd)} found in BRD.md but missing in SRD.md."
         )
+
+    errors.extend(check_sys_in_plan(docs_dir))
+    errors.extend(check_rate_limit_consistency(docs_dir))
+
+    if target_phase in ("09-HANDOFF", "COMPLETED"):
+        errors.extend(check_completion_evidence(docs_dir))
 
     uml_dir = docs_dir / "uml"
     if uml_dir.is_dir():
