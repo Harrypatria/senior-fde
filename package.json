@@ -16,6 +16,10 @@
     ".claude-plugin/",
     ".codex-plugin/",
     ".cursor-plugin/",
+    ".antigravity-plugin/",
+    ".hermes-plugin/",
+    ".kimi-plugin/",
+    ".muse-plugin/",
     "gemini-extension.json",
     "README.md",
     "LICENSE"
