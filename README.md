@@ -21,7 +21,7 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 
 <br/>
 
-> **Release — v1.1.0 (2026-12-18).** Kaplan-Meier lead-time estimator with honest `p90 = null` on heavy censoring. SYS-04 rate-limited worker with circuit breaker and reproducible 429 burst test. Four new skills: `eval-design`, `rollout`, `enable`, `codify`. Retail-supply-risk showcase advances to `COMPLETED` with six `[PASS]` rows in `VERIFICATION.md`. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.0) · `npx senior-fde@1.1.0 install`
+> **Release — v1.1.1 (2026-12-18).** Monochrome light-mode redesign across all three showcases (Claude.ai / Perplexity aesthetic). Energy-ops GraphRAG becomes a two-pane chat interface with color-coded node types. Four new harness plugins: Antigravity, Hermes, Kimi, Muse. Windows PowerShell and cmd.exe run docs. Fixes retail MVP bugs around SQLite file-locking, `init_db(reset=False)`, and the default ERP URL on non-default ports. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.1) · `npx senior-fde@1.1.1 install`
 
 <br/>
 
