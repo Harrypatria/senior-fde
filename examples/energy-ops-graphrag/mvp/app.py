@@ -277,7 +277,7 @@ with left:
 
     # Message history
     for msg in st.session_state.messages:
-        with st.chat_message(msg["role"], avatar="H" if msg["role"] == "user" else "G"):
+        with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
             if msg.get("nodes"):
                 with st.expander(f"Provenance · {len(msg['nodes'])} nodes, {len(msg['edges'])} edges"):
