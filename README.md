@@ -21,6 +21,10 @@ Turn customer discovery notes and real-world OT/ERP constraints into a validated
 
 <br/>
 
+> **Release — v1.1.0 (2026-12-18).** Kaplan-Meier lead-time estimator with honest `p90 = null` on heavy censoring. SYS-04 rate-limited worker with circuit breaker and reproducible 429 burst test. Four new skills: `eval-design`, `rollout`, `enable`, `codify`. Retail-supply-risk showcase advances to `COMPLETED` with six `[PASS]` rows in `VERIFICATION.md`. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.0) · `npx senior-fde@1.1.0 install`
+
+<br/>
+
 ## Why this exists
 
 Your AI coding agent can write code. It cannot write a traceable specification, enforce an ERP contract, or prove a right-censored model is correct before it ships. That gap is where industrial AI deployments die: two weeks of plausible-looking FastAPI, zero audit trail, a demo that collapses the first time real telemetry hits it.
