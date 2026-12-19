@@ -19,7 +19,7 @@
 
 <br/>
 
-> **Release — v1.1.1 (2026-12-18).** Monochrome light-mode redesign across all three showcases. Energy-ops GraphRAG becomes a two-pane chat interface with color-coded node types. Four new harness plugins: Antigravity, Hermes, Kimi, Muse. Windows PowerShell and cmd.exe run docs. Fixes retail MVP bugs around SQLite file-locking, `init_db(reset=False)`, and the default ERP URL on non-default ports. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.1) · `npx senior-fde@1.1.1 install`
+> **Release — v1.1.2 (2026-12-19).** Monochrome light-mode redesign across all three showcases. Energy-ops GraphRAG becomes a two-pane chat interface with color-coded node types. Four new harness plugins: Antigravity, Hermes, Kimi, Muse. Windows PowerShell and cmd.exe run docs. Fixes retail MVP bugs around SQLite file-locking, `init_db(reset=False)`, and the default ERP URL on non-default ports. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.2) · `npx senior-fde@1.1.2 install`
 
 <br/>
 
