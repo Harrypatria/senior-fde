@@ -43,7 +43,7 @@
 Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). Runtime evidence in [`VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 <p align="center">
-  <img src="examples/energy-ops-graphrag/assets/schematic.jpeg" alt="Senior FDE spec-to-MVP pipeline schematic" width="600">
+  <img src="examples/energy-ops-graphrag/assets/schematic.jpeg" alt="Senior FDE spec-to-MVP pipeline schematic" width="1200">
 </p>
 
 <br/>
