@@ -1,0 +1,10 @@
+flowchart LR
+  Relay["Inbound Email Relay"] --> UC1(["REQ-01: Extract Root Request from Full Thread"])
+  UC1 --> UC2(["REQ-02: Suggest Record Type & Owner"])
+  UC2 --> UC3(["REQ-03: Content-Hash Idempotency Gate"])
+  UC3 --> UC4(["REQ-04: High-Value Approval Gate (>= $50k)"])
+  Operator["Triage Operator"] --> UC4
+  UC4 --> CRM["CRM Record Store (Case / Opportunity / Task)"]
+  UC4 --> UC5(["REQ-05: Decision Log Writer"])
+  Reviewer["Sales Ops Lead"] --> UC6(["REQ-06: OLA Scorecard & Verification Report"])
+  UC5 -.->|feeds counts to| UC6

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CRM Thread Triage - Senior FDE MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-900:#0f1113;--ink-800:#1b1e22;--ink-700:#2e3238;--ink-500:#5f6670;
+    --ink-400:#8a9099;--ink-300:#c9ccd1;--ink-200:#e7e9ec;--ink-100:#f2f3f5;--ink-50:#f9fafb;
+    --surface:#ffffff;--surface-ink:#ffffff;
+    --ok:#1f7a4c;--ok-bg:#e8f5ee;--ok-br:#b7dcc6;
+    --warn:#8a5a00;--warn-bg:#fcf3e3;--warn-br:#e9d5a6;
+    --danger:#a1251a;--danger-bg:#fbeceb;--danger-br:#eec0bb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ink-50);color:var(--ink-900);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5}
+  code,.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+  header{padding:28px 32px 20px;border-bottom:1px solid var(--ink-200);background:var(--surface)}
+  header h1{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-0.01em}
+  header p{margin:0;color:var(--ink-500);font-size:13px}
+  main{padding:24px 32px 64px;max-width:1280px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:24px}
+  .kpi{background:var(--surface);border:1px solid var(--ink-200);border-radius:10px;padding:14px 16px}
+  .kpi .lbl{font-size:11px;letter-spacing:0.04em;color:var(--ink-500);text-transform:uppercase;font-weight:600}
+  .kpi .val{font-size:22px;font-weight:600;margin-top:4px;letter-spacing:-0.02em}
+  .kpi .sub{font-size:12px;color:var(--ink-500);margin-top:2px}
+  .kpi.pass .val{color:var(--ok)}
+  .kpi.fail .val{color:var(--danger)}
+  section{background:var(--surface);border:1px solid var(--ink-200);border-radius:10px;margin-bottom:20px}
+  section h2{margin:0;padding:14px 18px;font-size:13px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink-700);border-bottom:1px solid var(--ink-200);display:flex;justify-content:space-between;align-items:center}
+  section h2 .cta{display:flex;gap:8px}
+  button{font:inherit;padding:6px 12px;border:1px solid var(--ink-300);background:var(--surface);border-radius:6px;cursor:pointer;color:var(--ink-800)}
+  button:hover{background:var(--ink-100)}
+  button.primary{background:var(--ink-900);color:var(--surface-ink);border-color:var(--ink-900)}
+  button.primary:hover{background:var(--ink-800)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--ink-100)}
+  th{background:var(--ink-50);font-weight:600;color:var(--ink-500);font-size:11px;text-transform:uppercase;letter-spacing:0.04em}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.02em}
+  .b-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-br)}
+  .b-warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-br)}
+  .b-danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-br)}
+  .b-neutral{background:var(--ink-100);color:var(--ink-700);border:1px solid var(--ink-200)}
+  .empty{padding:20px 18px;color:var(--ink-500);font-style:italic;font-size:13px}
+  .hint{padding:0 18px 14px;color:var(--ink-500);font-size:12px}
+  @media (max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CRM Thread Triage</h1>
+  <p>Governed email-thread triage with six Outcome-Level Agreements as the acceptance gate. Senior FDE MVP, read-only mirror of the live SQLite store.</p>
+</header>
+<main>
+
+  <section>
+    <h2>Outcome-Level Agreements
+      <span class="cta">
+        <button id="refresh">Refresh</button>
+        <button id="run-verify" class="primary">Re-run full sample</button>
+      </span>
+    </h2>
+    <div class="grid" id="ola-grid"><div class="empty">Loading...</div></div>
+    <div class="hint">Re-run triggers <code>GET /api/v1/verification</code> which resets processing state, replays all 28 threads, and re-scores OLA-1..OLA-5.</div>
+  </section>
+
+  <section>
+    <h2>Hold queue (accounts >= $50k)</h2>
+    <div id="pending"><div class="empty">Loading...</div></div>
+  </section>
+
+  <section>
+    <h2>Decision log (latest 25)</h2>
+    <div id="decisions"><div class="empty">Loading...</div></div>
+  </section>
+
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const fmt = (v) => v == null ? '-' : v;
+
+function badge(status){
+  if(status==='WRITTEN' || status==='APPROVED_AND_WRITTEN') return '<span class="badge b-ok">'+status+'</span>';
+  if(status==='HOLD_FOR_APPROVAL') return '<span class="badge b-warn">'+status+'</span>';
+  if(status==='SUPPRESSED_DUPLICATE') return '<span class="badge b-neutral">'+status+'</span>';
+  return '<span class="badge b-neutral">'+status+'</span>';
+}
+
+async function loadOLA(){
+  const r = await fetch('/api/v1/verification'); const d = await r.json();
+  const rows = [
+    ['OLA-1','Root request',d.ola_1.correct+'/'+d.ola_1.total,'>= 18/20',d.ola_1.pass],
+    ['OLA-2','Record + owner',d.ola_2.correct+'/'+d.ola_2.total,'>= 17/20',d.ola_2.pass],
+    ['OLA-3','Replay dedup',d.ola_3.extra_records_created+' extra','0 extra',d.ola_3.pass],
+    ['OLA-4','High-value held',d.ola_4.held_for_approval+'/'+d.ola_4.high_value_threads,'100%',d.ola_4.pass],
+    ['OLA-5','Decision log',d.ola_5.complete+'/'+d.ola_5.expected,'complete rows',d.ola_5.pass],
+    ['Overall','Acceptance',d.overall_pass?'PASS':'FAIL','all five pass',d.overall_pass],
+  ];
+  $('#ola-grid').innerHTML = rows.map(([lbl,sub,val,target,pass]) =>
+    `<div class="kpi ${pass?'pass':'fail'}"><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub} · target ${target}</div></div>`
+  ).join('');
+}
+
+async function loadPending(){
+  const r = await fetch('/api/v1/pending'); const rows = await r.json();
+  if(!rows.length){ $('#pending').innerHTML = '<div class="empty">No pending approvals. Re-run the sample to repopulate.</div>'; return; }
+  $('#pending').innerHTML = `<table><thead><tr><th>Thread</th><th>Account</th><th>Record</th><th>Owner</th><th>Action</th></tr></thead><tbody>` +
+    rows.map(p => `<tr><td class="mono">${p.thread_id}</td><td class="mono">${p.account_id}</td><td>${p.record_type}</td><td class="mono">${p.owner_email}</td>
+    <td><button data-thread="${p.thread_id}" class="approve primary">Approve</button></td></tr>`).join('') + `</tbody></table>`;
+  document.querySelectorAll('.approve').forEach(b => b.addEventListener('click', async (e) => {
+    const tid = e.target.getAttribute('data-thread');
+    await fetch('/api/v1/approve', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({thread_id: tid})});
+    loadPending(); loadDecisions();
+  }));
+}
+
+async function loadDecisions(){
+  const r = await fetch('/api/v1/decisions?limit=25'); const rows = await r.json();
+  if(!rows.length){ $('#decisions').innerHTML = '<div class="empty">No decisions yet. Run the full sample from the top-right button.</div>'; return; }
+  $('#decisions').innerHTML = `<table><thead><tr><th>Thread</th><th>Intent</th><th>Record</th><th>Owner</th><th>Status</th><th>When</th></tr></thead><tbody>` +
+    rows.map(d => `<tr><td class="mono">${d.thread_id}</td><td>${d.extracted_request}</td><td>${d.suggested_record_type}</td><td class="mono">${d.suggested_owner}</td><td>${badge(d.approval_status)}</td><td class="mono">${d.created_at}</td></tr>`).join('') + `</tbody></table>`;
+}
+
+async function refreshAll(){ await Promise.all([loadOLA(), loadPending(), loadDecisions()]); }
+
+$('#refresh').addEventListener('click', refreshAll);
+$('#run-verify').addEventListener('click', async () => {
+  const btn = $('#run-verify'); btn.disabled = true; btn.textContent = 'Running...';
+  await fetch('/api/v1/verification/write', {method:'POST'});
+  await refreshAll();
+  btn.disabled = false; btn.textContent = 'Re-run full sample';
+});
+
+refreshAll();
+</script>
+</body>
+</html>

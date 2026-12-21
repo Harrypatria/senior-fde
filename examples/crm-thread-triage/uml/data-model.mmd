@@ -1,0 +1,50 @@
+erDiagram
+  ACCOUNT ||--o{ CRM_RECORD : owns
+  ACCOUNT ||--o{ PENDING_APPROVAL : gates
+  CRM_RECORD ||--|| IDEMPOTENCY_RECORD : keyed_by
+  PENDING_APPROVAL ||--|| IDEMPOTENCY_RECORD : keyed_by
+  DECISION_LOG }o--|| ACCOUNT : records
+  ACCOUNT {
+    string account_id PK
+    string name
+    int annual_value_usd
+    string owner_email
+    string segment
+    string industry
+    string region
+    string renewal_month
+    string health_flag
+  }
+  CRM_RECORD {
+    string id PK
+    string thread_id
+    string account_id FK
+    string record_type
+    string owner_email
+    string idempotency_key UK
+    datetime created_at
+  }
+  PENDING_APPROVAL {
+    int id PK
+    string thread_id
+    string account_id FK
+    string record_type
+    string owner_email
+    string idempotency_key
+    string status
+    datetime created_at
+  }
+  IDEMPOTENCY_RECORD {
+    string idempotency_key PK
+    string thread_id
+    datetime created_at
+  }
+  DECISION_LOG {
+    int id PK
+    string thread_id
+    string extracted_request
+    string suggested_record_type
+    string suggested_owner
+    string approval_status
+    datetime created_at
+  }

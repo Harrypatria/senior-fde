@@ -1,0 +1,32 @@
+sequenceDiagram
+  autonumber
+  actor Relay as Inbound Email Relay
+  participant API as Triage Service
+  participant Ext as Root-Request Extractor
+  participant Gate as Idempotency + Governance Gate
+  participant Log as Decision Log
+  participant CRM as CRM Record Store
+  actor Op as Triage Operator
+  Relay->>API: POST /api/v1/triage (thread_id, account_id, raw_body)
+  API->>Ext: Extract root request from whole thread + jargon map
+  Ext-->>API: extracted_request, suggested_record_type, suggested_owner
+  API->>Gate: compute sha1(account_id + root_snippet)
+  alt Idempotency key already seen
+    Gate-->>API: SUPPRESSED_DUPLICATE
+    API->>Log: write log row (approval_status=SUPPRESSED_DUPLICATE)
+    API-->>Relay: 202 SUPPRESSED_DUPLICATE
+  else First time this key
+    alt annual_value_usd >= 50000 (high-value)
+      Gate->>Gate: insert PendingApproval(status=PENDING)
+      API->>Log: write log row (approval_status=HOLD_FOR_APPROVAL)
+      API-->>Relay: 202 HOLD_FOR_APPROVAL
+      Op->>API: POST /api/v1/approve {thread_id}
+      API->>CRM: insert crm_record with idempotency_key
+      API->>Log: write log row (approval_status=APPROVED_AND_WRITTEN)
+      API-->>Op: 200 { record_id }
+    else annual_value_usd < 50000
+      API->>CRM: insert crm_record with idempotency_key
+      API->>Log: write log row (approval_status=WRITTEN)
+      API-->>Relay: 202 WRITTEN
+    end
+  end
