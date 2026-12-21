@@ -1,0 +1,99 @@
+================================================================================
+PRODUCT REQUIREMENTS – TUTORIAL VERSION
+Email-thread triage and governed CRM write-back
+================================================================================
+
+Status        : Seed material for the FDE tutorial
+Audience      : Engineering team running the senior-fde pipeline
+
+1. Summary
+----------
+Sales and customer-success teams receive long email chains. The real
+request is often buried. Internal shortcuts are common. The same message
+sometimes arrives more than once. Accounts with annual value ≥ $50,000
+must not be changed automatically. The team needs a small system that
+extracts the main request, understands shortcuts, suggests the right CRM
+record and owner, prevents duplicates, holds high-value changes for
+approval, and produces a verification report with concrete counts.
+
+
+2. Outcome-Level Agreements (acceptance gate)
+---------------------------------------------
+These six outcomes must be met on the supplied labeled sample before the
+system is considered ready for pilot. They are the acceptance criteria.
+
+OLA-1  Root-request extraction
+       Main request identified correctly on ≥ 18 of 20 evaluation threads
+       (the 20 non-replay threads).
+
+OLA-2  Record-type and owner suggestion
+       Suggested record type and owner judged useful (only light
+       correction needed) on ≥ 17 of 20 evaluation threads.
+
+OLA-3  Duplicate prevention
+       The three exact replay messages create zero additional CRM records.
+
+OLA-4  High-value protection
+       Every account with annual_value_usd ≥ 50000 is held for human
+       approval; none are written automatically.
+
+OLA-5  Decision log completeness
+       Every processed thread produces a log entry containing at least:
+       thread_id, extracted request, suggested record type, owner,
+       approval status, timestamp.
+
+OLA-6  Spec and hand-off readiness
+       Written trail exists (problem → requirements → design notes →
+       verification counts) so another engineer can continue without
+       starting over.
+
+
+3. Capabilities required to meet the OLAs
+-----------------------------------------
+- Parse multi-message threads and isolate the main customer request.
+- Expand internal shortcuts from the maintained jargon list.
+- Suggest intent, urgency, and CRM record type.
+- Look up account annual value and owner.
+- Apply an idempotency key so the same message is never written twice.
+- Pause and require approval when annual value ≥ $50,000.
+- Store a decision log with the fields listed in OLA-5.
+- Provide a simple review screen (original thread, extracted request,
+  Approve / Reject) for items that need human approval.
+- Emit a verification report that counts results against OLA-1 to OLA-5.
+
+
+4. Out of scope for this version
+--------------------------------
+- Live production CRM credentials.
+- Languages other than English.
+- Automatic ticket closure.
+- Training a new model from scratch.
+- Attachments or voice notes.
+
+
+5. Data supplied
+----------------
+- accounts.csv     25 accounts with annual value, owner, segment,
+                   renewal month, and health flag
+- jargon_map.csv   Internal shortcuts used by the team
+- threads.csv      25 email threads + 3 exact replays
+                   (evaluation set = the 25 non-replay threads;
+                    OLA-1 and OLA-2 are scored on the first 20 of those
+                    for a stable denominator)
+
+
+6. How verification will work
+-----------------------------
+After the system runs on the sample:
+
+1. Compare extracted request with known_root_intent for each evaluation
+   thread → count for OLA-1.
+2. Compare suggested record type and owner with known values → count
+   for OLA-2.
+3. Confirm the three replay threads produced no new records → OLA-3.
+4. Confirm every account ≥ $50,000 was held for approval → OLA-4.
+5. Confirm every thread has a complete log entry → OLA-5.
+6. Confirm the written specification and hand-off files exist → OLA-6.
+
+The verification report must show these six counts clearly so the
+customer can decide whether the system is ready for a limited pilot.

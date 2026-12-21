@@ -1,0 +1,25 @@
+term,meaning,used_by,example_context
+ACV,Annual contract value (deal size),sales and finance,This ACV is above our threshold
+ARR,Annual recurring revenue,finance,ARR dropped after the partial churn
+CSAT,Customer satisfaction score,customer success,Latest CSAT survey
+CSAT drop,Customer satisfaction score went down,customer success,CSAT drop last quarter
+P0,Highest priority / critical,support,Treat this as P0
+P1,High priority,support,P1 – needs same-day response
+NPS,Net Promoter Score,customer success,NPS survey results
+NPS-red,NPS score in the danger zone,customer success,Account is NPS-red
+QBR,Quarterly business review,customer success,Schedule the QBR
+SSO,Single sign-on,product and support,Need SSO enabled
+SAML,Security assertion markup language (SSO method),product,SAML SSO required
+SEV-1,Severity 1 – serious production problem,support,This is a SEV-1
+SEV-2,Severity 2 – major degradation,support,SEV-2 performance issue
+billing contact,Person who receives invoices,finance and support,Update billing contact
+churn risk,Customer may not renew,customer success,Clear churn risk signal
+AE,Account executive (sales owner),sales,Loop in the AE
+CSM,Customer success manager,customer success,CSM already knows
+NBD,Next business day,support,NBD response expected
+SLA,Service level agreement,support,Within SLA
+SOC 2,Security compliance framework,compliance and support,SOC 2 evidence package
+IdP,Identity provider,product and support,Old IdP still referenced
+MFA,Multi-factor authentication,product and support,MFA must be enforced
+API rate limit,Maximum calls allowed per time window,product and support,Hitting API rate limit
+go-live,Date the customer starts using the product,implementation,Missed go-live date

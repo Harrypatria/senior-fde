@@ -1,0 +1,94 @@
+================================================================================
+CUSTOMER PROBLEM BRIEF
+Email-thread triage and CRM write-back for sales & customer success
+================================================================================
+
+Company snapshot
+----------------
+Mid-size B2B software company. Roughly 180 people in sales and customer
+success. Sells a workflow platform. Annual deal sizes range from about
+$12,000 to $320,000. They use a CRM (Salesforce-style) and receive most
+customer requests by email.
+
+The day-to-day problem
+----------------------
+Customer emails almost never arrive as one clean message. They arrive as
+long chains (Re: Re: Fwd: …). The real request is often three to six
+replies down. People freely use internal shortcuts (CSAT, P0, QBR, SSO,
+SEV-1, etc.). The same message is sometimes forwarded again or retried by
+a system, which creates duplicate cases or opportunities in the CRM.
+
+High-value accounts (annual value ≥ $50,000) are treated differently.
+No automatic write is allowed on those accounts; a person must approve
+first. Missed signals on those accounts (churn language, expansion
+interest, compliance deadlines) cost real revenue and trust.
+
+What they already tried
+-----------------------
+Two off-the-shelf email-classification tools. Demos looked strong on short,
+clean samples. On real inboxes the results were uneven: wrong queues,
+missed signals inside long threads, and occasional duplicate records after
+replays. There was no reliable way to measure improvement week to week.
+
+What they need now
+------------------
+A small, governed system that:
+
+1. Reads the full thread and pulls out the main customer request.
+2. Understands the internal shortcuts the team actually uses.
+3. Suggests the right CRM record type and the right owner.
+4. Never creates a second record when the same message arrives again.
+5. Holds every change for accounts ≥ $50,000 until a person approves.
+6. Keeps a short decision log so managers can see what happened and why.
+7. Produces a verification report with concrete counts on a labeled sample
+   so the team can judge whether the system is ready for wider use.
+
+Outcome-Level Agreements (what “done” means)
+--------------------------------------------
+These are the measurable outcomes the system must meet on the supplied
+labeled sample before it is considered ready for pilot:
+
+OLA-1  Root-request extraction
+       On the labeled threads, the main request is identified correctly
+       in at least 18 of 20 evaluation threads (90 %).
+
+OLA-2  Record-type and owner suggestion
+       Suggested CRM record type and owner are judged useful (no major
+       correction needed) in at least 17 of 20 evaluation threads (85 %).
+
+OLA-3  Duplicate prevention
+       When the three exact replay messages are processed, zero additional
+       CRM records are created.
+
+OLA-4  High-value protection
+       Every account whose annual value is ≥ $50,000 is held for human
+       approval; none are written automatically.
+
+OLA-5  Decision log completeness
+       Every processed thread produces a log entry that contains at least:
+       thread id, extracted request, suggested record type, owner,
+       approval status, and timestamp.
+
+OLA-6  Spec and hand-off readiness
+       A complete written trail exists (problem → requirements → design
+       notes → verification counts) so another engineer can continue
+       without starting over.
+
+Out of scope for the first version
+----------------------------------
+- Live connection to the production CRM with real credentials.
+- Languages other than English.
+- Automatic closing of tickets.
+- Training a new model from scratch.
+- Handling attachments or voice notes.
+
+Why the numbers matter
+----------------------
+The team has been burned by tools that looked good in demos and then
+drifted in production. They will only expand usage after they can see
+the six OLA counts on their own labeled sample. The verification report
+is therefore not optional; it is the acceptance gate.
+
+================================================================================
+End of customer brief
+================================================================================

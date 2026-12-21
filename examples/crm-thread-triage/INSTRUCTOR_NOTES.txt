@@ -1,0 +1,32 @@
+Instructor notes (not part of the customer package)
+===================================================
+
+Purpose
+-------
+Give participants a customer situation that is complex enough to exercise
+the full FDE path and that ends with six concrete, measurable outcomes
+(OLAs). The OLAs are the acceptance gate the customer would actually use.
+
+What makes this more than a toy example
+---------------------------------------
+- 25 accounts with realistic deal-size distribution and a clear $50k
+  threshold.
+- 25 threads that include nested history, mixed intents, compliance
+  deadlines, churn language, and production-severity language.
+- 3 exact replays so duplicate handling can be proven, not just claimed.
+- Six OLAs that can be counted automatically from the verification run.
+
+How to use the OLAs in the masterclass
+--------------------------------------
+1. At the start, show the six OLAs as the definition of “done”.
+2. After the pipeline finishes, open the verification report and count
+   each OLA in front of the room.
+3. Discuss which OLAs were hardest and what the next improvement would be.
+4. Emphasise that the numbers come from the customer’s own labeled sample,
+   not from a vendor demo set.
+
+Language discipline
+-------------------
+Keep participant-facing documents free of inflated accuracy promises.
+The only numbers that matter are the ones measured on this sample against
+the six OLAs.

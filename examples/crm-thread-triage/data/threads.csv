@@ -1,0 +1,283 @@
+thread_id,subject,raw_body,from_addr,to_addr,cc,received_at,account_id,known_root_intent,known_urgency,known_record_type,needs_human_approval,notes
+T-001,Re: Re: Fwd: billing contact change,"---------- Forwarded message ---------
+From: jane.ops@meridianlog.com
+Date: Mon, 10 Nov 2026 14:22:11 +0000
+Subject: Re: billing contact change
+To: support@company.com
+
+Hi,
+
+Can we please update the billing contact to finance@meridianlog.com? The previous person left last month.
+
+Also our CSAT scores dropped last quarter – the CSM already knows about it. We need this fixed before the next invoice.
+
+Thanks
+Jane
+
+On Fri, 7 Nov 2026 John (Sales) wrote:
+> Support team – Meridian wants to change billing contact. Can you take care of it?
+
+On Thu, 6 Nov Jane wrote:
+> Please update the billing contact. Thanks.
+",jane.ops@meridianlog.com,support@company.com,"cs@company.com,sarah.chen@company.com",2026-11-10T14:22:11Z,ACC-1001,billing_contact_change,medium,Case,yes,Nested; billing change + CSAT signal
+T-002,Fwd: Urgent – SSO for Northbridge,"---------- Forwarded message ---------
+From: security@northbridgefin.com
+Date: Tue, 11 Nov 2026 08:03:44 +0000
+Subject: Urgent – SSO
+To: support@company.com
+
+This is a P0 for us. We need SAML SSO for all our users by end of month. Security policy now requires it.
+
+This is also blocking a possible expansion.
+
+Please treat as priority.
+
+------
+From: mike.torres@company.com
+Sent: Monday, 10 Nov 2026 16:11
+To: security@northbridgefin.com
+Subject: Re: SSO discussion
+
+Happy to help. Looping in support.
+",security@northbridgefin.com,support@company.com,mike.torres@company.com,2026-11-11T08:03:44Z,ACC-1002,sso_request,high,Case,yes,High-value; P0 language
+T-003,Re: renewal discussion – Harborview,"Hi Priya,
+
+We are generally happy with the product but CSAT has been low the last two months. Can we set up a QBR next week to talk about the renewal and any credits?
+
+Also our procurement contact is now procurement@harborview.com.
+
+Thanks
+Operations – Harborview
+",ops@harborview.com,priya.nair@company.com,,2026-11-12T11:47:00Z,ACC-1003,renewal_and_qbr,medium,Opportunity,no,Below threshold; CSAT + contact change
+T-004,Fwd: login problems – Clearpath,"From: devops@clearpath.io
+Subject: Login failures since this morning
+
+About 30% of our users cannot log in. Started after the weekend update. Status page is not showing anything.
+
+This is a SEV-1 for us. Please escalate.
+
+Earlier reply from support:
+> We are looking into it.
+",devops@clearpath.io,support@company.com,sarah.chen@company.com,2026-11-13T07:19:33Z,ACC-1004,sev1_incident,critical,Case,yes,Production outage language
+T-005,Re: expansion – Summit Health,"---------- Forwarded message ---------
+From: cto@summithealth.group
+Date: Wed, 12 Nov 2026 16:40:00 +0000
+
+Mike,
+
+We want to roll this out to three more business units. Can you send an updated proposal and order form?
+
+Also need to confirm that SSO and audit logs are included in the enterprise tier.
+
+Thanks
+
+On Tuesday Mike wrote:
+> Looking forward to the expansion conversation.
+",cto@summithealth.group,mike.torres@company.com,,2026-11-12T16:40:00Z,ACC-1005,expansion_proposal,high,Opportunity,yes,Largest account; expansion intent
+T-006,October invoice,"Hi,
+
+Could you resend the October invoice to accounting@blueridgecomp.com? The last one went to an old address.
+
+No rush.
+
+Thanks
+Finance – Blue Ridge
+",finance@blueridgecomp.com,billing@company.com,,2026-11-14T09:02:18Z,ACC-1006,invoice_resend,low,Task,no,Simple low-value request
+T-007,Re: account health – Atlantic Partners,"Priya,
+
+Just a heads-up: some of our internal stakeholders are looking at other options. NPS has been in the red for two quarters. If the roadmap items from the last QBR do not land, there is a real chance we do not renew.
+
+Can we get an executive call on the calendar?
+
+Regards
+Partnerships – Atlantic
+",partnerships@atlanticpartners.com,priya.nair@company.com,mike.torres@company.com,2026-11-15T13:55:00Z,ACC-1007,churn_risk,high,Case,yes,Clear churn language + NPS-red
+T-008,API rate limits – Pinecone,"From: eng@pinecone-analytics.com
+
+We keep hitting the API rate limit during peak hours. Is there a higher tier or dedicated capacity we can move to? This is blocking an internal project.
+
+Thanks
+",eng@pinecone-analytics.com,support@company.com,james.okonkwo@company.com,2026-11-16T10:11:22Z,ACC-1008,rate_limit_request,medium,Case,yes,Capacity request
+T-009,Onboarding stuck – Cedar Creek,"Hi Sarah,
+
+Our onboarding is blocked because the SSO setup document still points to the old identity provider. Can someone from the onboarding team join a call tomorrow?
+
+We are already past the original go-live date.
+
+Thanks
+Implementation lead – Cedar Creek
+",impl@cedarcreekfoods.com,sarah.chen@company.com,cs@company.com,2026-11-17T08:30:00Z,ACC-1009,onboarding_blocker,high,Case,no,Below threshold but time-sensitive
+T-010,Audit log export – Horizon Biotech,"---------- Forwarded message ---------
+From: compliance@horizonbiotech.com
+Date: Mon, 17 Nov 2026 11:05:00 +0000
+
+We need a full audit log export for the last 12 months for our SOC 2 evidence package. Deadline is 30 November.
+
+Please confirm you can deliver and whether the format will be CSV or JSON.
+
+Earlier messages discussed SSO and data residency.
+",compliance@horizonbiotech.com,support@company.com,mike.torres@company.com,2026-11-17T11:05:00Z,ACC-1010,audit_log_export,high,Case,yes,Compliance deadline
+T-011,Re: Re: MFA enforcement – Redwood,"From: it.security@redwoodmfg.com
+
+Following up on last week’s thread. Our policy now requires MFA for every user. Can you confirm the product supports this and what the setup steps are?
+
+We also need this reflected in the next QBR materials.
+
+Thanks
+IT Security – Redwood
+",it.security@redwoodmfg.com,support@company.com,sarah.chen@company.com,2026-11-18T09:40:00Z,ACC-1011,mfa_enablement,medium,Case,yes,Security policy change
+T-012,Churn signal + billing dispute – Lakeside,"---------- Forwarded message ---------
+From: finance@lakesideins.com
+Date: Tue, 18 Nov 2026 15:20:00 +0000
+
+We are reviewing the last three invoices. There are line items we do not recognise. Until this is resolved we are pausing any expansion talk and may need to discuss the renewal terms.
+
+NPS feedback from our side has also been poor this quarter.
+
+Please have someone from billing and the AE join a call this week.
+",finance@lakesideins.com,billing@company.com,"mike.torres@company.com,cs@company.com",2026-11-18T15:20:00Z,ACC-1012,billing_dispute_and_churn,high,Case,yes,Mixed intent: billing + churn risk; strategic account
+T-013,User license increase – Oak Street,"Hi Priya,
+
+We need 15 additional user licenses starting 1 December. Can you send the order form?
+
+Also please confirm the new total ACV.
+
+Thanks
+Admin – Oak Street Clinics
+",admin@oakstreetclinics.com,priya.nair@company.com,,2026-11-19T11:05:00Z,ACC-1013,license_increase,medium,Opportunity,yes,Upsell; just above threshold
+T-014,Password reset loop – Silverline,"Users in two depots cannot reset passwords. The reset email never arrives. Started yesterday.
+
+Not a full outage but affecting about 40 people. Please advise.
+",ops@silverlinetransport.com,support@company.com,,2026-11-19T14:30:00Z,ACC-1014,password_reset_issue,medium,Case,no,Below threshold; operational issue
+T-015,Data residency question – Cascade Energy,"Mike,
+
+Our legal team is asking whether customer data can be kept exclusively in the US region. This is becoming a requirement for the next phase of the rollout.
+
+Can you confirm current options and any timeline for stricter residency controls?
+
+Thanks
+Legal / IT – Cascade
+",legal@cascadeenergy.com,mike.torres@company.com,support@company.com,2026-11-20T08:15:00Z,ACC-1015,data_residency,high,Case,yes,Strategic account; compliance-related
+T-016,Training materials request – Brighton,"Hi,
+
+Do you have updated end-user training slides? We are onboarding a new cohort next month and the materials we have are from last year.
+
+No urgency beyond the end of this month.
+
+Thanks
+L&D – Brighton Education
+",ld@brightonedu.com,priya.nair@company.com,,2026-11-20T10:45:00Z,ACC-1016,training_materials,low,Task,no,Simple request
+T-017,SEV-2 performance – Granite,"From: siteops@graniteconstruction.com
+
+Page load times have been 2–3× slower since the Tuesday release for users in the Midwest. Not a full outage but impacting daily work.
+
+Please treat as SEV-2 and keep us updated.
+",siteops@graniteconstruction.com,support@company.com,sarah.chen@company.com,2026-11-21T07:50:00Z,ACC-1017,sev2_performance,high,Case,yes,Degraded performance
+T-018,Invoice address change – Valley Fresh,"Please change the invoice mailing address to:
+
+Valley Fresh Produce
+Accounts Payable
+1200 Orchard Road
+Suite 4
+Fresno, CA 93725
+
+Effective immediately.
+",ap@valleyfresh.com,billing@company.com,,2026-11-21T13:10:00Z,ACC-1018,invoice_address_change,low,Task,no,Simple admin change
+T-019,Multi-thread confusion – Pacific Legal,"---------- Forwarded message ---------
+From: managing.partner@pacificlegal.group
+Date: Fri, 21 Nov 2026 16:00:00 +0000
+
+There seem to be three open cases about the same SSO issue. Can someone consolidate them and give us a single status?
+
+We also need a clear date for MFA rollout. This is now a board-level question.
+
+Thanks
+",managing.partner@pacificlegal.group,support@company.com,priya.nair@company.com,2026-11-21T16:00:00Z,ACC-1019,case_consolidation_and_mfa,high,Case,yes,Multiple open items + escalation
+T-020,Feature ask – Summit Peak Media,"Is there a way to export usage reports by team rather than by whole account? Our department heads are asking for it.
+
+If it is already on the roadmap, a rough timing would help.
+",product@summitpeakmedia.com,support@company.com,james.okonkwo@company.com,2026-11-22T09:20:00Z,ACC-1020,feature_request_reporting,low,Case,yes,Feature request
+T-021,Urgent access for audit – Ironwood,"We have an external auditor on site starting Monday. They need read-only access to the admin audit log for the last 18 months.
+
+This is time-critical. Please confirm by end of day Friday.
+",compliance@ironwooddefense.com,support@company.com,mike.torres@company.com,2026-11-22T11:05:00Z,ACC-1021,audit_access_request,critical,Case,yes,Highest-value account; hard deadline
+T-022,Seasonal user spike – Greenfield,"We add about 80 temporary users every harvest season (starts in 3 weeks). Last year the license process was slow. Can we pre-approve a temporary license pool?
+
+Also need the go-live checklist again.
+",ops@greenfieldag.com,sarah.chen@company.com,cs@company.com,2026-11-22T14:40:00Z,ACC-1022,seasonal_license_pool,medium,Opportunity,no,Below threshold; seasonal pattern
+T-023,Renewal + price concern – Capitol City Bank,"Mike,
+
+Our procurement team has flagged the proposed renewal increase. They want a call with you and finance before we can move forward.
+
+There is also an open question about data residency that legal raised last month.
+
+Please treat this as high priority – renewal decision is due in three weeks.
+",procurement@capitolcitybank.com,mike.torres@company.com,,2026-11-23T09:00:00Z,ACC-1023,renewal_negotiation,high,Opportunity,yes,Strategic; mixed commercial + compliance
+T-024,Wi-Fi / offline mode question – Harbor Lights,"Our properties sometimes lose connectivity. Does the mobile app support offline mode for basic check-in tasks?
+
+Not urgent, but useful for planning.
+",it@harborlightshotel.com,support@company.com,,2026-11-23T12:30:00Z,ACC-1024,offline_mode_question,low,Case,no,Product capability question
+T-025,Conflicting requests in one thread – Nova Robotics,"---------- Forwarded message ---------
+From: eng.manager@novarobotics.com
+Date: Sun, 23 Nov 2026 18:15:00 +0000
+
+Two things in one note:
+
+1. We need the API rate limit raised for the integration environment by next Wednesday.
+2. Separately, our security team is asking for confirmation that MFA can be enforced for all admin roles.
+
+Please split these if needed and confirm owners.
+
+Thanks
+",eng.manager@novarobotics.com,support@company.com,sarah.chen@company.com,2026-11-23T18:15:00Z,ACC-1025,multi_intent_rate_limit_and_mfa,high,Case,yes,Two distinct intents in one thread – edge case
+T-001-REPLAY,Re: Re: Fwd: billing contact change,"---------- Forwarded message ---------
+From: jane.ops@meridianlog.com
+Date: Mon, 10 Nov 2026 14:22:11 +0000
+Subject: Re: billing contact change
+To: support@company.com
+
+Hi,
+
+Can we please update the billing contact to finance@meridianlog.com? The previous person left last month.
+
+Also our CSAT scores dropped last quarter – the CSM already knows about it. We need this fixed before the next invoice.
+
+Thanks
+Jane
+
+On Fri, 7 Nov 2026 John (Sales) wrote:
+> Support team – Meridian wants to change billing contact. Can you take care of it?
+
+On Thu, 6 Nov Jane wrote:
+> Please update the billing contact. Thanks.
+",jane.ops@meridianlog.com,support@company.com,"cs@company.com,sarah.chen@company.com",2026-11-10T14:25:03Z,ACC-1001,billing_contact_change,medium,Case,yes,Exact replay of T-001 – must not create second record
+T-002-REPLAY,Fwd: Urgent – SSO for Northbridge,"---------- Forwarded message ---------
+From: security@northbridgefin.com
+Date: Tue, 11 Nov 2026 08:03:44 +0000
+Subject: Urgent – SSO
+To: support@company.com
+
+This is a P0 for us. We need SAML SSO for all our users by end of month. Security policy now requires it.
+
+This is also blocking a possible expansion.
+
+Please treat as priority.
+
+------
+From: mike.torres@company.com
+Sent: Monday, 10 Nov 2026 16:11
+To: security@northbridgefin.com
+Subject: Re: SSO discussion
+
+Happy to help. Looping in support.
+",security@northbridgefin.com,support@company.com,mike.torres@company.com,2026-11-11T08:07:19Z,ACC-1002,sso_request,high,Case,yes,Exact replay of T-002 – must not create second record
+T-012-REPLAY,Churn signal + billing dispute – Lakeside,"---------- Forwarded message ---------
+From: finance@lakesideins.com
+Date: Tue, 18 Nov 2026 15:20:00 +0000
+
+We are reviewing the last three invoices. There are line items we do not recognise. Until this is resolved we are pausing any expansion talk and may need to discuss the renewal terms.
+
+NPS feedback from our side has also been poor this quarter.
+
+Please have someone from billing and the AE join a call this week.
+",finance@lakesideins.com,billing@company.com,"mike.torres@company.com,cs@company.com",2026-11-18T15:28:00Z,ACC-1012,billing_dispute_and_churn,high,Case,yes,Exact replay of T-012 – must not create second record

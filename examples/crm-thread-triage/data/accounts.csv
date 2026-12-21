@@ -1,0 +1,26 @@
+account_id,name,annual_value_usd,owner_email,segment,industry,region,renewal_month,health_flag
+ACC-1001,Meridian Logistics,125000,sarah.chen@company.com,enterprise,Logistics,North America,2027-03,watch
+ACC-1002,Northbridge Financial,210000,mike.torres@company.com,strategic,Financial Services,EMEA,2027-01,healthy
+ACC-1003,Harborview Retail,48000,priya.nair@company.com,mid-market,Retail,APAC,2027-06,watch
+ACC-1004,Clearpath Software,87500,sarah.chen@company.com,enterprise,Technology,North America,2027-02,healthy
+ACC-1005,Summit Health Group,295000,mike.torres@company.com,strategic,Healthcare,North America,2026-12,healthy
+ACC-1006,Blue Ridge Components,18500,james.okonkwo@company.com,smb,Manufacturing,North America,2027-08,healthy
+ACC-1007,Atlantic Partners,95000,priya.nair@company.com,enterprise,Professional Services,EMEA,2027-04,at_risk
+ACC-1008,Pinecone Analytics,62000,james.okonkwo@company.com,mid-market,Technology,North America,2027-05,healthy
+ACC-1009,Cedar Creek Foods,37500,sarah.chen@company.com,mid-market,Food & Beverage,North America,2027-07,watch
+ACC-1010,Horizon Biotech,155000,mike.torres@company.com,enterprise,Biotech,North America,2027-03,healthy
+ACC-1011,Redwood Manufacturing,142000,sarah.chen@company.com,enterprise,Manufacturing,North America,2027-01,watch
+ACC-1012,Lakeside Insurance,178000,mike.torres@company.com,strategic,Insurance,EMEA,2026-12,at_risk
+ACC-1013,Oak Street Clinics,52000,priya.nair@company.com,mid-market,Healthcare,North America,2027-09,healthy
+ACC-1014,Silverline Transport,29000,james.okonkwo@company.com,smb,Logistics,North America,2027-11,healthy
+ACC-1015,Cascade Energy,265000,mike.torres@company.com,strategic,Energy,North America,2027-02,healthy
+ACC-1016,Brighton Education,41000,priya.nair@company.com,mid-market,Education,EMEA,2027-05,watch
+ACC-1017,Granite Construction,98000,sarah.chen@company.com,enterprise,Construction,North America,2027-04,healthy
+ACC-1018,Valley Fresh Produce,22000,james.okonkwo@company.com,smb,Food & Beverage,North America,2027-10,healthy
+ACC-1019,Pacific Legal Group,134000,priya.nair@company.com,enterprise,Professional Services,APAC,2027-03,watch
+ACC-1020,Summit Peak Media,67000,james.okonkwo@company.com,mid-market,Media,North America,2027-06,healthy
+ACC-1021,Ironwood Defense,310000,mike.torres@company.com,strategic,Defense,North America,2026-11,healthy
+ACC-1022,Greenfield Agriculture,45000,sarah.chen@company.com,mid-market,Agriculture,North America,2027-08,healthy
+ACC-1023,Capitol City Bank,189000,mike.torres@company.com,strategic,Financial Services,North America,2027-01,at_risk
+ACC-1024,Harbor Lights Hospitality,33000,priya.nair@company.com,smb,Hospitality,EMEA,2027-12,healthy
+ACC-1025,Nova Robotics,112000,sarah.chen@company.com,enterprise,Technology,North America,2027-02,watch
