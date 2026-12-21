@@ -48,6 +48,34 @@ Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). R
 
 <br/>
 
+## FDE evidence map
+
+49 published sources on the Forward Deployed Engineer role, coded on six dimensions (checked 21 December 2026). Scores are single-coder, provisional judgments from titles and summaries. [Method and full source list](research/SOURCES.md).
+
+### Timeline
+
+<img src="research/timeline.svg" alt="Sources by publication month and type, June 2025 to November 2026" width="100%">
+
+36 of 49 sources have a confirmed month. The curve reflects how this list was gathered, not total publication volume.
+
+### Actionability and independence
+
+<p align="center"><img src="research/matrix.svg" alt="2x2 matrix of sources by practical actionability and evidence independence" width="640"></p>
+
+1 of 49 sources scores high on both axes. 23 score low or middling on both (market signal).
+
+### Article by dimension
+
+<img src="research/heatmap.svg" alt="Heatmap of each source scored 0 to 2 on six dimensions" width="100%">
+
+### Mean score by period
+
+<img src="research/longitudinal.svg" alt="Mean dimension score for 2025, January to June 2026 and July to November 2026" width="100%">
+
+Group sizes are uneven, so read this as description, not as a trend.
+
+<br/>
+
 ## Why this exists
 
 Your AI coding agent can write code. It cannot write a traceable specification, enforce an ERP contract, or prove a right-censored model is correct before it ships. That gap is where industrial AI deployments die: two weeks of plausible-looking FastAPI, zero audit trail, a demo that collapses the first time real telemetry hits it.

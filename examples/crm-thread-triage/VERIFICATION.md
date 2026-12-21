@@ -22,6 +22,6 @@ cd examples/crm-thread-triage
 pip install -r mvp/requirements.txt
 python scripts/verify_ola.py                    # writes VERIFICATION.md via TestClient
 # or against a running server:
-#   $env:PYTHONPATH="."; uvicorn mvp.main:app --host 127.0.0.1 --port 8300
-#   curl -s -X POST http://127.0.0.1:8300/api/v1/verification/write
+#   $env:PYTHONPATH="."; uvicorn mvp.main:app --host 127.0.0.1 --port 8301
+#   curl -s -X POST http://127.0.0.1:8301/api/v1/verification/write
 ```
