@@ -42,6 +42,10 @@
 
 Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). Runtime evidence in [`VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
+<p align="center">
+  <img src="examples/energy-ops-graphrag/assets/schematic.jpeg" alt="Senior FDE spec-to-MVP pipeline schematic" width="600">
+</p>
+
 <br/>
 
 ## Why this exists
@@ -143,11 +147,6 @@ flowchart LR
   K -. guards .-> H
   K -. guards .-> J
 ```
-
-<p align="center">
-  <img src="examples/energy-ops-graphrag/schematic.jpeg" alt="Schematic" width="600">
-</p>
-
 
 ## The pipeline (10 stages + 1 skill-quality gate)
 
