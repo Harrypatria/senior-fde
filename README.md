@@ -268,6 +268,7 @@ Three end-to-end case studies ship with the repo. Each passes the same spec gate
 
 | Showcase | Domain | Core method | Folder |
 | :-- | :-- | :-- | :-- |
+| **CRM Thread Triage** | Sales and customer-success email threads across 25 synthetic B2B accounts | Keyword-based intent extraction with exact-replay dedup and a $50k+ approval gate, writing to a simulated CRM | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
 | **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
