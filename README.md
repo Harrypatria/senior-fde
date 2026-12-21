@@ -144,6 +144,11 @@ flowchart LR
   K -. guards .-> J
 ```
 
+<p align="center">
+  <img src="examples/energy-ops-graphrag/schematic.jpeg" alt="Schematic" width="600">
+</p>
+
+
 ## The pipeline (10 stages + 1 skill-quality gate)
 
 | Stage | Skill | Deliverable | Gate |
