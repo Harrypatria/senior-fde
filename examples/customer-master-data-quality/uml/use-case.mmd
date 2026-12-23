@@ -1,0 +1,12 @@
+flowchart LR
+  Ingest["Source Systems (CRM / BILLING / SUPPORT / CS_SPREADSHEET)"] --> UC1(["REQ-01: Score Candidate Pair"])
+  UC1 --> UC2(["REQ-02: Apply Hard Vetoes (tax/country/domain conflict)"])
+  UC2 --> UC3(["REQ-03: Route Uncertainty to Human Review"])
+  Ingest --> UC4(["REQ-04: Resolve Change Request with Evidence"])
+  UC4 --> UC5(["REQ-05: Sensitive-Field Approval Gate"])
+  Steward["Data Steward"] --> UC5
+  UC2 --> UC6(["REQ-06: Audit Row (idempotent)"])
+  UC5 --> UC6
+  UC6 --> UC7(["REQ-07: DQ Visibility by Source x Field"])
+  Reviewer["Sales Ops Lead"] --> UC8(["REQ-08: OLA Scorecard & Spec Gate"])
+  UC7 -.->|feeds| UC8

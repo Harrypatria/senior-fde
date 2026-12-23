@@ -1,0 +1,67 @@
+erDiagram
+  SOURCE_RECORD ||--o{ CANDIDATE_PAIR : appears_in
+  SOURCE_RECORD ||--o{ CHANGE_REQUEST : targets
+  CANDIDATE_PAIR ||--|| PAIR_DECISION : resolves
+  CHANGE_REQUEST ||--|| CHANGE_DECISION : resolves
+  CHANGE_DECISION ||--o{ APPROVAL : requires
+  PAIR_DECISION ||--o{ AUDIT_LOG : records
+  CHANGE_DECISION ||--o{ AUDIT_LOG : records
+
+  SOURCE_RECORD {
+    string source_record_id
+    string source_system
+    string customer_name
+    string trading_name
+    string website_domain
+    string country
+    string postcode
+    string tax_identifier
+    float annual_value_usd
+  }
+  CANDIDATE_PAIR {
+    string pair_id
+    string record_a_id
+    string record_b_id
+    string candidate_reason
+  }
+  PAIR_DECISION {
+    string pair_id
+    float name_jaccard
+    int domain_match
+    int tax_id_match
+    int country_match
+    int postcode_match
+    float merge_score
+    string veto_flags
+    string recommendation
+    string idempotency_key
+  }
+  CHANGE_REQUEST {
+    string change_request_id
+    string source_record_id
+    string requested_field
+    string current_value
+    string proposed_value
+    string evidence_type
+    string evidence_reference
+    string request_channel
+  }
+  CHANGE_DECISION {
+    string change_request_id
+    string disposition
+    string preferred_source
+    string rationale
+    string idempotency_key
+  }
+  APPROVAL {
+    string change_request_id
+    string approver
+    string approved_at
+  }
+  AUDIT_LOG {
+    int id
+    string subject_id
+    string decision
+    string detail
+    string created_at
+  }

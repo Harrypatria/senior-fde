@@ -19,7 +19,7 @@
 
 <br/>
 
-> **Release — v1.1.2 (2026-12-19).** Monochrome light-mode redesign across all three showcases. Energy-ops GraphRAG becomes a two-pane chat interface with color-coded node types. Four new harness plugins: Antigravity, Hermes, Kimi, Muse. Windows PowerShell and cmd.exe run docs. Fixes retail MVP bugs around SQLite file-locking, `init_db(reset=False)`, and the default ERP URL on non-default ports. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.1.2) · `npx senior-fde@1.1.2 install`
+> **Release — v1.2.0 (2026-12-23).** Two new showcases shipped end to end. **CRM Thread Triage**: 20/20 root-request extraction, zero replay duplicates, 17/17 high-value accounts held for approval across 25 B2B accounts and 28 threads (3 exact replays). **Customer Master Data Quality**: deterministic record linkage across four source systems — 1.000 precision on 129 auto-merge recommendations, zero holdout false merges on six different-entity traps, 30/30 sensitive-field changes held for steward approval. Both ship a reproducible harness that writes `VERIFICATION.md` headless and both exit `0` on `validate_spec.py --target-phase COMPLETED`. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.0) · `npx senior-fde@1.2.0 install`
 
 <br/>
 
@@ -264,11 +264,12 @@ Port 8000 is auto-forwarded; open the dashboard from the Codespaces *Ports* tab.
 
 ## Showcases
 
-Three end-to-end case studies ship with the repo. Each passes the same spec gate before any code is written.
+Five end-to-end case studies ship with the repo. Each passes the same spec gate before any code is written.
 
 | Showcase | Domain | Core method | Folder |
 | :-- | :-- | :-- | :-- |
 | **CRM Thread Triage** | Sales and customer-success email threads across 25 synthetic B2B accounts | Keyword-based intent extraction with exact-replay dedup and a $50k+ approval gate, writing to a simulated CRM | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
+| **Customer Master Data Quality** | Four-source B2B customer master (CRM, billing, support, CS spreadsheet) with 258 records and 160 labeled pairs | Deterministic trigram-Jaccard linkage with hard/soft veto gate, evidence-driven change control, sensitive-field approval queue | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
 | **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |

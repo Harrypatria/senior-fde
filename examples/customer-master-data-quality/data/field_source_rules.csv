@@ -1,0 +1,9 @@
+field_name,preferred_source,fallback_source,rule
+legal_name,company_registry_or_signed_contract,CRM,Do not overwrite legal name from informal email or spreadsheet alone.
+website_domain,verified_company_website_or_registry,CRM,A shared parent domain is not enough to merge legal entities.
+billing_email,billing_portal_or_confirmed_customer_request,BILLING,A billing contact change requires confirmation; do not infer from sender address.
+phone,signed_contract_or_confirmed_customer_request,CRM,"Phone similarity is supporting evidence, not a unique identifier."
+address,company_registry_or_signed_contract,BILLING,Different sites may belong to the same organisation.
+country,company_registry_or_signed_contract,CRM,Country conflicts require review.
+tax_identifier,company_registry_or_signed_contract,BILLING,Conflicting identifiers block automatic merge.
+annual_value_usd,BILLING,CRM,Commercial values are time-dependent; retain effective date and source.

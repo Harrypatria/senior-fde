@@ -1,0 +1,36 @@
+INSTRUCTOR NOTES — NOT PART OF THE CUSTOMER BRIEF
+
+Purpose
+Teach the difference between finding similar records and safely deciding whether they represent the same customer. The cost of a false merge may be higher than the cost of leaving a possible duplicate unresolved.
+
+Suggested sequence
+1. Give participants only PROBLEM_STATEMENT.txt. Ask them to separate facts, assumptions and questions.
+2. Ask what “same customer” means: legal entity, billing entity, parent group or CRM account?
+3. Profile source_records.csv and identify missingness, conflicts and source-system differences.
+4. Design candidate generation separately from match decisions.
+5. Discuss false merges, missed duplicates and hard negative pairs.
+6. Inspect field_source_rules.csv and ask which rules need customer approval.
+7. Review change_requests.csv: what evidence is sufficient for each field?
+8. Run the Senior FDE workflow and inspect requirements, UML, architecture, MVP, tests, OLAs and handoff.
+9. Use evaluation labels only during verification.
+10. Discuss false positives and uncertainty before discussing aggregate accuracy.
+
+Key teaching points
+- A match score is not permission to merge.
+- Name similarity is not legal identity.
+- Shared domains may represent a group or shared service.
+- “Needs review” is a valid system outcome.
+- Source recency is not the same as source authority.
+- A merge needs lineage and a recovery plan.
+- Synthetic labels are useful test references, not customer proof.
+- Do not claim time savings without a measured baseline.
+
+Discussion questions
+- What exactly is a customer in this business?
+- What evidence would you require before a merge?
+- Which fields may be updated automatically, if any?
+- How should parent/subsidiary relationships be represented?
+- Who owns each field and approves each change?
+- What is the rollback process if a merge is wrong?
+
+Do not claim the synthetic sample represents real-world match rates or production risk.

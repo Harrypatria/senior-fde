@@ -1,0 +1,61 @@
+CUSTOMER PROBLEM BRIEF
+Customer and Master Data Quality Resolution
+Synthetic B2B customer operations case | Senior FDE masterclass
+
+1. Company context
+A mid-sized B2B services and distribution company operates across the UK, Europe and North America. Its customer information is spread across a CRM, billing platform, support system and customer-success spreadsheets. Each system was introduced at a different time and is used for a different operational purpose.
+
+2. What staff experience
+Employees regularly find multiple records that may represent the same customer. Names are shortened or written differently; trading names appear in one system; email domains or tax identifiers are missing; billing and office addresses differ; and old spreadsheets may contain outdated details.
+
+Some records that look alike are genuinely separate organisations. A parent company and subsidiary may share a website domain but have separate contracts and billing responsibilities. Two unrelated companies may have similar names and operate in the same city.
+
+3. Business impact
+- Customer history is split across records.
+- Support and account teams may not see the full relationship.
+- Billing communications may use outdated contact details.
+- Account reporting may count one customer more than once.
+- Staff spend time checking records and asking colleagues for confirmation.
+- An incorrect merge could combine legally distinct entities, obscure contract history or misdirect communications.
+
+The company is not asking for a tool that merges records whenever names look similar. A false merge may be more damaging than leaving a possible duplicate unresolved.
+
+4. What the customer wants
+A controlled process that finds likely duplicate records, shows the evidence for and against a match, identifies missing or conflicting fields, recommends corrections with source references, routes uncertain cases to people, and records every decision.
+
+5. Initial business rules
+- Similar names alone are not enough to merge records.
+- A shared domain is not conclusive proof of one legal entity.
+- Different addresses do not automatically mean different customers.
+- Missing identifiers are not evidence of a match or mismatch.
+- Conflicting tax or registration identifiers are a serious warning.
+- Legal name, country, tax identifier and annual value changes require human review.
+- No source record is deleted in this exercise.
+- Every recommendation must show its evidence and uncertainty.
+- The first version is local and uses synthetic data only.
+
+6. Initial scope
+Load source records; profile quality; generate candidate pairs; compare names, domains, email, phone, address and tax identifiers; classify likely same, likely different or needs review; show field conflicts; review proposed corrections; record decisions; and report measurable outcomes.
+
+7. Proposed Outcome-Level Agreements (targets to validate)
+OLA-01 Match recommendation quality: report precision and recall on labeled pairs. Proposed target: at least 95% precision for automatic/low-touch link recommendations; report recall separately.
+OLA-02 False-merge protection: zero different-entity holdout pairs recommended for automatic merge.
+OLA-03 Uncertain-case routing: all cases meeting explicit uncertainty/conflict rules go to human review.
+OLA-04 Correction evidence: every proposed correction has current and proposed values, source, evidence reference and rationale.
+OLA-05 Sensitive-field approval: all legal name, country, tax identifier and annual value changes require approval; no irreversible merge or delete.
+OLA-06 Audit completeness: every pair and change request has a traceable decision record.
+OLA-07 Data-quality visibility: report missing and conflicting fields by source and field.
+OLA-08 Handoff readiness: reproducible documentation, tests, limitations and operating instructions exist.
+
+These are proposed measures, not proven results. Confirm definitions, thresholds and denominators after inspecting the data.
+
+8. What remains unknown
+The customer has not confirmed whether “customer” means legal entity, billing entity, parent group or CRM account; which system owns each field; the formal merge and rollback policy; who can approve changes; or a production baseline for duplicate rates and handling time. Treat these as discovery questions.
+
+9. Out of scope
+Live CRM or billing integration; destructive merge or deletion; live legal registry checks; customer communications; claims about production error rates or time savings; and training a new model from scratch.
+
+10. Definition of a useful result
+An employee can open a proposed match, understand the supporting and conflicting evidence, and choose to link, keep separate or request more information. “Needs review” is a valid and useful result.
+
+End of customer problem brief.

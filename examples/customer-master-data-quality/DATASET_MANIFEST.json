@@ -1,0 +1,11 @@
+{
+  "case": "Customer and Master Data Quality Resolution",
+  "generated_on": "2026-12-22",
+  "synthetic": true,
+  "source_records": 258,
+  "candidate_pairs": 160,
+  "change_requests": 60,
+  "field_source_rules": 8,
+  "evaluation_pair_labels": 160,
+  "record_entity_truth_rows": 258
+}

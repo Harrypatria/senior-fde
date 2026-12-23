@@ -1,0 +1,49 @@
+PRODUCT REQUIREMENTS OVERVIEW
+Customer and Master Data Quality Resolution
+Status: Discovery seed; not an approved specification
+
+1. Summary
+Build a local prototype that helps customer operations identify possible duplicate customer records, inspect field conflicts and prepare safe, evidence-backed correction recommendations across CRM, billing, support and customer-success data.
+
+2. Users
+Customer Data Steward; Customer Operations Manager; Account Manager; Billing Operations Analyst; System Administrator.
+
+3. Main workflows
+A. Record matching: import records; validate schema; generate candidate pairs; compare identifiers and attributes; classify likely same / likely different / needs review; show evidence; record reviewer decision.
+B. Field correction: load change request; inspect current/proposed values and evidence; apply field-specific evidence rules; recommend controlled update, human review or insufficient evidence; record approval.
+C. Data quality reporting: count missing and conflicting values by source and field; report candidate and reviewer outcomes; export results with limitations.
+
+4. Proposed OLAs
+OLA-01 Match quality: precision and recall with denominators; proposed ≥95% precision for automatic/low-touch link recommendations, subject to data validation.
+OLA-02 False-merge protection: zero different-entity holdout pairs recommended for automatic merge.
+OLA-03 Uncertain-case routing: 100% of defined conflict/uncertainty cases routed to review.
+OLA-04 Correction evidence: 100% of proposed corrections include source, evidence reference, current/proposed values and rationale.
+OLA-05 Sensitive-field approval: 100% of legal name, country, tax identifier and annual value changes require approval; no irreversible merge/delete.
+OLA-06 Audit completeness: every pair and change request has a complete decision record.
+OLA-07 Data-quality visibility: missing/conflicting fields reported by source and field.
+OLA-08 Handoff readiness: reproducible docs, tests and limitations available.
+
+Targets are proposed and must be confirmed after profiling.
+
+5. Initial requirements
+REQ-01 Import CSV records and report schema errors.
+REQ-02 Preserve source IDs and source-system identity.
+REQ-03 Generate candidate pairs without exposing gold labels to runtime.
+REQ-04 Compare name, domain, email, phone, address, country and tax identifier.
+REQ-05 Explain evidence for and against each match.
+REQ-06 Return LIKELY_SAME, LIKELY_DIFFERENT or NEEDS_REVIEW.
+REQ-07 Identify missing values and field conflicts.
+REQ-08 Evaluate field-change requests using evidence rules.
+REQ-09 Require approval for sensitive-field changes.
+REQ-10 Prevent irreversible merge and deletion.
+REQ-11 Record decisions, reviewer status and timestamps.
+REQ-12 Produce OLA and data-quality reports using separate evaluation files.
+
+6. Data supplied
+data/source_records.csv; data/candidate_pairs.csv; data/change_requests.csv; data/field_source_rules.csv; evaluation/record_entity_truth.csv; evaluation/pair_labels.csv; evaluation/change_request_labels.csv.
+
+7. Open discovery questions
+What does “same customer” mean? Can a parent and subsidiary share a CRM account? Which system owns each field? What evidence is acceptable for legal and financial changes? Who approves a merge? What is the rollback and retention policy? What baseline should be measured?
+
+8. Verification
+Keep evaluation labels out of runtime logic. Report pair precision, recall, false positives and false negatives separately for development and holdout. Report change-request disposition confusion matrix. Do not claim production readiness from synthetic test results.

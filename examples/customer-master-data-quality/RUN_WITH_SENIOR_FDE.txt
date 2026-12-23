@@ -1,0 +1,30 @@
+RUN PROMPT — CUSTOMER AND MASTER DATA QUALITY RESOLUTION
+
+Repository: C:\Users\harpa\Downloads\senior-fde
+Case: C:\Users\harpa\Downloads\senior-fde\examples\customer-master-data-quality
+
+Apply /using-senior-fde. Use examples/heavy-fleet-ttf as a format and completeness reference, not as a source of domain assumptions.
+
+First inspect the actual skill instructions and every file in this case. Treat PROBLEM_STATEMENT.txt as an initial customer account and PRD_OVERVIEW.txt as preliminary context, not approved requirements. Recount rows, inspect schemas, missing values, duplicate IDs, unresolved pair references, label consistency and development/holdout split.
+
+Keep evaluation/ separate from runtime logic. Never use gold labels as model features, lookup shortcuts or decision rules. Preserve source records. Do not silently repair input data. Do not write to a real CRM or perform irreversible merges/deletions.
+
+Discover what “same customer” means: legal entity, billing entity, parent group or operational CRM account. Do not assume these are interchangeable. Treat field_source_rules.csv as proposed policy requiring customer confirmation.
+
+Produce the full FDE lifecycle: STATE, DISCOVERY, RECON, BRD, SRD, architecture, UML, PLAN, OLA, DATA_QUALITY, RISK_REGISTER, DECISION_LOG, VERIFICATION and HANDOFF, with stable requirement/test/OLA identifiers and traceability.
+
+Build a proportionate review-first MVP only after the specification gate. It should import records, profile quality, generate candidate pairs, explain supporting and conflicting evidence, classify LIKELY_SAME / LIKELY_DIFFERENT / NEEDS_REVIEW, show field conflicts, review change requests and persist decisions locally. Preserve original records and lineage.
+
+Verify:
+- OLA-01 pair precision and recall, with development and holdout denominators.
+- OLA-02 false-merge count on different-entity holdout pairs.
+- OLA-03 routing of defined uncertain/conflict cases to human review.
+- OLA-04 completeness of correction evidence.
+- OLA-05 approval of legal name, country, tax identifier and annual value changes.
+- OLA-06 audit completeness for pair and change decisions.
+- OLA-07 missing/conflicting data visibility by field and source.
+- OLA-08 documentation, reproducibility and handoff readiness.
+
+Do not assume targets are valid before profiling. Report actual counts, precision, recall, false positives, false negatives and limitations. Do not claim production readiness or time savings from synthetic data.
+
+Start with /using-senior-fde and proceed in workflow order.

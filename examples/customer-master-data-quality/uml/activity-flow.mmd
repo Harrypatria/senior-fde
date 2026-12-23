@@ -1,0 +1,46 @@
+sequenceDiagram
+  autonumber
+  actor Op as Data Steward
+  participant API as FastAPI /api/v1/*
+  participant Score as SYS-01 Scorer
+  participant Veto as SYS-02 Veto
+  participant Router as SYS-03 Uncertainty Router
+  participant ChgR as SYS-04 Change Router
+  participant Approve as SYS-05 Approval Queue
+  participant Audit as SYS-06 Audit Log
+  participant Verify as /api/v1/verification
+
+  Op->>API: POST /api/v1/linkage/run
+  loop for each candidate pair
+    API->>Score: name Jaccard + domain + tax + country + postcode
+    Score-->>API: merge_score, feature vector
+    API->>Veto: check conflicts
+    alt conflicting tax_id / country / domain
+      Veto-->>API: NO_MATCH (veto)
+    else score in uncertainty band
+      API->>Router: route to HUMAN_REVIEW
+    else score >= 1.3 and no veto
+      Veto-->>API: AUTO_MERGE
+    end
+    API->>Audit: append idempotent row
+  end
+
+  Op->>API: POST /api/v1/changes/run
+  loop for each change request
+    API->>ChgR: resolve field rule + evidence
+    alt sensitive field
+      ChgR->>Approve: HOLD_FOR_APPROVAL
+    else strong evidence, non-sensitive
+      ChgR-->>API: ELIGIBLE_FOR_CONTROLLED_UPDATE
+    else informal or batch-only evidence
+      ChgR-->>API: INSUFFICIENT_EVIDENCE
+    end
+    API->>Audit: append idempotent row
+  end
+
+  Op->>API: POST /api/v1/change/approve {change_request_id}
+  API->>Approve: move to APPROVED_FOR_UPDATE
+  API->>Audit: append approval row
+
+  Op->>Verify: GET /api/v1/verification
+  Verify-->>Op: OLA-01..OLA-08 scorecard
