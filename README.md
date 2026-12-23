@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/Harrypatria/senior-fde">
-    <img src=".github/banner.png" alt="Senior FDE. Forward Deployed Engineer Skills." width="1200" />
+    <img src="assets/banner_fde.jpeg" alt="Senior FDE. Forward Deployed Engineer Skills." width="1200" />
   </a>
 
 [![CI](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml)
@@ -35,8 +35,8 @@
     <th width="50%">With senior-fde (GraphRAG)</th>
   </tr>
   <tr>
-    <td><img src="examples/energy-ops-graphrag/assets/rag_without_fde.png" alt="Flat RAG answer on energy operations: three isolated rows, no relationships, no provenance" width="100%"></td>
-    <td><img src="examples/energy-ops-graphrag/assets/graph_rag_with_fde.png" alt="GraphRAG answer on the same query: anchors, multi-hop neighbours, relation-tagged edges, graph view with provenance" width="100%"></td>
+    <td><img src="assets/rag_without_fde.png" alt="Flat RAG answer on energy operations: three isolated rows, no relationships, no provenance" width="100%"></td>
+    <td><img src="assets/graph_rag_with_fde.png" alt="GraphRAG answer on the same query: anchors, multi-hop neighbours, relation-tagged edges, graph view with provenance" width="100%"></td>
   </tr>
   <tr>
     <td>TF-IDF over row descriptions. Returns the three rows that lexically match. No entity model, no edge traversal, no provenance. The user cannot tell <em>why</em> any row was returned or how the matches relate to one another.</td>
@@ -47,7 +47,7 @@
 Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). Runtime evidence in [`VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
 
 <p align="center">
-  <img src="examples/energy-ops-graphrag/assets/schematic.jpeg" alt="Senior FDE spec-to-MVP pipeline schematic" width="1200">
+  <img src="assets/pipeline_fde.jpeg" alt="Senior FDE spec-to-MVP pipeline schematic" width="1200">
 </p>
 
 <br/>

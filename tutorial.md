@@ -58,7 +58,7 @@ Track C ships **two apps side by side** so the gap is visible on demo day. `flat
 
 | Without senior-fde / Tanpa senior-fde | With senior-fde / Dengan senior-fde |
 | :-- | :-- |
-| ![Flat RAG answer — isolated rows, no provenance](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![GraphRAG answer — anchors, multi-hop, provenance](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| ![Flat RAG answer — isolated rows, no provenance](assets/rag_without_fde.png) | ![GraphRAG answer — anchors, multi-hop, provenance](assets/graph_rag_with_fde.png) |
 | TF-IDF over row descriptions. Returns three lexically closest rows. No entity model, no edge traversal, no provenance. *TF-IDF di atas deskripsi baris. Mengembalikan tiga baris terdekat. Tanpa model entitas, tanpa traversal relasi, tanpa provenance.* | Same query, one spec gate later. 2-hop ego from TF-IDF anchors. Returns `nodes_used` and `edges_used` as data. *Pertanyaan sama, satu gerbang spec kemudian. Ego 2-hop dari jangkar TF-IDF. Mengembalikan `nodes_used` dan `edges_used` sebagai data.* |
 
 Full runtime proof / Bukti runtime lengkap: [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).

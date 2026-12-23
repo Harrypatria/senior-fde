@@ -24,7 +24,7 @@ Industrial cohort → Track A. Retail / supply-chain cohort → Track B. Retriev
 
 | Without senior-fde (Flat RAG) | With senior-fde (GraphRAG) |
 | :-- | :-- |
-| ![Flat RAG answer, isolated rows](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![GraphRAG answer with provenance](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| ![Flat RAG answer, isolated rows](assets/rag_without_fde.png) | ![GraphRAG answer with provenance](assets/graph_rag_with_fde.png) |
 | TF-IDF over row descriptions. Returns the three closest rows. No entity model, no edge traversal, no provenance. | Same question, 2-hop ego-graph from the anchors. Returns `nodes_used` and `edges_used` as data, not as a template. |
 
 Full runtime evidence lives in [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).

@@ -20,7 +20,7 @@ Jika sesi Anda **tambang / industri**, pakai Jalur A. Jika sesi Anda **ritel / s
 
 | Tanpa senior-fde (Flat RAG) | Dengan senior-fde (GraphRAG) |
 | :-- | :-- |
-| ![Jawaban Flat RAG, baris terpisah](examples/energy-ops-graphrag/assets/rag_without_fde.png) | ![Jawaban GraphRAG dengan provenance](examples/energy-ops-graphrag/assets/graph_rag_with_fde.png) |
+| ![Jawaban Flat RAG, baris terpisah](assets/rag_without_fde.png) | ![Jawaban GraphRAG dengan provenance](assets/graph_rag_with_fde.png) |
 | TF-IDF di atas deskripsi baris. Mengembalikan tiga baris terdekat. Tidak ada model entitas, tidak ada traversal relasi, tidak ada provenance. | Pertanyaan sama, satu kali gerbang spec kemudian. Jangkar diselesaikan TF-IDF lalu ego-graph 2-hop menarik seluruh rantai pemasok, proses, dan sistem yang bergantung. Kartu jawaban membawa `nodes_used` dan `edges_used` sebagai data. |
 
 Bukti runtime lengkap ada di [`examples/energy-ops-graphrag/VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
