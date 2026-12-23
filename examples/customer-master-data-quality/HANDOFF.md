@@ -26,6 +26,14 @@ set PYTHONPATH=. && uvicorn mvp.main:app --host 127.0.0.1 --port 8400
 
 Open `http://127.0.0.1:8400/`. Click **Run OLA Verification** — the UI runs linkage, the change resolver, and writes a fresh `VERIFICATION.md`.
 
+Alternative: single-page Streamlit viewer (same engine modules, no API server needed):
+
+```
+streamlit run mvp/app.py
+```
+
+Four tabs — OLA Scorecard, Linkage Decisions, Change Requests, Data Quality — every number produced by the same `mvp/linkage.py` and `mvp/changes.py` modules the API uses.
+
 Reproducible, headless (no server required):
 
 ```

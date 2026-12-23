@@ -4,6 +4,8 @@
   </a>
 
 [![CI](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/ci.yml)
+[![Skills](https://github.com/Harrypatria/senior-fde/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/validate-skills.yml)
+[![Publish](https://github.com/Harrypatria/senior-fde/actions/workflows/publish.yml/badge.svg)](https://github.com/Harrypatria/senior-fde/actions/workflows/publish.yml)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
@@ -269,7 +271,7 @@ Five end-to-end case studies ship with the repo. Each passes the same spec gate 
 | Showcase | Domain | Core method | Folder |
 | :-- | :-- | :-- | :-- |
 | **CRM Thread Triage** | Sales and customer-success email threads across 25 synthetic B2B accounts | Keyword-based intent extraction with exact-replay dedup and a $50k+ approval gate, writing to a simulated CRM | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
-| **Customer Master Data Quality** | Four-source B2B customer master (CRM, billing, support, CS spreadsheet) with 258 records and 160 labeled pairs | Deterministic trigram-Jaccard linkage with hard/soft veto gate, evidence-driven change control, sensitive-field approval queue | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
+| **Customer Master Data Quality** | Four-source B2B customer master (CRM, billing, support, CS spreadsheet) with 258 records and 160 labeled pairs | Deterministic trigram-Jaccard linkage with hard/soft veto gate, evidence-driven change control, sensitive-field approval queue. Streamlit viewer: `streamlit run mvp/app.py` | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
 | **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
