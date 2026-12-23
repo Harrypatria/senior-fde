@@ -21,6 +21,8 @@
 
 <br/>
 
+> **Release — v1.2.1 (2026-12-23).** Customer Master Data Quality ships a single-page **Streamlit viewer** (`streamlit run mvp/app.py`) — four tabs (OLA scorecard, linkage decisions, change requests, data quality) driven by the same engine modules the FastAPI service calls, so every number matches the headless harness. Also: Skills + Publish workflow badges surfaced in the README, Streamlit API pinned to `1.68.0` to avoid a transitive-dep break. First tag-triggered OIDC publish (zero OTP). [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.1) · `npx senior-fde@1.2.1 install`
+>
 > **Release — v1.2.0 (2026-12-23).** Two new showcases shipped end to end. **CRM Thread Triage**: 20/20 root-request extraction, zero replay duplicates, 17/17 high-value accounts held for approval across 25 B2B accounts and 28 threads (3 exact replays). **Customer Master Data Quality**: deterministic record linkage across four source systems — 1.000 precision on 129 auto-merge recommendations, zero holdout false merges on six different-entity traps, 30/30 sensitive-field changes held for steward approval. Both ship a reproducible harness that writes `VERIFICATION.md` headless and both exit `0` on `validate_spec.py --target-phase COMPLETED`. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.0) · `npx senior-fde@1.2.0 install`
 
 <br/>
