@@ -22,8 +22,6 @@
 <br/>
 
 > **Release — v1.2.1 (2026-12-23).** Customer Master Data Quality ships a single-page **Streamlit viewer** (`streamlit run mvp/app.py`) — four tabs (OLA scorecard, linkage decisions, change requests, data quality) driven by the same engine modules the FastAPI service calls, so every number matches the headless harness. Also: Skills + Publish workflow badges surfaced in the README, Streamlit API pinned to `1.68.0` to avoid a transitive-dep break. First tag-triggered OIDC publish (zero OTP). [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.1) · `npx senior-fde@1.2.1 install`
->
-> **Release — v1.2.0 (2026-12-23).** Two new showcases shipped end to end. **CRM Thread Triage**: 20/20 root-request extraction, zero replay duplicates, 17/17 high-value accounts held for approval across 25 B2B accounts and 28 threads (3 exact replays). **Customer Master Data Quality**: deterministic record linkage across four source systems — 1.000 precision on 129 auto-merge recommendations, zero holdout false merges on six different-entity traps, 30/30 sensitive-field changes held for steward approval. Both ship a reproducible harness that writes `VERIFICATION.md` headless and both exit `0` on `validate_spec.py --target-phase COMPLETED`. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.0) · `npx senior-fde@1.2.0 install`
 
 <br/>
 
@@ -52,39 +50,14 @@ Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). R
 
 <br/>
 
-## FDE evidence map
-
-49 published sources on the Forward Deployed Engineer role, coded on six dimensions (checked 21 December 2026). Scores are single-coder, provisional judgments from titles and summaries. [Method and full source list](research/SOURCES.md).
-
-### Timeline
-
-<img src="research/timeline.svg" alt="Sources by publication month and type, June 2025 to November 2026" width="100%">
-
-36 of 49 sources have a confirmed month. The curve reflects how this list was gathered, not total publication volume.
-
-### Actionability and independence
-
-<p align="center"><img src="research/matrix.svg" alt="2x2 matrix of sources by practical actionability and evidence independence" width="640"></p>
-
-1 of 49 sources scores high on both axes. 23 score low or middling on both (market signal).
-
-### Article by dimension
-
-<img src="research/heatmap.svg" alt="Heatmap of each source scored 0 to 2 on six dimensions" width="100%">
-
-### Mean score by period
-
-<img src="research/longitudinal.svg" alt="Mean dimension score for 2025, January to June 2026 and July to November 2026" width="100%">
-
-Group sizes are uneven, so read this as description, not as a trend.
-
-<br/>
-
 ## Why this exists
 
-Your AI coding agent can write code. It cannot write a traceable specification, enforce an ERP contract, or prove a right-censored model is correct before it ships. That gap is where industrial AI deployments die: two weeks of plausible-looking FastAPI, zero audit trail, a demo that collapses the first time real telemetry hits it.
+Your AI coding agent can write code. It cannot write a traceable specification, enforce an ERP contract, or prove a right-censored model is correct before it ships. `senior-fde` closes that gap with one invariant: **no file inside `mvp/` exists until the specification passes a deterministic gate**.
 
-`senior-fde` closes the gap with the one invariant that distinguishes a Forward Deployed Engineer from a code generator: **no file inside `mvp/` exists until the specification passes a deterministic gate**.
+<details>
+<summary><strong>Bare agent vs <code>senior-fde</code> — side by side</strong></summary>
+
+<br/>
 
 | | Bare agent (what you have today) | With `senior-fde` |
 | :-- | :-- | :-- |
@@ -97,9 +70,12 @@ Your AI coding agent can write code. It cannot write a traceable specification, 
 | **Typical path to a production-plausible MVP** | 2 to 5 days, then field failures | Half a day per phase, verified before handoff |
 | **Blast radius of a bad prompt** | Silent drift until a customer notices | Spec gate exits non-zero; agent refuses to proceed |
 
-The deeper [Before / after](#before--after) section lower in this README shows the exact prompt, the exact file chain, and the exact check commands.
+</details>
 
-## What it does
+<details>
+<summary><strong>What it does — five enforced invariants</strong></summary>
+
+<br/>
 
 `senior-fde` codifies the Senior Forward Deployed Engineer deployment methodology into 11 modular, token-efficient Agent Skills built on the [Agent Skills Open Standard](https://agentskills.io/). It replaces ad-hoc prompting with five enforced invariants:
 
@@ -111,15 +87,18 @@ The deeper [Before / after](#before--after) section lower in this README shows t
 | Runtime verification before completion | `run_simulation.py` drives the live app over HTTP and writes `VERIFICATION.md` from real responses. |
 | Skill-trigger regression tests | `senior-fde-eval` proves each skill still fires on target prompts and stays silent on unrelated coding asks. |
 
-## Install
+</details>
 
-One command, any project directory:
+## Install
 
 ```bash
 npx senior-fde
 ```
 
-This drops the 11 skills plus harness context files (`AGENTS.md`, `GEMINI.md`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`) into the current folder and mirrors them into `.claude/skills` and `.agents/skills` so every supported harness sees them.
+Drops the 11 skills plus harness context files into the current folder and mirrors them into `.claude/skills` and `.agents/skills` so every supported harness sees them.
+
+<details>
+<summary><strong>More install flags</strong></summary>
 
 ```bash
 npx senior-fde install --target ./my-project   # pick a target folder
@@ -127,76 +106,76 @@ npx senior-fde --help                          # list flags
 npx github:Harrypatria/senior-fde              # install straight from main
 ```
 
-### Same brief, in code
+Harness context files dropped: `AGENTS.md`, `GEMINI.md`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `gemini-extension.json`, `.antigravity-plugin/`, `.hermes-plugin/`, `.kimi-plugin/`, `.muse-plugin/`.
 
-**Before** (bare agent)
+</details>
 
-> _"Build me a predictive maintenance dashboard for our heavy fleet; we track overhaul logs and some telemetry."_
+<details>
+<summary><strong>Install into a specific harness (10 supported)</strong></summary>
 
-```text
-agent:  "Got it! Let me create a FastAPI app with a dashboard."
-        writes ~300 lines of code
-        invents thresholds, skips right-censoring
-        no requirement IDs, no ERP governance, no verification
+<br/>
+
+```bash
+git clone https://github.com/Harrypatria/senior-fde.git
+cd senior-fde
+bash setup.sh
 ```
 
-**After** (`senior-fde` installed)
+`setup.sh` links `skills/` into both `.agents/skills` (Codex, Cursor, OpenCode, Copilot convention) and `.claude/skills` (Claude Code convention), falling back to a copy on filesystems that disallow symlinks.
 
-```text
-agent:  using-senior-fde        → docs/STATE.md, phase 01-DISCOVERY
-        senior-fde-discover     → DISCOVERY.md, ≤5 gap questions
-        senior-fde-recon        → RECON.md (ontology, API quirks, censoring)
-        senior-fde-brd          → BRD.md (REQ-01..REQ-04)
-        senior-fde-srd          → SRD.md (SYS-01..SYS-04, 100% REQ→SYS)
-        senior-fde-uml          → uml/{use-case, data-model, activity-flow}.mmd
-        senior-fde-plan         → PLAN.md (3 waves, atomic tasks)
-        validate_spec.py        → BLOCKS if spec is incomplete
-        senior-fde-mvp          → mvp/ scaffold (Kaplan-Meier + governed ERP)
-        senior-fde-verify       → run_simulation.py, writes VERIFICATION.md
-        senior-fde-handoff      → HANDOFF.md (3-min demo + hardening checklist)
+| Harness | One-liner | Context file |
+| :-- | :-- | :-- |
+| **Claude Code** | Install from `.claude-plugin/marketplace.json`, or copy `.claude-plugin/plugin.json` into your plugin dir. | `.claude-plugin/plugin.json` |
+| **Codex CLI** | `bash setup.sh` (picks up `AGENTS.md` and `.codex-plugin/`) | `AGENTS.md` |
+| **Gemini CLI** | `bash setup.sh`. `gemini-extension.json` points the CLI at `GEMINI.md` and `skills/`. | `GEMINI.md` |
+| **OpenCode** | `bash setup.sh` (uses `AGENTS.md` and `.agents/skills`) | `AGENTS.md` |
+| **Cursor** | `bash setup.sh`, then enable `.cursor-plugin/plugin.json` in Cursor Settings → MCP/Plugins. | `AGENTS.md` |
+| **GitHub Copilot (Workspaces)** | `bash setup.sh`. Copilot consumes `AGENTS.md`. | `AGENTS.md` |
+| **Antigravity** | `bash setup.sh`, then register `.antigravity-plugin/plugin.json`. See [`.antigravity-plugin/INSTALL.md`](.antigravity-plugin/INSTALL.md). | `AGENTS.md` |
+| **Hermes** | `bash setup.sh`, then register `.hermes-plugin/plugin.json`. See [`.hermes-plugin/INSTALL.md`](.hermes-plugin/INSTALL.md). | `AGENTS.md` |
+| **Kimi** | `bash setup.sh`, then register `.kimi-plugin/plugin.json`. See [`.kimi-plugin/INSTALL.md`](.kimi-plugin/INSTALL.md). | `AGENTS.md` |
+| **Muse** | `bash setup.sh`, then register `.muse-plugin/plugin.json`. See [`.muse-plugin/INSTALL.md`](.muse-plugin/INSTALL.md). | `AGENTS.md` |
+
+</details>
+
+<details>
+<summary><strong>Try it in VS Code or GitHub Codespaces (no local install)</strong></summary>
+
+<br/>
+
+Everything needed for the live demo is defined in `.devcontainer/devcontainer.json`.
+
+- **Codespaces (one click):** `Code ▸ Codespaces ▸ Create codespace on main`. The devcontainer bootstraps Node 20 + Python 3.11, runs `bash setup.sh`, and preinstalls `examples/heavy-fleet-ttf/mvp/requirements.txt`.
+- **VS Code locally:** install the *Dev Containers* extension and run `Dev Containers: Reopen in Container`.
+
+Inside the container:
+
+```bash
+cd examples/heavy-fleet-ttf
+PYTHONPATH=. uvicorn mvp.main:app --host 127.0.0.1 --port 8000 &
+python3 mvp/run_simulation.py       # drives the live server, writes VERIFICATION.md
 ```
 
-Every artifact above is a real file in [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/). The spec gate blocks code generation until the chain is complete. `senior-fde-eval` blocks skill releases that would misroute.
+Port 8000 is auto-forwarded; open the dashboard from the Codespaces *Ports* tab.
 
-## Architecture
+</details>
 
-```mermaid
-flowchart LR
-  subgraph Spec["Spec phases (no code written)"]
-    A[using-senior-fde<br/>docs/STATE.md] --> B[senior-fde-discover<br/>DISCOVERY.md]
-    B --> C[senior-fde-recon<br/>RECON.md]
-    C --> D[senior-fde-brd<br/>BRD.md · REQ-XX]
-    D --> E[senior-fde-srd<br/>SRD.md · SYS-XX]
-    E --> F[senior-fde-uml<br/>uml/*.mmd]
-    F --> G[senior-fde-plan<br/>PLAN.md]
-  end
-  G -->|validate_spec.py| H[senior-fde-mvp<br/>mvp/ scaffold]
-  H --> I[senior-fde-verify<br/>VERIFICATION.md]
-  I --> J[senior-fde-handoff<br/>HANDOFF.md]
-  K[[senior-fde-eval<br/>eval_triggers.py]] -. guards .-> A
-  K -. guards .-> D
-  K -. guards .-> G
-  K -. guards .-> H
-  K -. guards .-> J
-```
+## Showcases
 
-## The pipeline (10 stages + 1 skill-quality gate)
+Five end-to-end case studies ship with the repo. Each passes the same spec gate before any code is written.
 
-| Stage | Skill | Deliverable | Gate |
+| Showcase | Domain | Core method | Folder |
 | :-- | :-- | :-- | :-- |
-| 00. Orchestrate | `using-senior-fde` | `docs/STATE.md` | Blocks premature code |
-| 01. Discover | `senior-fde-discover` | `docs/DISCOVERY.md` | Max 5 gap questions |
-| 02. Recon | `senior-fde-recon` | `docs/RECON.md` | Ontology and quirks |
-| 03. Business Scope | `senior-fde-brd` | `docs/BRD.md` | Numbered REQ-XX |
-| 04. Tech Blueprint | `senior-fde-srd` | `docs/SRD.md` | 100% REQ to SYS map |
-| 05. Visual UML | `senior-fde-uml` | `docs/uml/*.mmd` | Mermaid validation |
-| 06. Wave Plan | `senior-fde-plan` | `docs/PLAN.md` | Atomic tasks |
-| 07. Spec Gate and MVP | `senior-fde-mvp` | `mvp/` | `validate_spec.py` |
-| 08. Verify and Eval | `senior-fde-verify` | `docs/VERIFICATION.md` | Runtime proof |
-| 09. Handoff | `senior-fde-handoff` | `docs/HANDOFF.md` | Demo and roadmap |
-| ✎. Skill Eval (cross-cutting) | `senior-fde-eval` | `skills/senior-fde-eval/scripts/eval_triggers.py` | Positive/negative trigger tests |
+| **CRM Thread Triage** | Sales and customer-success email threads across 25 synthetic B2B accounts | Keyword-based intent extraction with exact-replay dedup and a $50k+ approval gate, writing to a simulated CRM | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
+| **Customer Master Data Quality** | Four-source B2B customer master (CRM, billing, support, CS spreadsheet) with 258 records and 160 labeled pairs | Deterministic trigram-Jaccard linkage with hard/soft veto gate, evidence-driven change control, sensitive-field approval queue. Streamlit viewer: `streamlit run mvp/app.py` | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
+| **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
+| **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
+| **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
 
-## Quick start
+<details>
+<summary><strong>Quick start — verify the gate and run an MVP</strong></summary>
+
+<br/>
 
 ### 1. Verify the spec gate against a showcase
 
@@ -226,63 +205,102 @@ Open `http://127.0.0.1:8000/` and (with the server running) write real runtime e
 python3 mvp/simulate_eval.py --write-report ../VERIFICATION.md
 ```
 
-### 3. Install into any agent harness
+</details>
 
-```bash
-git clone https://github.com/Harrypatria/senior-fde.git
-cd senior-fde
-bash setup.sh
-```
+## How it works
 
-`setup.sh` links `skills/` into both `.agents/skills` (Codex, Cursor, OpenCode, Copilot convention) and `.claude/skills` (Claude Code convention), falling back to a copy on filesystems that disallow symlinks.
+<details>
+<summary><strong>The 10 pipeline stages + 1 skill-quality gate</strong></summary>
 
-| Harness | One-liner | Context file |
-| :-- | :-- | :-- |
-| **Claude Code** | Install from `.claude-plugin/marketplace.json`, or copy `.claude-plugin/plugin.json` into your plugin dir. | `.claude-plugin/plugin.json` |
-| **Codex CLI** | `bash setup.sh` (picks up `AGENTS.md` and `.codex-plugin/`) | `AGENTS.md` |
-| **Gemini CLI** | `bash setup.sh`. `gemini-extension.json` points the CLI at `GEMINI.md` and `skills/`. | `GEMINI.md` |
-| **OpenCode** | `bash setup.sh` (uses `AGENTS.md` and `.agents/skills`) | `AGENTS.md` |
-| **Cursor** | `bash setup.sh`, then enable `.cursor-plugin/plugin.json` in Cursor Settings → MCP/Plugins. | `AGENTS.md` |
-| **GitHub Copilot (Workspaces)** | `bash setup.sh`. Copilot consumes `AGENTS.md`. | `AGENTS.md` |
-| **Antigravity** | `bash setup.sh`, then register `.antigravity-plugin/plugin.json`. See [`.antigravity-plugin/INSTALL.md`](.antigravity-plugin/INSTALL.md). | `AGENTS.md` |
-| **Hermes** | `bash setup.sh`, then register `.hermes-plugin/plugin.json`. See [`.hermes-plugin/INSTALL.md`](.hermes-plugin/INSTALL.md). | `AGENTS.md` |
-| **Kimi** | `bash setup.sh`, then register `.kimi-plugin/plugin.json`. See [`.kimi-plugin/INSTALL.md`](.kimi-plugin/INSTALL.md). | `AGENTS.md` |
-| **Muse** | `bash setup.sh`, then register `.muse-plugin/plugin.json`. See [`.muse-plugin/INSTALL.md`](.muse-plugin/INSTALL.md). | `AGENTS.md` |
+<br/>
 
-### 4. Try it in VS Code or GitHub Codespaces (no local install)
-
-Everything needed for the live demo is defined in `.devcontainer/devcontainer.json`.
-
-- **Codespaces (one click):** `Code ▸ Codespaces ▸ Create codespace on main`. The devcontainer bootstraps Node 20 + Python 3.11, runs `bash setup.sh`, and preinstalls `examples/heavy-fleet-ttf/mvp/requirements.txt`.
-- **VS Code locally:** install the *Dev Containers* extension and run `Dev Containers: Reopen in Container`.
-
-Inside the container:
-
-```bash
-cd examples/heavy-fleet-ttf
-PYTHONPATH=. uvicorn mvp.main:app --host 127.0.0.1 --port 8000 &
-python3 mvp/run_simulation.py       # drives the live server, writes VERIFICATION.md
-```
-
-Port 8000 is auto-forwarded; open the dashboard from the Codespaces *Ports* tab.
-
-## Showcases
-
-Five end-to-end case studies ship with the repo. Each passes the same spec gate before any code is written.
-
-| Showcase | Domain | Core method | Folder |
+| Stage | Skill | Deliverable | Gate |
 | :-- | :-- | :-- | :-- |
-| **CRM Thread Triage** | Sales and customer-success email threads across 25 synthetic B2B accounts | Keyword-based intent extraction with exact-replay dedup and a $50k+ approval gate, writing to a simulated CRM | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
-| **Customer Master Data Quality** | Four-source B2B customer master (CRM, billing, support, CS spreadsheet) with 258 records and 160 labeled pairs | Deterministic trigram-Jaccard linkage with hard/soft veto gate, evidence-driven change control, sensitive-field approval queue. Streamlit viewer: `streamlit run mvp/app.py` | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
-| **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
-| **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
-| **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
+| 00. Orchestrate | `using-senior-fde` | `docs/STATE.md` | Blocks premature code |
+| 01. Discover | `senior-fde-discover` | `docs/DISCOVERY.md` | Max 5 gap questions |
+| 02. Recon | `senior-fde-recon` | `docs/RECON.md` | Ontology and quirks |
+| 03. Business Scope | `senior-fde-brd` | `docs/BRD.md` | Numbered REQ-XX |
+| 04. Tech Blueprint | `senior-fde-srd` | `docs/SRD.md` | 100% REQ to SYS map |
+| 05. Visual UML | `senior-fde-uml` | `docs/uml/*.mmd` | Mermaid validation |
+| 06. Wave Plan | `senior-fde-plan` | `docs/PLAN.md` | Atomic tasks |
+| 07. Spec Gate and MVP | `senior-fde-mvp` | `mvp/` | `validate_spec.py` |
+| 08. Verify and Eval | `senior-fde-verify` | `docs/VERIFICATION.md` | Runtime proof |
+| 09. Handoff | `senior-fde-handoff` | `docs/HANDOFF.md` | Demo and roadmap |
+| ✎. Skill Eval (cross-cutting) | `senior-fde-eval` | `skills/senior-fde-eval/scripts/eval_triggers.py` | Positive/negative trigger tests |
 
-The first two end in the same architectural pattern: Kaplan-Meier on censored data plus idempotent, rate-limited write-back to a legacy ERP. The third is a head-to-head: an identical question put to a flat RAG built without senior-fde (`flat-rag/`) and to a GraphRAG built through the full senior-fde pipeline (`mvp/`), so the retrieval gap is visible on the page.
+</details>
+
+<details>
+<summary><strong>Architecture diagram</strong></summary>
+
+<br/>
+
+```mermaid
+flowchart LR
+  subgraph Spec["Spec phases (no code written)"]
+    A[using-senior-fde<br/>docs/STATE.md] --> B[senior-fde-discover<br/>DISCOVERY.md]
+    B --> C[senior-fde-recon<br/>RECON.md]
+    C --> D[senior-fde-brd<br/>BRD.md · REQ-XX]
+    D --> E[senior-fde-srd<br/>SRD.md · SYS-XX]
+    E --> F[senior-fde-uml<br/>uml/*.mmd]
+    F --> G[senior-fde-plan<br/>PLAN.md]
+  end
+  G -->|validate_spec.py| H[senior-fde-mvp<br/>mvp/ scaffold]
+  H --> I[senior-fde-verify<br/>VERIFICATION.md]
+  I --> J[senior-fde-handoff<br/>HANDOFF.md]
+  K[[senior-fde-eval<br/>eval_triggers.py]] -. guards .-> A
+  K -. guards .-> D
+  K -. guards .-> G
+  K -. guards .-> H
+  K -. guards .-> J
+```
+
+</details>
+
+<details>
+<summary><strong>Same brief, in code — before/after walkthrough</strong></summary>
+
+<br/>
+
+**Before** (bare agent)
+
+> _"Build me a predictive maintenance dashboard for our heavy fleet; we track overhaul logs and some telemetry."_
+
+```text
+agent:  "Got it! Let me create a FastAPI app with a dashboard."
+        writes ~300 lines of code
+        invents thresholds, skips right-censoring
+        no requirement IDs, no ERP governance, no verification
+```
+
+**After** (`senior-fde` installed)
+
+```text
+agent:  using-senior-fde        → docs/STATE.md, phase 01-DISCOVERY
+        senior-fde-discover     → DISCOVERY.md, ≤5 gap questions
+        senior-fde-recon        → RECON.md (ontology, API quirks, censoring)
+        senior-fde-brd          → BRD.md (REQ-01..REQ-04)
+        senior-fde-srd          → SRD.md (SYS-01..SYS-04, 100% REQ→SYS)
+        senior-fde-uml          → uml/{use-case, data-model, activity-flow}.mmd
+        senior-fde-plan         → PLAN.md (3 waves, atomic tasks)
+        validate_spec.py        → BLOCKS if spec is incomplete
+        senior-fde-mvp          → mvp/ scaffold (Kaplan-Meier + governed ERP)
+        senior-fde-verify       → run_simulation.py, writes VERIFICATION.md
+        senior-fde-handoff      → HANDOFF.md (3-min demo + hardening checklist)
+```
+
+Every artifact above is a real file in [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/). The spec gate blocks code generation until the chain is complete.
+
+</details>
 
 ## Tutorial
 
-Full walkthrough for a live cohort (up to ~100 participants) from Discovery to MVP using either showcase.
+Full walkthrough for a live cohort (up to ~100 participants) from Discovery to MVP using any showcase.
+
+<details>
+<summary><strong>Pick a language</strong></summary>
+
+<br/>
 
 | Language | File |
 | :-- | :-- |
@@ -292,22 +310,54 @@ Full walkthrough for a live cohort (up to ~100 participants) from Discovery to M
 
 Each milestone (M0 to M9) is one chat prompt plus one shell check. The tutorial parameterises `examples/heavy-fleet-ttf/`, `examples/retail-supply-risk/`, and `examples/energy-ops-graphrag/`, so the same instructions work whether you take the industrial, the retail, or the retrieval track.
 
-## Continuing development
+</details>
 
-See [`PROMPT.md`](PROMPT.md) for a ready-to-use prompt that audits skill compliance, expands the MVP, and generates CI checks with another AI coding agent.
+<details>
+<summary><strong>Research — FDE evidence map (49 sources)</strong></summary>
 
-## Contributing
+<br/>
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the five PR shapes (new `SKILL.md`, script change, showcase change, CLI/installer, docs), the required local checks (`scripts/test_repo.py` and `eval_triggers.py`), and the PR checklist. Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
+49 published sources on the Forward Deployed Engineer role, coded on six dimensions (checked 21 December 2026). Scores are single-coder, provisional judgments from titles and summaries. [Method and full source list](research/SOURCES.md).
 
-## Security
+### Timeline
 
-Found something that looks like a vulnerability in a skill, the installer, or the showcase? Follow [`SECURITY.md`](SECURITY.md): email `hpatria85@gmail.com`, don't open a public issue. Acknowledgement within 72 hours, fix merged within 30 days.
+<img src="research/timeline.svg" alt="Sources by publication month and type, June 2025 to November 2026" width="100%">
 
-## Author
+36 of 49 sources have a confirmed month. The curve reflects how this list was gathered, not total publication volume.
+
+### Actionability and independence
+
+<p align="center"><img src="research/matrix.svg" alt="2x2 matrix of sources by practical actionability and evidence independence" width="640"></p>
+
+1 of 49 sources scores high on both axes. 23 score low or middling on both (market signal).
+
+### Article by dimension
+
+<img src="research/heatmap.svg" alt="Heatmap of each source scored 0 to 2 on six dimensions" width="100%">
+
+### Mean score by period
+
+<img src="research/longitudinal.svg" alt="Mean dimension score for 2025, January to June 2026 and July to November 2026" width="100%">
+
+Group sizes are uneven, so read this as description, not as a trend.
+
+</details>
+
+<details>
+<summary><strong>Continuing development · Contributing · Security</strong></summary>
+
+<br/>
+
+**Continuing development.** See [`PROMPT.md`](PROMPT.md) for a ready-to-use prompt that audits skill compliance, expands the MVP, and generates CI checks with another AI coding agent.
+
+**Contributing.** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the five PR shapes (new `SKILL.md`, script change, showcase change, CLI/installer, docs), the required local checks (`scripts/test_repo.py` and `eval_triggers.py`), and the PR checklist. Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+**Security.** Found something that looks like a vulnerability in a skill, the installer, or the showcase? Follow [`SECURITY.md`](SECURITY.md): email `hpatria85@gmail.com`, don't open a public issue. Acknowledgement within 72 hours, fix merged within 30 days.
+
+</details>
+
+## Author · License
 
 **Harry Patria** · [github.com/Harrypatria](https://github.com/Harrypatria) · [patriaco.co.uk](https://www.patriaco.co.uk) · [convergeni.com](https://convergeni.com/)
 
-## License
-
-Released under the [MIT License](LICENSE). You may use, modify, and redistribute the skills, installer, and showcases freely, including in commercial deployments, provided the copyright notice is kept.
+Released under the [MIT License](LICENSE). Use, modify, and redistribute freely, including in commercial deployments, provided the copyright notice is kept.
