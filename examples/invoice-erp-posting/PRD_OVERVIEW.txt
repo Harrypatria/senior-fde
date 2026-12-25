@@ -1,0 +1,82 @@
+================================================================================
+PRODUCT REQUIREMENTS – TUTORIAL VERSION
+Invoice capture, validation and governed ERP posting
+================================================================================
+
+Status   : Seed material for the FDE tutorial
+Audience : Engineering team running the senior-fde pipeline
+
+1. Summary
+----------
+Accounts payable receives supplier invoices as PDFs of varying quality
+and layout. Staff currently re-type key fields into the ERP. Mistakes
+and duplicates occur. High-value or inconsistent invoices must be
+reviewed by a person. The team needs a small system that extracts the
+fields, checks arithmetic, matches to purchase orders where possible,
+holds risky items for approval, posts only once, and reports concrete
+counts against six Outcome-Level Agreements.
+
+2. Outcome-Level Agreements (acceptance gate)
+---------------------------------------------
+OLA-1  Field extraction accuracy
+       Core fields correct on ≥ 18 of 20 evaluation invoices.
+
+OLA-2  Arithmetic consistency
+       Every invoice where lines + tax ≠ total (within tolerance) is
+       flagged and blocked from auto-post.
+
+OLA-3  Duplicate prevention
+       The three exact replay invoices create zero additional postings.
+
+OLA-4  High-value / low-confidence protection
+       Every invoice ≥ threshold or with low confidence is held for
+       human review.
+
+OLA-5  Decision log completeness
+       Every invoice has a log entry with the required fields.
+
+OLA-6  Spec and hand-off readiness
+       Written trail exists and passes the normal specification checks.
+
+3. Capabilities required
+------------------------
+- Extract supplier, invoice number, date, PO reference, line items,
+  tax and total from invoice text / structured representation.
+- Validate that the sum of lines plus tax matches the stated total
+  within a small tolerance (e.g. 0.05).
+- Look up the referenced PO and compare quantities / amounts where data
+  exists.
+- Assign a simple confidence signal (high / medium / low) based on
+  completeness and consistency checks.
+- Hold for human approval when total ≥ threshold or confidence is low.
+- Write to the ERP simulation only once per invoice number (idempotent).
+- Produce a decision log and a verification report that scores the six
+  OLAs.
+
+4. Out of scope
+---------------
+- Live production ERP credentials.
+- Full multi-currency beyond the sample set.
+- Automatic supplier dispute workflows.
+- Training a new vision model.
+- Handwritten-only documents.
+
+5. Data supplied with this package
+----------------------------------
+- suppliers.csv      Supplier master (name variants, payment terms)
+- purchase_orders.csv Open / recent POs that invoices may reference
+- invoices.csv       25 invoices + 3 exact replays (labeled for scoring)
+- invoice_lines.csv  Line-item detail for each invoice
+
+6. How verification will work
+-----------------------------
+After the system runs on the sample:
+
+1. Compare extracted core fields with the known labels → OLA-1.
+2. Confirm every arithmetic mismatch was flagged → OLA-2.
+3. Confirm the three replay invoices produced no new postings → OLA-3.
+4. Confirm every high-value or low-confidence invoice was held → OLA-4.
+5. Confirm every invoice has a complete log entry → OLA-5.
+6. Confirm the written specification files exist → OLA-6.
+
+The verification report must show these six counts clearly.

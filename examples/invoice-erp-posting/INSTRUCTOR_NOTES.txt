@@ -1,0 +1,36 @@
+Instructor notes (not part of the customer package)
+===================================================
+
+Purpose
+-------
+Give participants a realistic accounts-payable situation that ends with
+six concrete, measurable outcomes. The difference between a naïve
+extraction script and a governed FDE pipeline should be obvious when
+the same invoices are processed both ways.
+
+What makes the “without vs with” contrast visible
+-------------------------------------------------
+Without the FDE method people typically:
+- extract fields and post immediately,
+- miss arithmetic mismatches,
+- create duplicates on replayed PDFs,
+- have no clear rule for high-value items,
+- leave no decision log or verification counts.
+
+With the method the audience should see:
+- arithmetic failures blocked,
+- zero duplicates on the three replay invoices,
+- high-value and low-confidence items held for approval,
+- a verification report that scores the six OLAs,
+- a written trail that another engineer can continue from.
+
+Suggested demo flow
+-------------------
+1. Show a clean invoice (INV-3001) – both approaches look fine.
+2. Show the arithmetic mismatch (INV-3006) – only the governed path
+   blocks it.
+3. Show a high-value invoice (INV-3010) – only the governed path holds
+   for approval.
+4. Replay INV-3001 / INV-3005 / INV-3010 – only the governed path
+   produces zero extra postings.
+5. Open the verification report and count the six OLAs together.

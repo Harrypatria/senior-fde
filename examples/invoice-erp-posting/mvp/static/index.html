@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Invoice ERP Posting · Senior FDE</title>
+<style>
+  :root {
+    --ink-900:#0f1113; --ink-700:#2e3238; --ink-500:#5f6670;
+    --ink-200:#e7e9ec; --ink-50:#f9fafb; --surface:#fff;
+    --ok:#0a6b3b; --ok-bg:#e6f4ec; --warn:#8a5a00; --warn-bg:#fdf3dc;
+    --danger:#8b1b1b; --danger-bg:#fbe8e8; --on-ink:#ffffff;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+         margin:0; background:var(--ink-50); color:var(--ink-900); }
+  header { padding: 24px 32px; border-bottom:1px solid var(--ink-200); background:var(--surface); }
+  h1 { font-size:20px; margin:0 0 4px; letter-spacing:-0.01em; }
+  p.sub { margin:0; color:var(--ink-500); font-size:13px; }
+  main { padding:24px 32px; max-width:1200px; margin:0 auto; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  button { background:var(--ink-900); color:var(--on-ink); border:0; padding:10px 14px;
+           border-radius:8px; font-size:13px; cursor:pointer; }
+  button:hover { background:var(--ink-700); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+           gap:12px; margin: 16px 0 24px; }
+  .card { background:var(--surface); border:1px solid var(--ink-200); border-radius:12px;
+          padding:14px; }
+  .card h3 { margin:0 0 6px; font-size:12px; color:var(--ink-500); font-weight:600;
+             letter-spacing:0.02em; text-transform:uppercase; }
+  .card .v { font-size:22px; font-weight:600; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+  .pill.ok { background:var(--ok-bg); color:var(--ok); }
+  .pill.fail { background:var(--danger-bg); color:var(--danger); }
+  table { width:100%; border-collapse:collapse; background:var(--surface);
+          border:1px solid var(--ink-200); border-radius:12px; overflow:hidden; font-size:13px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--ink-200); text-align:left; }
+  th { background:var(--ink-50); font-weight:600; color:var(--ink-700); }
+  pre { background:var(--surface); border:1px solid var(--ink-200); border-radius:12px;
+        padding:12px; font-size:12px; overflow:auto; max-height:260px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Invoice ERP Posting</h1>
+  <p class="sub">Governed capture pipeline · OLA-1..OLA-6 scorecard</p>
+</header>
+<main>
+  <div class="row">
+    <button onclick="run('ingest','POST')">1. Ingest</button>
+    <button onclick="run('extract','POST')">2. Extract</button>
+    <button onclick="run('validate','POST')">3. Validate</button>
+    <button onclick="run('post','POST')">4. Post</button>
+    <button onclick="refresh()">Refresh scorecard</button>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <h2 style="font-size:14px; color:var(--ink-700); margin:16px 0 8px;">Decisions</h2>
+  <div id="decisions"></div>
+
+  <h2 style="font-size:14px; color:var(--ink-700); margin:16px 0 8px;">Raw result</h2>
+  <pre id="out">(no run yet)</pre>
+</main>
+<script>
+async function run(name, method) {
+  const r = await fetch('/api/v1/' + name, { method });
+  document.getElementById('out').textContent = await r.text();
+  refresh();
+}
+async function refresh() {
+  const s = await (await fetch('/api/v1/scorecard')).json();
+  const items = [
+    ['OLA-1 extract', `${s.ola1.correct}/${s.ola1.total}`, s.ola1.pass],
+    ['OLA-2 arith', `${s.ola2.leaked_auto_posts} leaked`, s.ola2.pass],
+    ['OLA-3 dupes', `${s.ola3.extra_postings} extra`, s.ola3.pass],
+    ['OLA-4 holds', `${s.ola4.auto_post_leaks} leaks`, s.ola4.pass],
+    ['OLA-5 audit', `${s.ola5.audited}/${s.ola5.total}`, s.ola5.pass],
+  ];
+  document.getElementById('cards').innerHTML = items.map(([h,v,ok]) =>
+    `<div class="card"><h3>${h}</h3><div class="v">${v}</div>
+     <span class="pill ${ok?'ok':'fail'}">${ok?'PASS':'FAIL'}</span></div>`).join('');
+
+  const d = await (await fetch('/api/v1/decisions')).json();
+  const head = ['invoice_id','stated_total','confidence','arith_ok','po_match_status','needs_human_review','decision_reason'];
+  const rows = d.map(r => '<tr>' + head.map(h => `<td>${r[h] ?? ''}</td>`).join('') + '</tr>').join('');
+  document.getElementById('decisions').innerHTML =
+    '<table><thead><tr>' + head.map(h=>`<th>${h}</th>`).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+refresh().catch(()=>{});
+</script>
+</body>
+</html>

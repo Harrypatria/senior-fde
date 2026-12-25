@@ -1,0 +1,50 @@
+invoice_id,line_no,description,quantity,unit_price,line_amount
+INV-3001,1,Industrial bearing housing – Type A,40,95.00,3800.00
+INV-3001,2,Sealed roller assembly,25,180.00,4500.00
+INV-3001,3,Maintenance kit MK-12,20,145.00,2900.00
+INV-3002,1,Precision shaft coupling,15,320.00,4800.00
+INV-3002,2,Alignment fixture set,8,425.00,3400.00
+INV-3003,1,Corrugated carton 40x30x20,500,3.20,1600.00
+INV-3003,2,Stretch film roll 500mm,80,15.00,1200.00
+INV-3004,1,Hex bolt M12x80 (box of 100),12,45.00,540.00
+INV-3004,2,Nylon lock nut M12 (box of 100),12,28.00,336.00
+INV-3004,3,Flat washer M12 (box of 200),15,18.00,270.00
+INV-3004,4,Thread locker 50ml,20,25.20,504.00
+INV-3005,1,Specialty solvent grade A – 200L drum,20,450.00,9000.00
+INV-3005,2,Catalyst compound – 25kg,30,350.00,10500.00
+INV-3006,1,Steel plate 10mm 2x1m,12,280.00,3360.00
+INV-3006,2,Angle bar 50x50x5 (6m),18,95.00,1710.00
+INV-3006,3,Cutting disc pack,10,30.00,300.00
+INV-3007,1,Viton O-ring kit – large,40,55.00,2200.00
+INV-3007,2,Gasket sheet 3mm,25,58.00,1450.00
+INV-3008,1,Sensor module SM-200,5,120.00,600.00
+INV-3008,2,Cable harness 2m,10,25.00,250.00
+INV-3009,1,Product label roll – 1000 pcs,8,95.00,760.00
+INV-3009,2,Shipping label roll – 2000 pcs,4,130.00,520.00
+INV-3010,1,Process pump unit – model PX-400,1,28500.00,28500.00
+INV-3010,2,Installation kit and base plate,1,5000.00,5000.00
+INV-3011,1,Deep groove ball bearing 6205,100,18.50,1850.00
+INV-3011,2,Tapered roller bearing 30205,60,35.00,2100.00
+INV-3011,3,Bearing grease cartridge,40,17.50,700.00
+INV-3012,1,Filter cartridge 10 micron,50,32.00,1600.00
+INV-3012,2,Filter cartridge 5 micron,30,38.00,1140.00
+INV-3013,1,Safety glasses clear (box 12),20,18.00,360.00
+INV-3013,2,Cut resistant gloves (pair),40,8.00,320.00
+INV-3014,1,Conveyor roller 50mm,30,42.00,1260.00
+INV-3014,2,Drive belt 2m,10,61.00,610.00
+INV-3015,1,Ball valve 2 inch stainless,12,480.00,5760.00
+INV-3015,2,Gate valve 3 inch,8,980.00,7840.00
+INV-3016,1,Spare seal kit for Type A housing,30,70.00,2100.00
+INV-3017,1,Emergency packaging sleeves,200,4.70,940.00
+INV-3018,1,Specialty additive – 50L,12,350.00,4200.00
+INV-3019,1,Replacement sensor board,4,105.00,420.00
+INV-3020,1,Control panel upgrade module,2,3200.00,6400.00
+INV-3020,2,Wiring loom set,1,2500.00,2500.00
+INV-3021,1,Spare coupling half,10,210.00,2100.00
+INV-3021,2,Mounting hardware kit,8,125.00,1000.00
+INV-3022,1,Steel flat bar 6m,20,77.50,1550.00
+INV-3023,1,Needle roller bearing,40,24.50,980.00
+INV-3024,1,Socket head cap screw M8 (box),50,18.00,900.00
+INV-3024,2,Spring washer M8 (box),50,12.00,600.00
+INV-3024,3,Hex key set,20,30.00,600.00
+INV-3025,1,Valve actuator accessory kit,5,550.00,2750.00

@@ -1,0 +1,60 @@
+erDiagram
+  SUPPLIERS ||--o{ INVOICES : issues
+  SUPPLIERS ||--o{ PURCHASE_ORDERS : receives
+  PURCHASE_ORDERS ||--o{ INVOICES : referenced_by
+  INVOICES ||--o{ INVOICE_LINES : has
+  INVOICES ||--|| EXTRACTIONS : produces
+  INVOICES ||--o| ERP_POSTINGS : posted_as
+  INVOICES ||--|| AUDIT_LOG : writes
+
+  SUPPLIERS {
+    string supplier_id PK
+    string legal_name
+    string common_name
+    string default_currency
+  }
+  PURCHASE_ORDERS {
+    string po_number PK
+    string supplier_id FK
+    string status
+    decimal total_amount
+    string currency
+  }
+  INVOICES {
+    string invoice_id PK
+    string supplier_id FK
+    string invoice_number
+    string po_number FK
+    decimal subtotal
+    decimal tax_amount
+    decimal stated_total
+    string layout_notes
+    string known_confidence
+  }
+  INVOICE_LINES {
+    string invoice_id FK
+    int line_no
+    string description
+    decimal line_amount
+  }
+  EXTRACTIONS {
+    string invoice_id PK
+    string confidence
+    boolean arith_ok
+    string po_match_status
+    string decision_reason
+  }
+  ERP_POSTINGS {
+    string posting_id PK
+    string supplier_id
+    string invoice_number
+    decimal amount
+    string timestamp_iso
+  }
+  AUDIT_LOG {
+    string audit_id PK
+    string invoice_id
+    string approval_status
+    string posting_status
+    string timestamp_iso
+  }

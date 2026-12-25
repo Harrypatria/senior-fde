@@ -1,0 +1,16 @@
+supplier_id,legal_name,common_name,payment_terms_days,default_currency,country,active
+SUP-2001,Meridian Industrial Supply Ltd,Meridian Supply,30,USD,US,true
+SUP-2002,Northbridge Components GmbH,Northbridge,45,EUR,DE,true
+SUP-2003,Harborview Packaging Inc,Harborview,30,USD,US,true
+SUP-2004,Clearpath Fasteners LLC,Clearpath,15,USD,US,true
+SUP-2005,Summit Specialty Chemicals,Summit Chem,30,USD,US,true
+SUP-2006,Blue Ridge Metals,Blue Ridge,30,USD,US,true
+SUP-2007,Atlantic Seals & Gaskets,Atlantic Seals,45,GBP,GB,true
+SUP-2008,Pinecone Electronics Ltd,Pinecone,30,USD,US,true
+SUP-2009,Cedar Creek Labels,Cedar Labels,30,USD,US,true
+SUP-2010,Horizon Process Equipment,Horizon PE,60,USD,US,true
+SUP-2011,Redwood Bearings Co,Redwood,30,USD,US,true
+SUP-2012,Lakeside Industrial Filters,Lakeside Filters,30,USD,US,true
+SUP-2013,Oak Street Safety Gear,Oak Safety,30,USD,US,true
+SUP-2014,Silverline Logistics Parts,Silverline,15,USD,US,true
+SUP-2015,Cascade Valve & Fitting,Cascade Valve,45,USD,US,true

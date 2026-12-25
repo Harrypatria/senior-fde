@@ -171,6 +171,7 @@ Five end-to-end case studies ship with the repo. Each passes the same spec gate 
 | **Heavy Fleet TTF** | Predictive maintenance for mining, agriculture, oil and gas, construction | Kaplan-Meier on right-censored rebuild logs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **Retail Supply Risk** | Multi-node grocery / general-merchandise allocation with promotions | Kaplan-Meier on cancelled or partial PO lead times | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **Energy Ops GraphRAG** | Retrieval over 50 entities and 66 edges of downstream energy operations | Flat TF-IDF baseline vs graph-augmented multi-hop retrieval | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
+| **Invoice ERP Posting** | 28 supplier invoices (incl. 3 exact replays) with varying layouts, PO references and arithmetic | Governed capture: SYS-01..SYS-06 confidence + arithmetic + PO match + idempotent ERP write, six-OLA scorecard. Streamlit viewer: `streamlit run mvp/app.py` | [`examples/invoice-erp-posting/`](examples/invoice-erp-posting/) |
 
 <details>
 <summary><strong>Quick start — verify the gate and run an MVP</strong></summary>

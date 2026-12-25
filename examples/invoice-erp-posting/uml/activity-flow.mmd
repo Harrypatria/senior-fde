@@ -1,0 +1,17 @@
+flowchart TD
+  A[Invoice submitted] --> B[SYS-01 Extract + confidence]
+  B --> C[SYS-02 Arithmetic check]
+  C --> D[SYS-03 PO lookup]
+  D --> E{SYS-04 Review needed?}
+  E -- no --> F[SYS-05 Idempotent ERP write]
+  E -- yes --> G[Hold for human]
+  G --> H{Approved?}
+  H -- yes --> F
+  H -- no --> I[Mark rejected]
+  F --> J{Already posted?}
+  J -- yes --> K[Return existing posting_id]
+  J -- no --> L[Insert ERP posting]
+  K --> M[SYS-06 Write audit row]
+  L --> M
+  I --> M
+  M --> N[SYS-07 Update OLA scorecard]

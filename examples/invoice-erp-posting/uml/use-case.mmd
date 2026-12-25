@@ -1,0 +1,22 @@
+flowchart LR
+  AP[AP Clerk]:::user
+  CTRL[Controller / Approver]:::user
+  ADM[ERP Admin]:::user
+
+  subgraph Pipeline
+    IN[/Ingest invoices + PO master/]
+    EX[Extract + confidence SYS-01]
+    AR[Arithmetic check SYS-02]
+    POM[PO match SYS-03]
+    RT[Review router SYS-04]
+    WR[Idempotent ERP write SYS-05]
+    LOG[Audit log SYS-06]
+    SC[OLA scorecard SYS-07]
+  end
+
+  AP --> IN --> EX --> AR --> POM --> RT
+  RT -- auto-post --> WR --> LOG --> SC
+  RT -- hold --> CTRL -- approve --> WR
+  ADM --> WR
+
+  classDef user fill:#f2f3f5,stroke:#2e3238,color:#0f1113;

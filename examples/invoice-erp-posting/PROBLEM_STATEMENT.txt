@@ -1,0 +1,100 @@
+================================================================================
+CUSTOMER PROBLEM BRIEF
+Invoice capture and posting into ERP
+================================================================================
+
+Company snapshot
+----------------
+Mid-size manufacturing and distribution company. Roughly 40 people in
+accounts payable. They process 800–1,200 supplier invoices per month.
+Most invoices still arrive as PDF attachments (email or supplier portal).
+Layouts vary by supplier; some are scanned, some are digital, tables
+shift, and totals do not always match the line items.
+
+They use an ERP system (SAP-style) for purchase orders and invoice
+posting. The ERP is rate-limited and rejects duplicate invoice numbers.
+Posting an incorrect amount or posting the same invoice twice creates
+real cleanup work and can delay supplier payments.
+
+The day-to-day problem
+----------------------
+Accounts payable staff open each PDF, re-type the supplier name, invoice
+number, date, PO number, line items, tax, and total into the ERP. Small
+typing mistakes are common. When a supplier changes their template, the
+old OCR rules break. When the same PDF is forwarded twice, a second
+posting sometimes appears.
+
+High-value invoices (above a set threshold) and any invoice whose
+extracted total does not match the sum of lines must be reviewed by a
+person before posting.
+
+What they already tried
+-----------------------
+A basic OCR + LLM extraction tool. It worked well on clean digital
+invoices from two large suppliers. On the real mix (scanned copies,
+multi-page, shifted tables, handwritten notes, partial POs) the error
+rate rose and several incorrect amounts reached the ERP before anyone
+noticed.
+
+What they need now
+------------------
+A governed capture pipeline that:
+
+1. Extracts the key fields from each invoice (supplier, invoice number,
+   date, PO reference, lines, tax, total).
+2. Checks that the arithmetic is consistent (lines + tax ≈ total).
+3. Matches the invoice to an existing purchase order where possible.
+4. Routes low-confidence or high-value invoices to a human review queue.
+5. Posts only after validation (or after approval) using an idempotent
+   write so the same invoice cannot be posted twice.
+6. Keeps a short decision log and produces a verification report with
+   concrete counts on a labeled sample.
+
+Outcome-Level Agreements (acceptance gate)
+------------------------------------------
+These outcomes must be met on the supplied labeled sample before the
+system is considered ready for a limited pilot:
+
+OLA-1  Field extraction accuracy
+       Core fields (supplier, invoice number, date, total) extracted
+       correctly on at least 18 of 20 evaluation invoices.
+
+OLA-2  Arithmetic consistency check
+       Every invoice whose line items + tax do not equal the stated
+       total (within a small tolerance) is flagged and not auto-posted.
+
+OLA-3  Duplicate prevention
+       The three exact replay invoices create zero additional ERP
+       postings.
+
+OLA-4  High-value and low-confidence protection
+       Every invoice with total ≥ the agreed threshold, or with low
+       extraction confidence, is held for human review; none are
+       posted automatically.
+
+OLA-5  Decision log completeness
+       Every processed invoice produces a log entry containing at least:
+       invoice id, extracted total, match status to PO, confidence,
+       approval status, and timestamp.
+
+OLA-6  Spec and hand-off readiness
+       Written trail exists (problem → requirements → design notes →
+       verification counts) so another person can continue the work.
+
+Out of scope for the first version
+----------------------------------
+- Live connection to the production ERP with real credentials.
+- Full multi-currency handling beyond the sample.
+- Automatic dispute creation with suppliers.
+- Training a new vision model from scratch.
+- Processing handwritten-only invoices with no printed text.
+
+Why the numbers matter
+----------------------
+Incorrect postings and duplicates create real financial noise. The team
+will only expand usage after they can see the six OLA counts on their
+own labeled sample. The verification report is the acceptance gate.
+
+================================================================================
+End of customer brief
+================================================================================

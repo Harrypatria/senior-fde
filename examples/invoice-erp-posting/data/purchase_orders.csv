@@ -1,0 +1,16 @@
+po_number,supplier_id,po_date,status,currency,total_amount,buyer_email,notes
+PO-88421,SUP-2001,2026-10-15,open,USD,12840.00,buyer1@company.com,Q4 maintenance stock
+PO-88455,SUP-2002,2026-10-20,open,EUR,9450.00,buyer2@company.com,European plant order
+PO-88502,SUP-2003,2026-10-28,open,USD,3120.50,buyer1@company.com,Packaging refill
+PO-88517,SUP-2004,2026-11-02,open,USD,1875.00,buyer3@company.com,Fastener restock
+PO-88540,SUP-2005,2026-11-05,open,USD,22400.00,buyer2@company.com,Specialty chemicals – high value
+PO-88561,SUP-2006,2026-11-08,partial,USD,6700.00,buyer1@company.com,Metals – partial receipt already
+PO-88588,SUP-2007,2026-11-10,open,GBP,4200.00,buyer3@company.com,Seals for UK line
+PO-88605,SUP-2008,2026-11-12,open,USD,980.00,buyer1@company.com,Small electronics order
+PO-88622,SUP-2009,2026-11-14,open,USD,1450.00,buyer2@company.com,Label stock
+PO-88640,SUP-2010,2026-11-15,open,USD,38500.00,buyer2@company.com,Capital equipment – high value
+PO-88655,SUP-2011,2026-11-17,open,USD,5320.00,buyer1@company.com,Bearings
+PO-88670,SUP-2012,2026-11-18,open,USD,2890.00,buyer3@company.com,Filter cartridges
+PO-88685,SUP-2013,2026-11-19,open,USD,760.00,buyer1@company.com,Safety gear
+PO-88700,SUP-2014,2026-11-20,open,USD,2140.00,buyer2@company.com,Logistics spare parts
+PO-88715,SUP-2015,2026-11-21,open,USD,15600.00,buyer2@company.com,Valves – high value

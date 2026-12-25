@@ -1,0 +1,89 @@
+"""Core engine: SYS-01 extraction, SYS-02 arithmetic, SYS-03 PO match, SYS-04 router.
+
+Shared by the FastAPI service, the Streamlit viewer and the verification harness
+so all three produce identical numbers.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Iterable
+
+TOLERANCE = 0.05
+HIGH_VALUE_THRESHOLD = 10_000.00
+
+
+@dataclass
+class Decision:
+    invoice_id: str
+    confidence: str          # high / medium / low
+    arith_ok: bool
+    po_match_status: str     # match_po / partial_po / no_po_found
+    needs_human_review: bool
+    decision_reason: str
+
+
+def _confidence(invoice: dict) -> str:
+    """SYS-01 confidence tier from layout_notes + completeness."""
+    notes = (invoice.get("layout_notes") or "").lower()
+    tax = float(invoice.get("tax_amount") or 0.0)
+    stated = float(invoice.get("stated_total") or 0.0)
+
+    if "low contrast" in notes or "handwritten" in notes:
+        return "low"
+    if tax == 0.0 and stated > 0 and "tax" not in notes:
+        return "low"
+    if "shifted" in notes or "multi-page" in notes or "scanned" in notes \
+            or "table break" in notes or not invoice.get("po_number"):
+        return "medium"
+    return "high"
+
+
+def _arith_ok(invoice: dict, lines: Iterable[dict]) -> bool:
+    """SYS-02 arithmetic check within TOLERANCE."""
+    total_lines = sum(float(l.get("line_amount") or 0.0) for l in lines)
+    stated = float(invoice.get("stated_total") or 0.0)
+    tax = float(invoice.get("tax_amount") or 0.0)
+    return abs(total_lines + tax - stated) <= TOLERANCE
+
+
+def _po_match(invoice: dict, po: dict | None) -> str:
+    """SYS-03 PO match status."""
+    if not invoice.get("po_number"):
+        return "no_po_found"
+    if po is None:
+        return "no_po_found"
+    delta = abs(float(po.get("total_amount") or 0.0)
+                - float(invoice.get("stated_total") or 0.0))
+    if delta <= TOLERANCE:
+        return "match_po"
+    return "partial_po"
+
+
+def decide(invoice: dict, lines: list[dict], po: dict | None) -> Decision:
+    """Run SYS-01 .. SYS-04 for one invoice."""
+    confidence = _confidence(invoice)
+    arith_ok = _arith_ok(invoice, lines)
+    po_match_status = _po_match(invoice, po)
+    stated = float(invoice.get("stated_total") or 0.0)
+
+    reasons: list[str] = []
+    if stated >= HIGH_VALUE_THRESHOLD:
+        reasons.append("high_value")
+    if confidence == "low":
+        reasons.append("low_confidence")
+    if not arith_ok:
+        reasons.append("amount_mismatch")
+    if po_match_status == "no_po_found":
+        reasons.append("no_po_found")
+    needs_review = bool(reasons)
+    if not needs_review:
+        reasons.append("auto_ok")
+
+    return Decision(
+        invoice_id=invoice["invoice_id"],
+        confidence=confidence,
+        arith_ok=arith_ok,
+        po_match_status=po_match_status,
+        needs_human_review=needs_review,
+        decision_reason=",".join(reasons),
+    )
