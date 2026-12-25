@@ -21,6 +21,8 @@
 
 <br/>
 
+> **Release — v1.2.3 (2026-12-25).** Sixth showcase: **Invoice ERP Posting** — governed capture pipeline for supplier invoices (28 rows incl. 3 exact replays) scored against six Outcome-Level Agreements, 7/7 PASS. SYS-01..07 engine with confidence tiering, arithmetic check (tolerance 0.05), PO match, review router (≥ $10k OR low-conf OR mismatch OR no-PO), idempotent ERP write keyed on `(supplier_id, invoice_number)`, single-row audit, and a scorecard reporter. FastAPI service + four-tab Streamlit viewer (`streamlit run mvp/app.py`) + headless `verify_pipeline.py` harness all share one engine module so every number matches. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.3) · `npx senior-fde@1.2.3 install`
+
 > **Release — v1.2.1 (2026-12-23).** Customer Master Data Quality ships a single-page **Streamlit viewer** (`streamlit run mvp/app.py`) — four tabs (OLA scorecard, linkage decisions, change requests, data quality) driven by the same engine modules the FastAPI service calls, so every number matches the headless harness. Also: Skills + Publish workflow badges surfaced in the README, Streamlit API pinned to `1.68.0` to avoid a transitive-dep break. First tag-triggered OIDC publish (zero OTP). [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.1) · `npx senior-fde@1.2.1 install`
 
 <br/>
