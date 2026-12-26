@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" width="1200" height="268" role="img" aria-labelledby="rl-title rl-desc">
+  <title id="rl-title">Mean Score by Period: 2025 to Late 2026</title>
+  <desc id="rl-desc">Balanced horizontal heatmap chart showing mean dimension scores across 2025 (n=3), 2026 Jan-Jun (n=10), and 2026 Jul-Nov (n=23) using exact repo values.</desc>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+      --accent: #3B82F6;
+      --cell-text: #FFFFFF; --cell-text-muted: #E4E4E7;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+        --accent: #1D4ED8;
+        --cell-text: #FFFFFF; --cell-text-muted: #18181B;
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rl-row {
+      opacity: 0.3;
+      animation: rlIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .r2 { animation-delay: 0.14s; }
+    .r3 { animation-delay: 0.28s; }
+    @keyframes rlIn {
+      0% { opacity: 0.25; transform: translateY(3px); }
+      18% { opacity: 1; transform: translateY(0); }
+      84% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0.25; transform: translateY(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rl-row { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+
+  <text class="sans" x="28" y="34" font-size="16" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">03 · MEAN SCORE BY PERIOD</text>
+  <text class="mono" x="1172" y="33" text-anchor="end" font-size="9.4" letter-spacing="0.06em" fill="var(--accent)">0 TO 2 SCALE · 3 TIME WINDOWS (n=36 DATED)</text>
+  <line x1="28" y1="48" x2="1172" y2="48" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Column headers -->
+  <g class="mono" font-size="10.2" font-weight="600" fill="var(--muted)" text-anchor="middle">
+    <text x="315" y="78">Role</text>
+    <text x="467" y="78">Discovery</text>
+    <text x="619" y="78">Build</text>
+    <text x="771" y="78">Evaluation</text>
+    <text x="923" y="78">Business</text>
+    <text x="1075" y="78">Skills</text>
+  </g>
+
+  <!-- Row 1: 2025 (n=3) exact values: 1.7, 1.0, 0.7, 0.0, 1.3, 0.3 -->
+  <g class="rl-row">
+    <text class="mono" x="28" y="114" font-size="11.4" font-weight="700" fill="var(--ink)">2025</text>
+    <text class="mono" x="74" y="114" font-size="10" fill="var(--muted)">(n=3)</text>
+    <rect x="245" y="92" width="140" height="36" rx="5" fill="var(--accent)" /><text class="mono" x="315" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cell-text)">1.7</text>
+    <rect x="397" y="92" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.58" /><text class="mono" x="467" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text)">1.0</text>
+    <rect x="549" y="92" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.28" /><text class="mono" x="619" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text-muted)">0.7</text>
+    <rect x="701" y="92" width="140" height="36" rx="5" fill="var(--track)" /><text class="mono" x="771" y="114" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted)">0.0</text>
+    <rect x="853" y="92" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.82" /><text class="mono" x="923" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cell-text)">1.3</text>
+    <rect x="1005" y="92" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.16" /><text class="mono" x="1075" y="114" text-anchor="middle" font-size="12" font-weight="500" fill="var(--cell-text-muted)">0.3</text>
+  </g>
+
+  <!-- Row 2: 2026 Jan-Jun (n=10) exact values: 1.4, 0.8, 0.4, 0.2, 1.6, 0.6 -->
+  <g class="rl-row r2">
+    <text class="mono" x="28" y="160" font-size="11.4" font-weight="700" fill="var(--ink)">2026 Jan to Jun</text>
+    <text class="mono" x="150" y="160" font-size="10" fill="var(--muted)">(n=10)</text>
+    <rect x="245" y="138" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.86" /><text class="mono" x="315" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cell-text)">1.4</text>
+    <rect x="397" y="138" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.50" /><text class="mono" x="467" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text)">0.8</text>
+    <rect x="549" y="138" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.22" /><text class="mono" x="619" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="var(--cell-text-muted)">0.4</text>
+    <rect x="701" y="138" width="140" height="36" rx="5" fill="var(--track)" /><text class="mono" x="771" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted)">0.2</text>
+    <rect x="853" y="138" width="140" height="36" rx="5" fill="var(--accent)" /><text class="mono" x="923" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cell-text)">1.6</text>
+    <rect x="1005" y="138" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.26" /><text class="mono" x="1075" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text-muted)">0.6</text>
+  </g>
+
+  <!-- Row 3: 2026 Jul-Nov (n=23) exact values: 0.9, 0.4, 0.7, 0.7, 1.3, 0.2 -->
+  <g class="rl-row r3">
+    <text class="mono" x="28" y="206" font-size="11.4" font-weight="700" fill="var(--ink)">2026 Jul to Nov</text>
+    <text class="mono" x="150" y="206" font-size="10" fill="var(--muted)">(n=23)</text>
+    <rect x="245" y="184" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.54" /><text class="mono" x="315" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text)">0.9</text>
+    <rect x="397" y="184" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.22" /><text class="mono" x="467" y="206" text-anchor="middle" font-size="12" font-weight="500" fill="var(--cell-text-muted)">0.4</text>
+    <rect x="549" y="184" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.34" /><text class="mono" x="619" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text-muted)">0.7</text>
+    <rect x="701" y="184" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.34" /><text class="mono" x="771" y="206" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cell-text-muted)">0.7</text>
+    <rect x="853" y="184" width="140" height="36" rx="5" fill="var(--accent)" fill-opacity="0.82" /><text class="mono" x="923" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cell-text)">1.3</text>
+    <rect x="1005" y="184" width="140" height="36" rx="5" fill="var(--track)" /><text class="mono" x="1075" y="206" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted)">0.2</text>
+  </g>
+
+  <line x1="28" y1="238" x2="1172" y2="238" stroke="var(--rule)" stroke-width="0.9" />
+  <text class="mono" x="28" y="255" font-size="8.6" fill="var(--muted)">Evaluation coverage rises from 0.0 in 2025 to 0.7 in late 2026 · full 49-source matrix in research/heatmap.svg</text>
+  <text class="mono" x="1172" y="255" text-anchor="end" font-size="8.6" fill="var(--muted)">research/longitudinal.svg</text>
+</svg>

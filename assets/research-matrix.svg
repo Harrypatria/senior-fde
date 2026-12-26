@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="rm-title rm-desc">
+  <title id="rm-title">Actionability and Independence Matrix</title>
+  <desc id="rm-desc">Balanced 2x2 matrix mapping 49 FDE sources on practical actionability versus evidence independence, highlighting 23 market-signal sources and 1 high/high source.</desc>
+  <defs>
+    <filter id="rm-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.12);
+      --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+      --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.06);
+        --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+        --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.08);
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rm-beacon {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rmPulse 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes rmPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.35; }
+      50% { transform: scale(1.18); opacity: 0.85; }
+    }
+    .rm-dot {
+      opacity: 0.35;
+      animation: rmFade 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes rmFade {
+      0% { opacity: 0.25; }
+      18% { opacity: 0.82; }
+      82% { opacity: 0.82; }
+      100% { opacity: 0.25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rm-beacon, .rm-dot { animation: none !important; transform: none !important; opacity: 0.85 !important; }
+    }
+  </style>
+
+  <text class="sans" x="28" y="34" font-size="16" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">02 · ACTIONABILITY &amp; INDEPENDENCE</text>
+  <text class="mono" x="1172" y="33" text-anchor="end" font-size="9.4" letter-spacing="0.06em" fill="var(--accent)">1 HIGH/HIGH · 23 MARKET SIGNAL</text>
+  <line x1="28" y1="48" x2="1172" y2="48" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- 2x2 Quadrant Matrix on left (x: 68..740, y: 68..264) -->
+  <rect x="68" y="68" width="332" height="94" rx="6" fill="var(--track)" />
+  <rect x="408" y="68" width="332" height="94" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1" />
+  <rect x="68" y="170" width="332" height="94" rx="6" fill="var(--track)" />
+  <rect x="408" y="170" width="332" height="94" rx="6" fill="var(--track)" />
+
+  <!-- Quadrant labels -->
+  <text class="mono" x="84" y="88" font-size="8.4" fill="var(--muted)">INDEPENDENT THEORY</text>
+  <text class="mono" x="724" y="88" text-anchor="end" font-size="8.4" font-weight="700" fill="var(--accent)">HIGH ACTIONABILITY &amp; INDEP. (1)</text>
+  <text class="mono" x="84" y="250" font-size="8.4" fill="var(--muted)">MARKET SIGNAL CLUSTER (23)</text>
+  <text class="mono" x="724" y="250" text-anchor="end" font-size="8.4" fill="var(--muted)">APPLIED / VENDOR GUIDES</text>
+
+  <!-- Y axis label -->
+  <text class="mono" x="42" y="166" text-anchor="middle" font-size="8.8" fill="var(--muted)" transform="rotate(-90 42 166)">EVIDENCE INDEPENDENCE</text>
+  <text class="mono" x="404" y="282" text-anchor="middle" font-size="8.8" fill="var(--muted)">PRACTICAL ACTIONABILITY</text>
+
+  <!-- Cluster points: Market signal (bottom-left) -->
+  <g class="rm-dot" fill="var(--g2)">
+    <circle cx="118" cy="196" r="5" /><circle cx="144" cy="212" r="5" /><circle cx="168" cy="192" r="5" />
+    <circle cx="192" cy="222" r="5" /><circle cx="216" cy="202" r="5" /><circle cx="238" cy="186" r="5" />
+    <circle cx="262" cy="216" r="5" /><circle cx="288" cy="196" r="5" /><circle cx="312" cy="210" r="5" />
+    <circle cx="336" cy="188" r="5" /><circle cx="358" cy="220" r="5" /><circle cx="132" cy="228" r="5" />
+    <circle cx="182" cy="208" r="5" /><circle cx="228" cy="226" r="5" /><circle cx="276" cy="228" r="5" />
+    <circle cx="324" cy="224" r="5" /><circle cx="156" cy="186" r="5" /><circle cx="204" cy="190" r="5" />
+    <circle cx="252" cy="204" r="5" /><circle cx="300" cy="184" r="5" /><circle cx="348" cy="200" r="5" />
+    <circle cx="106" cy="214" r="5" /><circle cx="372" cy="206" r="5" />
+  </g>
+
+  <!-- Mid / independent / applied points -->
+  <g class="rm-dot" fill="var(--g1)" opacity="0.72">
+    <circle cx="224" cy="126" r="5" /><circle cx="278" cy="112" r="5" /><circle cx="332" cy="138" r="5" />
+    <circle cx="364" cy="108" r="5" /><circle cx="446" cy="208" r="5" /><circle cx="482" cy="194" r="5" />
+    <circle cx="520" cy="218" r="5" /><circle cx="556" cy="202" r="5" /><circle cx="592" cy="186" r="5" />
+    <circle cx="628" cy="214" r="5" /><circle cx="662" cy="198" r="5" />
+  </g>
+
+  <!-- Single High/High beacon -->
+  <circle class="rm-beacon" cx="654" cy="118" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1" />
+  <circle cx="654" cy="118" r="7.5" fill="var(--accent)" filter="url(#rm-glow)" />
+  <text class="mono" x="636" y="121.5" text-anchor="end" font-size="9" font-weight="700" fill="var(--accent)">1 high / high</text>
+
+  <!-- Right summary column (zero nested boxes) -->
+  <line x1="780" y1="68" x2="780" y2="264" stroke="var(--rule)" stroke-width="1" />
+
+  <text class="mono" x="812" y="88" font-size="8.8" letter-spacing="0.08em" fill="var(--muted)">KEY TAKEAWAYS</text>
+  <line x1="812" y1="98" x2="1172" y2="98" stroke="var(--rule)" stroke-width="0.8" />
+
+  <text class="sans" x="812" y="128" font-size="24" font-weight="800" fill="var(--accent)">1 / 49</text>
+  <text class="sans" x="812" y="147" font-size="11.5" font-weight="600" fill="var(--ink)">High actionability &amp; high independence</text>
+  <text class="sans" x="812" y="162" font-size="10.2" fill="var(--muted)">Very few sources combine field rigor with neutrality.</text>
+  <line x1="812" y1="178" x2="1172" y2="178" stroke="var(--rule)" stroke-width="0.8" />
+
+  <text class="sans" x="812" y="208" font-size="24" font-weight="800" fill="var(--ink)">23 / 49</text>
+  <text class="sans" x="812" y="227" font-size="11.5" font-weight="600" fill="var(--ink)">Market-signal essays &amp; vendor news</text>
+  <text class="sans" x="812" y="242" font-size="10.2" fill="var(--muted)">Useful momentum, thin on reusable engineering specs.</text>
+
+  <line x1="28" y1="294" x2="1172" y2="294" stroke="var(--rule)" stroke-width="0.9" />
+  <text class="mono" x="28" y="310" font-size="8.6" fill="var(--muted)">Single-coder provisional judgments · Full criteria in research/SOURCES.md</text>
+  <text class="mono" x="1172" y="310" text-anchor="end" font-size="8.6" fill="var(--muted)">research/matrix.svg</text>
+</svg>

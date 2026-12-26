@@ -54,7 +54,7 @@
         opacity: 1 !important;
       }
     }
-  /*palette-override-start*/:root{--ink:#F4F4F5;--ink-2:#D4D4D8;--muted:#A1A1AA;--rule:rgba(161,161,170,0.22);--track:rgba(161,161,170,0.14);--node-bg:#0D1117;--sigil-bg:rgba(161,161,170,0.06);--g1:#D4D4D8;--g2:#A1A1AA;--g3:#71717A;--g4:#52525B;--accent:#3B82F6;--accent-hi:#3B82F6;--accent-soft:rgba(59,130,246,0.12)}@media (prefers-color-scheme: light){:root{--ink:#09090B;--ink-2:#27272A;--muted:#52525B;--rule:rgba(24,24,27,0.14);--track:rgba(24,24,27,0.08);--node-bg:#FFFFFF;--sigil-bg:rgba(24,24,27,0.04);--g1:#27272A;--g2:#52525B;--g3:#71717A;--g4:#A1A1AA;--accent:#1D4ED8;--accent-hi:#1D4ED8;--accent-soft:rgba(29,78,216,0.09)}}/*palette-override-end*/</style>
+  </style>
 
   <text class="sans" x="28" y="34" font-size="16" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">FDE EVIDENCE MAP · 49 SOURCES</text>
   <text class="mono" x="1172" y="33" text-anchor="end" font-size="9.2" letter-spacing="0.1em" fill="var(--muted)">CHECKED 21 DEC 2026 · 6 DIMENSIONS</text>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="rt-title rt-desc">
+  <title id="rt-title">Research Timeline: 36 of 49 Dated Sources</title>
+  <desc id="rt-desc">Animated transparent bar timeline covering confirmed publication months from Jun 2025 to Nov 2026 across 49 FDE sources.</desc>
+  <defs>
+    <linearGradient id="rt-bar-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent-hi)" stop-opacity="1" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.88" />
+    </linearGradient>
+    <filter id="rt-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+      --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+      --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.14);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+        --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+        --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .rt-b {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: rtRise 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .d1 { animation-delay: 0.06s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.18s; }
+    .d4 { animation-delay: 0.24s; }
+    @keyframes rtRise {
+      0% { transform: scaleY(0.18); opacity: 0.35; }
+      22% { transform: scaleY(1); opacity: 1; }
+      80% { transform: scaleY(1); opacity: 1; }
+      94% { transform: scaleY(0.24); opacity: 0.4; }
+      100% { transform: scaleY(0.18); opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rt-b { animation: none !important; transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+
+  <text class="sans" x="28" y="34" font-size="16" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">01 · TIMELINE</text>
+  <text class="mono" x="1172" y="33" text-anchor="end" font-size="9.4" letter-spacing="0.06em" fill="var(--accent)">36 / 49 DATED · JUN 2025 TO NOV 2026</text>
+  <line x1="28" y1="48" x2="1172" y2="48" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Gridlines -->
+  <line x1="48" y1="214" x2="1152" y2="214" stroke="var(--rule)" stroke-width="1" />
+  <line x1="48" y1="152" x2="1152" y2="152" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="3 5" />
+  <line x1="48" y1="90" x2="1152" y2="90" stroke="var(--rule)" stroke-width="0.8" stroke-dasharray="3 5" />
+
+  <!-- 18 Monthly bars (Jun 2025 to Nov 2026) -->
+  <g>
+    <rect class="rt-b" x="62" y="192" width="38" height="22" rx="4" fill="var(--g3)" opacity="0.72" />
+    <rect class="rt-b" x="122" y="186" width="38" height="28" rx="4" fill="var(--g3)" opacity="0.78" />
+    <rect class="rt-b d1" x="182" y="194" width="38" height="20" rx="4" fill="var(--g3)" opacity="0.72" />
+    <rect class="rt-b d1" x="242" y="182" width="38" height="32" rx="4" fill="var(--g2)" opacity="0.8" />
+    <rect class="rt-b d1" x="302" y="188" width="38" height="26" rx="4" fill="var(--g3)" opacity="0.78" />
+    <rect class="rt-b d2" x="362" y="172" width="38" height="42" rx="4" fill="var(--g2)" opacity="0.82" />
+    <rect class="rt-b d2" x="422" y="178" width="38" height="36" rx="4" fill="var(--g2)" opacity="0.8" />
+    <rect class="rt-b d2" x="482" y="162" width="38" height="52" rx="4" fill="var(--g2)" opacity="0.86" />
+    <rect class="rt-b d3" x="542" y="148" width="38" height="66" rx="4" fill="var(--g1)" opacity="0.88" />
+    <rect class="rt-b d3" x="602" y="138" width="38" height="76" rx="4" fill="var(--g1)" opacity="0.9" />
+    <rect class="rt-b d3" x="662" y="126" width="38" height="88" rx="4" fill="var(--g1)" opacity="0.92" />
+    <rect class="rt-b d3" x="722" y="114" width="38" height="100" rx="4" fill="var(--g1)" opacity="0.94" />
+    <rect class="rt-b d4" x="782" y="122" width="38" height="92" rx="4" fill="var(--g1)" opacity="0.9" />
+    <rect class="rt-b d4" x="842" y="102" width="38" height="112" rx="4" fill="url(#rt-bar-grad)" filter="url(#rt-glow)" />
+    <rect class="rt-b d4" x="902" y="84" width="38" height="130" rx="4" fill="url(#rt-bar-grad)" filter="url(#rt-glow)" />
+    <rect class="rt-b d4" x="962" y="96" width="38" height="118" rx="4" fill="url(#rt-bar-grad)" filter="url(#rt-glow)" />
+    <rect class="rt-b d4" x="1022" y="116" width="38" height="98" rx="4" fill="var(--g1)" opacity="0.9" />
+    <rect class="rt-b d4" x="1082" y="140" width="38" height="74" rx="4" fill="var(--g2)" opacity="0.86" />
+  </g>
+
+  <!-- Window labels -->
+  <text class="mono" x="81" y="236" text-anchor="middle" font-size="9.2" fill="var(--muted)">Jun 2025</text>
+  <text class="mono" x="321" y="236" text-anchor="middle" font-size="9.2" fill="var(--muted)">Oct 2025</text>
+  <text class="mono" x="561" y="236" text-anchor="middle" font-size="9.2" fill="var(--muted)">Feb 2026</text>
+  <text class="mono" x="801" y="236" text-anchor="middle" font-size="9.2" fill="var(--muted)">Jun 2026</text>
+  <text class="mono" x="921" y="236" text-anchor="middle" font-size="9.2" font-weight="700" fill="var(--accent)">Peak: Jul to Sep 2026</text>
+  <text class="mono" x="1101" y="236" text-anchor="middle" font-size="9.2" fill="var(--muted)">Nov 2026</text>
+
+  <line x1="28" y1="252" x2="1172" y2="252" stroke="var(--rule)" stroke-width="0.9" />
+  <text class="mono" x="28" y="269" font-size="8.6" fill="var(--muted)">36 dated sources shown across 18 monthly buckets · 13 undated entries excluded from axis</text>
+  <text class="mono" x="1172" y="269" text-anchor="end" font-size="8.6" fill="var(--muted)">research/timeline.svg</text>
+</svg>
