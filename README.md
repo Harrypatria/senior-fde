@@ -20,7 +20,7 @@
   <a href="https://www.npmjs.com/package/senior-fde"><strong>Install via npm</strong></a>
 </p>
 
-> **v1.2.3 (2026-12-25).** New showcase: **Invoice ERP Posting** (28 supplier invoices, 6 OLAs, 7/7 PASS). Pin with `npx senior-fde@1.2.3 install`. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.3)
+> **v1.2.3 (2026-12-25).** Latest: **Invoice ERP Posting** (28 rows, 7/7 PASS) · `npx senior-fde@1.2.3 install` · [Notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.3)
 
 ## Same question. Two agents. One spec gate between them.
 
@@ -34,12 +34,18 @@
     <td><img src="assets/graph_rag_with_fde.png" alt="GraphRAG answer on the same query: anchors, multi-hop neighbours, relation-tagged edges, graph view with provenance" width="100%"></td>
   </tr>
   <tr>
-    <td>TF-IDF over row descriptions. Returns the three rows that lexically match. No entity model, no edge traversal, no provenance. The user cannot tell <em>why</em> any row was returned or how the matches relate to one another.</td>
-    <td>The same question, one spec gate later. Anchor nodes resolved by TF-IDF, then a 2-hop ego-graph pulls every supplier chain, process, and system that depends on them. The answer card ships with <code>nodes_used</code> and <code>edges_used</code> as data, so the Integrated Planning lead can audit the path.</td>
+    <td>Returns three separate text matches. No links between records and no way to check why they showed up.</td>
+    <td>Follows 2-hop links to affected teams, systems, and orders, returning <code>nodes_used</code> and <code>edges_used</code> so anyone can audit the path.</td>
   </tr>
 </table>
 
 Live code in [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/). Evidence in [`VERIFICATION.md`](examples/energy-ops-graphrag/VERIFICATION.md).
+
+<p align="center">
+  <a href="https://github.com/Harrypatria/senior-fde#how-it-works">
+    <img src="assets/claude-journey.svg" alt="Claude AI /senior-fde user journey with layered thought process and systematic subskill annotations" width="100%" />
+  </a>
+</p>
 
 <p align="center">
   <a href="https://github.com/Harrypatria/senior-fde#how-it-works">

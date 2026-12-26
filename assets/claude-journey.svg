@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="cj-title cj-desc">
+  <title id="cj-title">Claude AI /senior-fde User Journey and Subskill Annotations</title>
+  <desc id="cj-desc">Animated transparent walkthrough showing a user typing /senior-fde in Claude AI, stepping through five layered subskill thinking stages, passing validate_spec.py, and returning verified runtime proof alongside systematic annotations.</desc>
+  <defs>
+    <filter id="rb-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72" />
+      <stop offset="60%" stop-color="var(--accent)" stop-opacity="1" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="sheen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent-hi)" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+      --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+      --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+      --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+        --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+        --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+        --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .cj-step {
+      opacity: 0.25;
+      animation: cjReveal 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .s1 { animation-delay: 0s; }
+    .s2 { animation-delay: 0.14s; }
+    .s3 { animation-delay: 0.28s; }
+    .s4 { animation-delay: 0.42s; }
+    .s5 { animation-delay: 0.56s; }
+    .s6 { animation-delay: 0.7s; }
+    @keyframes cjReveal {
+      0% { opacity: 0.22; transform: translateY(4px); }
+      14% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; transform: translateY(0); }
+      94% { opacity: 0.25; transform: translateY(2px); }
+      100% { opacity: 0.22; transform: translateY(4px); }
+    }
+    .cj-line {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: cjDraw 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .l1 { animation-delay: 0.12s; }
+    .l2 { animation-delay: 0.26s; }
+    .l3 { animation-delay: 0.4s; }
+    .l4 { animation-delay: 0.54s; }
+    @keyframes cjDraw {
+      0% { stroke-dashoffset: 100; opacity: 0.18; }
+      20% { stroke-dashoffset: 0; opacity: 0.9; }
+      82% { stroke-dashoffset: 0; opacity: 0.9; }
+      95% { stroke-dashoffset: 100; opacity: 0.18; }
+      100% { stroke-dashoffset: 100; opacity: 0.18; }
+    }
+    .cj-cursor {
+      animation: cjBlink 1.1s steps(2, start) infinite;
+    }
+    @keyframes cjBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cj-step, .cj-line, .cj-cursor {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  /*palette-override-start*/:root{--ink:#F4F4F5;--ink-2:#D4D4D8;--muted:#A1A1AA;--rule:rgba(161,161,170,0.22);--track:rgba(161,161,170,0.14);--node-bg:#0D1117;--sigil-bg:rgba(161,161,170,0.06);--g1:#D4D4D8;--g2:#A1A1AA;--g3:#71717A;--g4:#52525B;--accent:#3B82F6;--accent-hi:#3B82F6;--accent-soft:rgba(59,130,246,0.12)}@media (prefers-color-scheme: light){:root{--ink:#09090B;--ink-2:#27272A;--muted:#52525B;--rule:rgba(24,24,27,0.14);--track:rgba(24,24,27,0.08);--node-bg:#FFFFFF;--sigil-bg:rgba(24,24,27,0.04);--g1:#27272A;--g2:#52525B;--g3:#71717A;--g4:#A1A1AA;--accent:#1D4ED8;--accent-hi:#1D4ED8;--accent-soft:rgba(29,78,216,0.09)}}/*palette-override-end*/</style>
+
+  <!-- Masthead -->
+  <text class="sans" x="28" y="34" font-size="16" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">CLAUDE AI · /SENIOR-FDE JOURNEY</text>
+  <text class="mono" x="1172" y="33" text-anchor="end" font-size="9.2" letter-spacing="0.08em" fill="var(--muted)">PROMPT → THOUGHT LAYERS → SPEC GATE → PROOF</text>
+  <line x1="28" y1="48" x2="1172" y2="48" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Left panel: Claude AI chat window outline -->
+  <rect x="28" y="68" width="676" height="404" rx="10" fill="none" stroke="var(--rule)" stroke-width="1.1" />
+  <line x1="28" y1="100" x2="704" y2="100" stroke="var(--rule)" stroke-width="0.9" />
+  <text class="mono" x="46" y="88" font-size="9.2" font-weight="600" fill="var(--ink)">Claude</text>
+  <text class="mono" x="92" y="88" font-size="8.8" fill="var(--muted)">· senior-fde skill active</text>
+  <text class="mono" x="686" y="88" text-anchor="end" font-size="8.4" fill="var(--accent)">11 SUBSKILLS</text>
+
+  <!-- Typed command bubble -->
+  <g class="cj-step s1">
+    <rect x="164" y="118" width="520" height="44" rx="7" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="0.9" />
+    <text class="mono" x="182" y="136" font-size="10.2" font-weight="700" fill="var(--accent)">/senior-fde</text>
+    <rect class="cj-cursor" x="256" y="126.5" width="5" height="11" rx="1" fill="var(--accent)" />
+    <text class="sans" x="268" y="136" font-size="10.6" font-weight="500" fill="var(--ink)">Invoice ERP posting (28 rows, 3 exact replays)</text>
+    <text class="mono" x="182" y="152" font-size="8.2" fill="var(--muted)">Prevent duplicate writes · route &gt;= $10k to review · prove OLAs</text>
+  </g>
+
+  <!-- Vertical timeline spine inside thinking drawer -->
+  <line x1="58" y1="194" x2="58" y2="364" stroke="var(--track)" stroke-width="1.4" />
+
+  <!-- Layer 01 -->
+  <g class="cj-step s2">
+    <circle cx="58" cy="202" r="5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <text class="mono" x="76" y="199" font-size="8.8" font-weight="700" fill="var(--ink)">01 · DISCOVER &amp; RECON</text>
+    <text class="mono" x="684" y="199" text-anchor="end" font-size="8.2" fill="var(--muted)">docs/STATE.md</text>
+    <text class="sans" x="76" y="214" font-size="10" fill="var(--muted)">Flags 3 exact replays, 0.05 tolerance, and missing PO links.</text>
+    <line x1="76" y1="224" x2="684" y2="224" stroke="var(--track)" stroke-width="0.8" />
+  </g>
+
+  <!-- Layer 02 -->
+  <g class="cj-step s3">
+    <circle cx="58" cy="244" r="5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <text class="mono" x="76" y="241" font-size="8.8" font-weight="700" fill="var(--ink)">02 · BRD · SRD · UML</text>
+    <text class="mono" x="684" y="241" text-anchor="end" font-size="8.2" fill="var(--muted)">specs/SRD.md</text>
+    <text class="sans" x="76" y="256" font-size="10" fill="var(--muted)">Binds 6 OLAs to SYS-01..07 with traceable IDs and diagrams.</text>
+    <line x1="76" y1="266" x2="684" y2="266" stroke="var(--track)" stroke-width="0.8" />
+  </g>
+
+  <!-- Layer 03: Flagship Gate -->
+  <g class="cj-step s4">
+    <rect x="44" y="274" width="644" height="36" rx="6" fill="var(--accent-soft)" stroke="url(#accent-grad)" stroke-width="1.2" />
+    <circle cx="58" cy="292" r="5.5" fill="var(--accent)" filter="url(#rb-glow)" />
+    <text class="mono" x="76" y="289" font-size="8.8" font-weight="700" fill="var(--accent)">03 · VALIDATE_SPEC.PY GATE</text>
+    <text class="mono" x="676" y="289" text-anchor="end" font-size="8.4" font-weight="700" fill="var(--accent)">EXIT 0</text>
+    <text class="sans" x="76" y="303" font-size="10" fill="var(--ink-2)">Blocks mvp/ until REQ → SYS → UML traceability hits 100%.</text>
+  </g>
+
+  <!-- Layer 04 -->
+  <g class="cj-step s5">
+    <circle cx="58" cy="332" r="5" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.5" />
+    <text class="mono" x="76" y="329" font-size="8.8" font-weight="700" fill="var(--ink)">04 · SINGLE-ENGINE MVP</text>
+    <text class="mono" x="684" y="329" text-anchor="end" font-size="8.2" fill="var(--muted)">mvp/engine.py</text>
+    <text class="sans" x="76" y="344" font-size="10" fill="var(--muted)">One engine shared by FastAPI, Streamlit viewer, and CLI verifier.</text>
+    <line x1="76" y1="354" x2="684" y2="354" stroke="var(--track)" stroke-width="0.8" />
+  </g>
+
+  <!-- Layer 05 / Final Response -->
+  <g class="cj-step s6">
+    <rect x="44" y="368" width="644" height="86" rx="7" fill="url(#sheen-grad)" stroke="var(--rule)" stroke-width="1" />
+    <text class="mono" x="62" y="390" font-size="9.4" font-weight="700" fill="var(--accent)">VERIFIED RESPONSE · 7/7 OLA PASS</text>
+    <text class="sans" x="62" y="410" font-size="11.2" font-weight="600" fill="var(--ink)">28 invoices processed · 3 exact replays blocked · 0 duplicate ERP writes</text>
+    <line x1="62" y1="422" x2="670" y2="422" stroke="var(--rule)" stroke-width="0.8" />
+    <text class="mono" x="62" y="440" font-size="8.5" fill="var(--muted)">Artifacts: docs/STATE.md · specs/SRD.md · mvp/engine.py · VERIFICATION.md</text>
+  </g>
+
+  <!-- Connector Bezier callouts to right-side systematic annotations -->
+  <g fill="none" stroke-linecap="round">
+    <path class="cj-line l1" pathLength="100" d="M 704 202 C 742 202, 742 122, 780 122" stroke="var(--g2)" stroke-width="1.2" />
+    <path class="cj-line l2" pathLength="100" d="M 704 244 C 742 244, 742 214, 780 214" stroke="var(--g2)" stroke-width="1.2" />
+    <path class="cj-line l3" pathLength="100" d="M 688 292 C 736 292, 736 310, 780 310" stroke="url(#accent-grad)" stroke-width="1.7" />
+    <path class="cj-line l4" pathLength="100" d="M 688 410 C 736 410, 736 412, 780 412" stroke="var(--g1)" stroke-width="1.3" />
+  </g>
+
+  <!-- Right column: Systematic subskill annotations (unboxed hairline dividers) -->
+  <text class="mono" x="780" y="84" font-size="8.8" letter-spacing="0.1em" fill="var(--muted)">WHY SUBSKILLS MATTER (RATIONALE &amp; URGENCY)</text>
+  <line x1="780" y1="94" x2="1172" y2="94" stroke="var(--rule)" stroke-width="0.9" />
+
+  <g class="cj-step s2">
+    <text class="mono" x="780" y="118" font-size="8.6" font-weight="700" fill="var(--ink)">A · CLOSE THE RECON GAP</text>
+    <text class="sans" x="780" y="135" font-size="10.8" fill="var(--ink-2)">Catches exact replays and schema edge cases</text>
+    <text class="sans" x="780" y="150" font-size="10.2" fill="var(--muted)">before code silently double-posts to ERP.</text>
+    <line x1="780" y1="168" x2="1172" y2="168" stroke="var(--rule)" stroke-width="0.8" />
+  </g>
+
+  <g class="cj-step s3">
+    <text class="mono" x="780" y="210" font-size="8.6" font-weight="700" fill="var(--ink)">B · END SPEC DRIFT</text>
+    <text class="sans" x="780" y="227" font-size="10.8" fill="var(--ink-2)">Keeps business rules intact across sessions</text>
+    <text class="sans" x="780" y="242" font-size="10.2" fill="var(--muted)">instead of losing decisions inside chat history.</text>
+    <line x1="780" y1="260" x2="1172" y2="260" stroke="var(--rule)" stroke-width="0.8" />
+  </g>
+
+  <g class="cj-step s4">
+    <text class="mono" x="780" y="302" font-size="8.6" font-weight="700" fill="var(--accent)">C · HARD DETERMINISTIC GATE</text>
+    <text class="sans" x="780" y="319" font-size="10.8" font-weight="600" fill="var(--ink)">No file inside mvp/ until validation exits 0.</text>
+    <text class="sans" x="780" y="334" font-size="10.2" fill="var(--muted)">Stops premature code and conflicting thresholds.</text>
+    <line x1="780" y1="354" x2="1172" y2="354" stroke="var(--rule)" stroke-width="0.8" />
+  </g>
+
+  <g class="cj-step s6">
+    <text class="mono" x="780" y="400" font-size="8.6" font-weight="700" fill="var(--ink)">D · AUDITABLE RUNTIME PROOF</text>
+    <text class="sans" x="780" y="417" font-size="10.8" fill="var(--ink-2)">Replaces "done" guesses with executed HTTP</text>
+    <text class="sans" x="780" y="432" font-size="10.2" fill="var(--muted)">and OLA evidence in VERIFICATION.md.</text>
+  </g>
+
+  <!-- Quiet bottom rule -->
+  <line x1="28" y1="490" x2="1172" y2="490" stroke="var(--rule)" stroke-width="0.9" />
+  <text class="mono" x="28" y="508" font-size="8.4" fill="var(--muted)">Plain prompt skips A to D · /senior-fde enforces every layer across 10 harnesses</text>
+  <text class="mono" x="1172" y="508" text-anchor="end" font-size="8.4" fill="var(--accent)">npx senior-fde</text>
+</svg>
