@@ -27,20 +27,6 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Harrypatria/senior-fde#showcases">
-    <img src="assets/repo-periodic-table.svg" alt="Periodic Table of Senior FDE Elements" width="100%" />
-  </a>
-</p>
-
-<p align="center">
-  <img src="assets/impact-sankey.svg" alt="Senior FDE Invariants Ledger" width="100%" />
-</p>
-
-<p align="center">
-  <img src="assets/leadership-radial.svg" alt="Showcases and Harnesses Radial Chart" width="100%" />
-</p>
-
 ## Same question. Two agents. One spec gate.
 
 <table>
@@ -62,6 +48,20 @@ Live code: [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) · P
 
 <p align="center">
   <img src="assets/claude-journey.svg" alt="Claude AI /senior-fde user journey with layered thought process and subskill annotations" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Harrypatria/senior-fde#showcases">
+    <img src="assets/repo-periodic-table.svg" alt="Periodic Table of Senior FDE Elements" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="assets/impact-sankey.svg" alt="Senior FDE Invariants Ledger" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/leadership-radial.svg" alt="Showcases and Harnesses Radial Chart" width="100%" />
 </p>
 
 <p align="center">
