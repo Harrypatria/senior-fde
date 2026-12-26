@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UI Medic Quality Report",
+  "type": "object",
+  "required": ["application", "scan", "coverage", "dimensions", "findings", "release_readiness"],
+  "properties": {
+    "application": {"type": "object", "required": ["name", "target"], "properties": {"name": {"type": "string"}, "target": {"type": "string"}, "mode": {"enum": ["GREENFIELD", "BROWNFIELD_URL", "BROWNFIELD_REPO", "PRODUCTION", "CONTINUOUS", "MIXED"]}}},
+    "scan": {"type": "object", "required": ["started_at", "access_level", "environment"], "properties": {"started_at": {"type": "string"}, "completed_at": {"type": ["string", "null"]}, "access_level": {"type": "string"}, "environment": {"type": "string"}, "tooling": {"type": "array", "items": {"type": "string"}}}},
+    "coverage": {"type": "object", "properties": {"routes_discovered": {"type": "integer"}, "routes_tested": {"type": "integer"}, "journeys_tested": {"type": "integer"}, "viewports": {"type": "array", "items": {"type": "string"}}, "checks": {"type": "object"}}},
+    "dimensions": {"type": "object", "properties": {"visual": {"type": ["number", "null"]}, "functional": {"type": ["number", "null"]}, "ux": {"type": ["number", "null"]}, "accessibility": {"type": ["number", "null"]}, "performance": {"type": ["number", "null"]}, "reliability": {"type": ["number", "null"]}, "design_system": {"type": ["number", "null"]}, "production_behaviour": {"type": ["number", "null"]}}},
+    "findings": {"type": "array", "items": {"type": "object"}},
+    "release_readiness": {"enum": ["READY", "READY_WITH_RISKS", "NOT_READY", "NOT_ASSESSED"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "methodology": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,37 @@
+{
+  "event_name": "ui.js_error",
+  "timestamp": "2026-12-23T16:10:00Z",
+  "source": "sentry",
+  "environment": "production",
+  "route": "/checkout/payment",
+  "component_id": null,
+  "session_id": null,
+  "user_id_pseudonymous": "user-pseu-77",
+  "interaction_id": "abc123def456",
+  "correlation_id": "ff00ee11",
+  "duration_ms": null,
+  "outcome": "error",
+  "properties": {
+    "task": "checkout",
+    "step": "payment",
+    "release.stage": "rc"
+  },
+  "privacy": {
+    "consent_state": "service_telemetry",
+    "masked": true,
+    "sampling_rate": 0.25
+  },
+  "vendor_properties": {
+    "vendor": "sentry",
+    "event_id": "abc123def456",
+    "release": "web@2026.12.19-rc1",
+    "trace_id": "ff00ee11",
+    "span_id": "aa22",
+    "extras": {
+      "sdk.name": "sentry.javascript.browser",
+      "sdk.version": "8.42.0",
+      "platform": "javascript",
+      "exception.type": "TypeError"
+    }
+  }
+}

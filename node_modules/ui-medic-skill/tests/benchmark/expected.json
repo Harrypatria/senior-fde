@@ -1,0 +1,25 @@
+{
+  "notes": "Expected finding id sets per fixture when served by python -m http.server, which does not set security headers. 'ids' is the ground-truth set.",
+  "fixtures": {
+    "clean.html": {
+      "ids": [
+        "UI-URL-NO_CSP",
+        "UI-URL-NO_HSTS",
+        "UI-URL-NO_XCTO",
+        "UI-URL-NO_REFERRER_POLICY"
+      ]
+    },
+    "defective.html": {
+      "ids": [
+        "UI-URL-NO_CSP",
+        "UI-URL-NO_HSTS",
+        "UI-URL-NO_XCTO",
+        "UI-URL-NO_REFERRER_POLICY",
+        "UI-URL-NO-TITLE",
+        "UI-URL-NO-VIEWPORT",
+        "UI-URL-NO-LANG",
+        "UI-URL-A-NO-HREF"
+      ]
+    }
+  }
+}

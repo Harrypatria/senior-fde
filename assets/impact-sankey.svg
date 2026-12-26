@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 396" width="1200" height="396" role="img" aria-labelledby="is-title is-desc">
+  <title id="is-title">Invariants Ledger</title>
+  <desc id="is-desc">Modern 3-stage Bezier Sankey with gradient royal blue ribbons and traveling signal packets.</desc>
+  <defs>
+    <filter id="rb-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="var(--accent)" stop-opacity="1" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="sheen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent-hi)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+      --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+      --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+      --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.13);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+        --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+        --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+        --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { text-decoration: none; }
+    .is-flow {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      animation: isFlow 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .f2 { animation-delay: 0.14s; }
+    .f3 { animation-delay: 0.28s; }
+    .f4 { animation-delay: 0.42s; }
+    @keyframes isFlow {
+      0% { stroke-dashoffset: 100; opacity: 0.14; }
+      22% { stroke-dashoffset: 0; opacity: 1; }
+      76% { stroke-dashoffset: 0; opacity: 1; }
+      91% { stroke-dashoffset: 100; opacity: 0.2; }
+      100% { stroke-dashoffset: 100; opacity: 0.14; }
+    }
+    .is-packet {
+      stroke-dasharray: 12 88;
+      stroke-dashoffset: 100;
+      animation: isPacket 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .p2 { animation-delay: 1.6s; }
+    @keyframes isPacket {
+      0% { stroke-dashoffset: 100; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { stroke-dashoffset: -14; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .is-flow, .is-packet {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+
+  <text class="sans" x="28" y="34" font-size="16" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">INVARIANTS LEDGER</text>
+  <text class="mono" x="1172" y="33" text-anchor="end" font-size="9.2" letter-spacing="0.1em" fill="var(--muted)">INPUTS → GATES → OUTCOMES</text>
+  <line x1="28" y1="48" x2="1172" y2="48" stroke="var(--rule)" stroke-width="1" />
+
+  <text class="mono" x="28" y="76" font-size="8.8" letter-spacing="0.1em" fill="var(--muted)">01 INPUTS</text>
+  <text class="mono" x="600" y="76" text-anchor="middle" font-size="8.8" letter-spacing="0.1em" fill="var(--muted)">02 GATES</text>
+  <text class="mono" x="1172" y="76" text-anchor="end" font-size="8.8" letter-spacing="0.1em" fill="var(--muted)">03 OUTCOMES</text>
+
+  <g fill="none">
+    <path class="is-flow" pathLength="100" d="M 242 118 C 365 118, 378 212, 500 212" stroke="var(--g3)" stroke-opacity="0.18" stroke-width="14" />
+    <path class="is-flow f2" pathLength="100" d="M 242 182 C 365 182, 378 212, 500 212" stroke="var(--g3)" stroke-opacity="0.16" stroke-width="11" />
+    <path class="is-flow f3" pathLength="100" d="M 242 246 C 365 246, 378 296, 500 296" stroke="var(--g3)" stroke-opacity="0.2" stroke-width="16" />
+    <path class="is-flow f4" pathLength="100" d="M 242 310 C 365 310, 378 296, 500 296" stroke="var(--g3)" stroke-opacity="0.18" stroke-width="12" />
+    <path class="is-flow" pathLength="100" d="M 242 118 C 365 118, 378 128, 500 128" stroke="url(#ribbon-grad)" stroke-width="20" filter="url(#rb-glow)" />
+    <path class="is-packet" pathLength="100" d="M 242 118 C 365 118, 378 128, 500 128" stroke="var(--accent-hi)" stroke-width="2.4" stroke-linecap="round" />
+    <path class="is-flow f2" pathLength="100" d="M 242 182 C 365 182, 378 128, 500 128" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="12" />
+
+    <path class="is-flow f2" pathLength="100" d="M 700 212 C 815 212, 825 182, 936 182" stroke="var(--g3)" stroke-opacity="0.2" stroke-width="14" />
+    <path class="is-flow f3" pathLength="100" d="M 700 212 C 815 212, 825 246, 936 246" stroke="var(--g3)" stroke-opacity="0.16" stroke-width="11" />
+    <path class="is-flow f4" pathLength="100" d="M 700 296 C 815 296, 825 310, 936 310" stroke="var(--g3)" stroke-opacity="0.22" stroke-width="16" />
+    <path class="is-flow f3" pathLength="100" d="M 700 296 C 815 296, 825 246, 936 246" stroke="var(--g3)" stroke-opacity="0.16" stroke-width="12" />
+    <path class="is-flow f2" pathLength="100" d="M 700 128 C 815 128, 825 118, 936 118" stroke="url(#ribbon-grad)" stroke-width="22" filter="url(#rb-glow)" />
+    <path class="is-packet p2" pathLength="100" d="M 700 128 C 815 128, 825 118, 936 118" stroke="var(--accent-hi)" stroke-width="2.4" stroke-linecap="round" />
+    <path class="is-flow f3" pathLength="100" d="M 700 128 C 815 128, 825 182, 936 182" stroke="var(--accent)" stroke-opacity="0.2" stroke-width="10" />
+  </g>
+
+  <g>
+    <rect x="28" y="98" width="214" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="42" y="116" font-size="11.5" font-weight="700" fill="var(--ink)">Discovery Specs</text>
+    <text class="mono" x="42" y="130" font-size="8.4" fill="var(--muted)">BRD · SRD · UML · PLAN</text>
+    <rect x="28" y="162" width="214" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="42" y="180" font-size="11.5" font-weight="700" fill="var(--ink)">Agent Prompts</text>
+    <text class="mono" x="42" y="194" font-size="8.4" fill="var(--muted)">10 harnesses</text>
+    <rect x="28" y="226" width="214" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="42" y="244" font-size="11.5" font-weight="700" fill="var(--ink)">ERP &amp; Ops Data</text>
+    <text class="mono" x="42" y="258" font-size="8.4" fill="var(--muted)">Invoices · POs · CRM</text>
+    <rect x="28" y="290" width="214" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="42" y="308" font-size="11.5" font-weight="700" fill="var(--ink)">Censored Logs</text>
+    <text class="mono" x="42" y="322" font-size="8.4" fill="var(--muted)">Rebuilds · partial POs</text>
+  </g>
+
+  <g>
+    <rect x="500" y="102" width="200" height="52" rx="26" fill="var(--node-bg)" stroke="url(#accent-grad)" stroke-width="1.9" />
+    <rect x="504" y="106" width="192" height="44" rx="22" fill="url(#sheen-grad)" />
+    <text class="mono" x="600" y="125" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--accent)">validate_spec.py</text>
+    <text class="mono" x="600" y="140" text-anchor="middle" font-size="8.2" fill="var(--muted)">Blocks mvp/ on drift</text>
+
+    <rect x="500" y="186" width="200" height="52" rx="26" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" />
+    <text class="mono" x="600" y="209" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--ink)">docs/STATE.md</text>
+    <text class="mono" x="600" y="224" text-anchor="middle" font-size="8.2" fill="var(--muted)">Session memory</text>
+
+    <rect x="500" y="270" width="200" height="52" rx="26" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" />
+    <text class="mono" x="600" y="293" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--ink)">run_simulation.py</text>
+    <text class="mono" x="600" y="308" text-anchor="middle" font-size="8.2" fill="var(--muted)">Live HTTP checks</text>
+  </g>
+
+  <g>
+    <rect x="936" y="98" width="236" height="40" rx="6" fill="url(#sheen-grad)" stroke="url(#accent-grad)" stroke-width="1.3" />
+    <text class="sans" x="950" y="116" font-size="11.5" font-weight="700" fill="var(--accent)">100% REQ → SYS</text>
+    <text class="mono" x="950" y="130" font-size="8.4" fill="var(--muted)">Traceable spec</text>
+    <rect x="936" y="162" width="236" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="950" y="180" font-size="11.5" font-weight="700" fill="var(--ink)">7/7 OLA PASS</text>
+    <text class="mono" x="950" y="194" font-size="8.4" fill="var(--muted)">Invoice ERP Posting</text>
+    <rect x="936" y="226" width="236" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="950" y="244" font-size="11.5" font-weight="700" fill="var(--ink)">Idempotent ERP</text>
+    <text class="mono" x="950" y="258" font-size="8.4" fill="var(--muted)">Rate limit · audit log</text>
+    <rect x="936" y="290" width="236" height="40" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="950" y="308" font-size="11.5" font-weight="700" fill="var(--ink)">VERIFICATION.md</text>
+    <text class="mono" x="950" y="322" font-size="8.4" fill="var(--muted)">Runtime proof</text>
+  </g>
+
+  <line x1="28" y1="356" x2="1172" y2="356" stroke="var(--rule)" stroke-width="0.9" />
+  <text class="mono" x="28" y="376" font-size="8.6" fill="var(--muted)">Five enforced invariants</text>
+  <text class="mono" x="1172" y="376" text-anchor="end" font-size="8.6" fill="var(--muted)">eval_triggers.py guards skill precision</text>
+</svg>

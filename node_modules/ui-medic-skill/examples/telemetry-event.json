@@ -1,0 +1,26 @@
+{
+  "event_name": "ui.repeated_click_candidate",
+  "timestamp": "2026-12-23T15:00:00Z",
+  "source": "synthetic_test",
+  "environment": "staging",
+  "route": "/settings",
+  "component_id": "settings-save",
+  "session_id": "synthetic-run-001",
+  "user_id_pseudonymous": null,
+  "interaction_id": "interaction-008",
+  "correlation_id": "req-abc123",
+  "duration_ms": 1800,
+  "outcome": "no_visible_state_transition",
+  "properties": {
+    "click_count": 3,
+    "interval_ms": [500, 600],
+    "button_disabled_after_first_click": false,
+    "request_count": 1,
+    "request_status": 202
+  },
+  "privacy": {
+    "consent_state": "not_applicable_synthetic",
+    "masked": true,
+    "sampling_rate": 1
+  }
+}

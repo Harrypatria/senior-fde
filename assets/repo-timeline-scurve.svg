@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 736" width="1200" height="736" role="img" aria-labelledby="sc-title sc-desc">
+  <title id="sc-title">Pipeline Chronicle</title>
+  <desc id="sc-desc">Modern S-curve track visualization with vector phase medallions and luminous validate_spec.py comet tracer.</desc>
+  <defs>
+    <filter id="rb-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="var(--accent)" stop-opacity="1" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="sheen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent-hi)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+      --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+      --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+      --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.13);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+        --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+        --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+        --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { text-decoration: none; }
+    .sc-draw {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      animation: scDraw 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes scDraw {
+      0% { stroke-dashoffset: 100; opacity: 0.16; }
+      22% { stroke-dashoffset: 0; opacity: 1; }
+      76% { stroke-dashoffset: 0; opacity: 1; }
+      91% { stroke-dashoffset: 100; opacity: 0.2; }
+      100% { stroke-dashoffset: 100; opacity: 0.16; }
+    }
+    .sc-comet {
+      stroke-dasharray: 6 94;
+      stroke-dashoffset: 100;
+      animation: scComet 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes scComet {
+      0% { stroke-dashoffset: 100; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { stroke-dashoffset: -10; opacity: 0; }
+    }
+    .sc-bar {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: scBar 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes scBar {
+      0% { transform: scaleY(0.22); opacity: 0.35; }
+      22% { transform: scaleY(1); opacity: 0.96; }
+      76% { transform: scaleY(1); opacity: 0.96; }
+      91% { transform: scaleY(0.28); opacity: 0.4; }
+      100% { transform: scaleY(0.22); opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sc-draw, .sc-bar, .sc-comet {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+
+  <text class="mono" x="52" y="54" font-size="8.4" letter-spacing="0.1em" fill="var(--muted)">STAGE DEPTH (SQRT)</text>
+  <line x1="48" y1="182" x2="196" y2="182" stroke="var(--rule)" stroke-width="0.9" />
+  <g>
+    <rect class="sc-bar" style="animation-delay:0.66s" x="51.8" y="94.7" width="8.4" height="87.3" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.6s" x="63.3" y="104.1" width="8.4" height="77.9" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.54s" x="74.8" y="88.0" width="8.4" height="94.0" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.48s" x="86.3" y="85.2" width="8.4" height="96.8" rx="1.8" fill="var(--g1)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.42s" x="97.8" y="80.0" width="8.4" height="102.0" rx="1.8" fill="var(--accent)" opacity="1" />
+    <rect class="sc-bar" style="animation-delay:0.36s" x="109.3" y="99.8" width="8.4" height="82.2" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.3s" x="120.8" y="95.7" width="8.4" height="86.3" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.24s" x="132.3" y="89.8" width="8.4" height="92.2" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.18s" x="143.8" y="91.7" width="8.4" height="90.3" rx="1.8" fill="var(--g2)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.12s" x="155.3" y="98.7" width="8.4" height="83.3" rx="1.8" fill="var(--g3)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.06s" x="166.8" y="103.0" width="8.4" height="79.0" rx="1.8" fill="var(--g3)" opacity="0.85" />
+    <rect class="sc-bar" style="animation-delay:0.0s" x="178.3" y="108.7" width="8.4" height="73.3" rx="1.8" fill="var(--g3)" opacity="0.85" />
+  </g>
+
+  <text class="sans" x="268" y="50" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">PIPELINE CHRONICLE</text>
+  <a href="https://github.com/Harrypatria/senior-fde" target="_blank">
+    <text class="mono" x="1172" y="48" text-anchor="end" font-size="9.4" letter-spacing="0.08em" fill="var(--muted)">GITHUB.COM/HARRYPATRIA/SENIOR-FDE ↗</text>
+  </a>
+  <line x1="268" y1="62" x2="1172" y2="62" stroke="var(--rule)" stroke-width="1" />
+  <text class="sans" x="268" y="90" font-size="12.2" fill="var(--ink-2)">Each stage writes a traceable artifact before the next skill runs.</text>
+  <text class="sans" x="268" y="109" font-size="12.2" fill="var(--muted)">The royal blue track marks validate_spec.py blocking mvp/ until 100% REQ→SYS passes.</text>
+
+  <g>
+    <circle cx="286" cy="148" r="16" fill="var(--sigil-bg)" stroke="var(--g3)" stroke-width="1.1" /><g transform="translate(286,148)" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="-1" cy="-1" r="4.5" /><line x1="2.4" y1="2.4" x2="5.5" y2="5.5" /></g><text class="sans" x="310" y="146" font-size="10.4" font-weight="700" fill="var(--ink)">Discovery</text><text class="mono" x="310" y="158" font-size="7.9" fill="var(--muted)">State &amp; Recon</text>
+    <circle cx="448" cy="148" r="16" fill="var(--sigil-bg)" stroke="var(--g3)" stroke-width="1.1" /><g transform="translate(448,148)" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="-5" y="-5.5" width="10" height="11" rx="1.5" /><line x1="-2.5" y1="-2" x2="2.5" y2="-2" /><line x1="-2.5" y1="1.5" x2="2.5" y2="1.5" /></g><text class="sans" x="472" y="146" font-size="10.4" font-weight="700" fill="var(--ink)">Spec</text><text class="mono" x="472" y="158" font-size="7.9" fill="var(--muted)">BRD · SRD · UML</text>
+    <circle cx="610" cy="148" r="16" fill="url(#sheen-grad)" stroke="url(#accent-grad)" stroke-width="1.6" /><g transform="translate(610,148)" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -6 L 5.5 -3.5 V 1 C 5.5 4 3 6.2 0 7 C -3 6.2 -5.5 4 -5.5 1 V -3.5 Z" /><path d="M -2.2 0.8 L -0.5 2.6 L 2.8 -1" /></g><text class="sans" x="634" y="146" font-size="10.4" font-weight="700" fill="var(--accent)">Gate</text><text class="mono" x="634" y="158" font-size="7.9" fill="var(--muted)">validate_spec</text>
+    <circle cx="772" cy="148" r="16" fill="var(--sigil-bg)" stroke="var(--g3)" stroke-width="1.1" /><g transform="translate(772,148)" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M 0 -5.5 L 5.5 -2.5 L 0 0.5 L -5.5 -2.5 Z" /><path d="M -5.5 1.5 L 0 4.5 L 5.5 1.5" /></g><text class="sans" x="796" y="146" font-size="10.4" font-weight="700" fill="var(--ink)">Build</text><text class="mono" x="796" y="158" font-size="7.9" fill="var(--muted)">MVP &amp; ERP</text>
+    <circle cx="934" cy="148" r="16" fill="var(--sigil-bg)" stroke="var(--g3)" stroke-width="1.1" /><g transform="translate(934,148)" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M -6 0 H -3 L -1.2 -4.5 L 1.6 4.5 L 3.4 0 H 6" /></g><text class="sans" x="958" y="146" font-size="10.4" font-weight="700" fill="var(--ink)">Verify</text><text class="mono" x="958" y="158" font-size="7.9" fill="var(--muted)">HTTP &amp; Evals</text>
+  </g>
+
+  <g>
+    <path d="M 56.0 196 L 56.0 250.0 A 174.5 174.5 0 0 0 230.5 424.5 L 440.0 424.5 C 565 424.5, 615 606.5, 762 606.5 L 818 606.5" fill="none" stroke="var(--track)" stroke-width="2.5" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.66s" pathLength="100" d="M 56.0 196 L 56.0 250.0 A 174.5 174.5 0 0 0 230.5 424.5 L 440.0 424.5 C 565 424.5, 615 606.5, 762 606.5 L 818 606.5" fill="none" stroke="var(--g2)" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="818" cy="606.5" r="3.6" fill="var(--g2)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 67.5 196 L 67.5 250.0 A 163.0 163.0 0 0 0 230.5 413.0 L 440.0 413.0 C 565 413.0, 615 573.0, 762 573.0 L 818 573.0" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.6s" pathLength="100" d="M 67.5 196 L 67.5 250.0 A 163.0 163.0 0 0 0 230.5 413.0 L 440.0 413.0 C 565 413.0, 615 573.0, 762 573.0 L 818 573.0" fill="none" stroke="var(--g2)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="573.0" r="3.6" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 79.0 196 L 79.0 250.0 A 151.5 151.5 0 0 0 230.5 401.5 L 440.0 401.5 C 565 401.5, 615 539.5, 762 539.5 L 818 539.5" fill="none" stroke="var(--track)" stroke-width="2.5" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.54s" pathLength="100" d="M 79.0 196 L 79.0 250.0 A 151.5 151.5 0 0 0 230.5 401.5 L 440.0 401.5 C 565 401.5, 615 539.5, 762 539.5 L 818 539.5" fill="none" stroke="var(--g2)" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="818" cy="539.5" r="3.6" fill="var(--g2)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 90.5 196 L 90.5 250.0 A 140.0 140.0 0 0 0 230.5 390.0 L 440.0 390.0 C 565 390.0, 615 506.0, 762 506.0 L 818 506.0" fill="none" stroke="var(--track)" stroke-width="2.5" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.48s" pathLength="100" d="M 90.5 196 L 90.5 250.0 A 140.0 140.0 0 0 0 230.5 390.0 L 440.0 390.0 C 565 390.0, 615 506.0, 762 506.0 L 818 506.0" fill="none" stroke="var(--g1)" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="818" cy="506.0" r="3.6" fill="var(--g1)" stroke="var(--g1)" stroke-width="1.5" />
+    <path d="M 102.0 196 L 102.0 250.0 A 128.5 128.5 0 0 0 230.5 378.5 L 440.0 378.5 C 565 378.5, 615 472.5, 762 472.5 L 818 472.5" fill="none" stroke="var(--track)" stroke-width="4.4" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.42s" pathLength="100" d="M 102.0 196 L 102.0 250.0 A 128.5 128.5 0 0 0 230.5 378.5 L 440.0 378.5 C 565 378.5, 615 472.5, 762 472.5 L 818 472.5" fill="none" stroke="url(#accent-grad)" stroke-width="4.4" stroke-linecap="round" filter="url(#rb-glow)" />
+    <path class="sc-comet" pathLength="100" d="M 102.0 196 L 102.0 250.0 A 128.5 128.5 0 0 0 230.5 378.5 L 440.0 378.5 C 565 378.5, 615 472.5, 762 472.5 L 818 472.5" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" opacity="0.95" />
+    <circle cx="818" cy="472.5" r="4.8" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5" />
+    <path d="M 113.5 196 L 113.5 250.0 A 117.0 117.0 0 0 0 230.5 367.0 L 440.0 367.0 C 565 367.0, 615 439.0, 762 439.0 L 818 439.0" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.36s" pathLength="100" d="M 113.5 196 L 113.5 250.0 A 117.0 117.0 0 0 0 230.5 367.0 L 440.0 367.0 C 565 367.0, 615 439.0, 762 439.0 L 818 439.0" fill="none" stroke="var(--g2)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="439.0" r="3.6" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 125.0 196 L 125.0 250.0 A 105.5 105.5 0 0 0 230.5 355.5 L 440.0 355.5 C 565 355.5, 615 405.5, 762 405.5 L 818 405.5" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.3s" pathLength="100" d="M 125.0 196 L 125.0 250.0 A 105.5 105.5 0 0 0 230.5 355.5 L 440.0 355.5 C 565 355.5, 615 405.5, 762 405.5 L 818 405.5" fill="none" stroke="var(--g2)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="405.5" r="3.6" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 136.5 196 L 136.5 250.0 A 94.0 94.0 0 0 0 230.5 344.0 L 440.0 344.0 C 565 344.0, 615 372.0, 762 372.0 L 818 372.0" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.24s" pathLength="100" d="M 136.5 196 L 136.5 250.0 A 94.0 94.0 0 0 0 230.5 344.0 L 440.0 344.0 C 565 344.0, 615 372.0, 762 372.0 L 818 372.0" fill="none" stroke="var(--g2)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="372.0" r="3.6" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 148.0 196 L 148.0 250.0 A 82.5 82.5 0 0 0 230.5 332.5 L 440.0 332.5 C 565 332.5, 615 338.5, 762 338.5 L 818 338.5" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.18s" pathLength="100" d="M 148.0 196 L 148.0 250.0 A 82.5 82.5 0 0 0 230.5 332.5 L 440.0 332.5 C 565 332.5, 615 338.5, 762 338.5 L 818 338.5" fill="none" stroke="var(--g2)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="338.5" r="3.6" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <path d="M 159.5 196 L 159.5 250.0 A 71.0 71.0 0 0 0 230.5 321.0 L 440.0 321.0 C 565 321.0, 615 305.0, 762 305.0 L 818 305.0" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.12s" pathLength="100" d="M 159.5 196 L 159.5 250.0 A 71.0 71.0 0 0 0 230.5 321.0 L 440.0 321.0 C 565 321.0, 615 305.0, 762 305.0 L 818 305.0" fill="none" stroke="var(--g3)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="305.0" r="3.6" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+    <path d="M 171.0 196 L 171.0 250.0 A 59.5 59.5 0 0 0 230.5 309.5 L 440.0 309.5 C 565 309.5, 615 271.5, 762 271.5 L 818 271.5" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.06s" pathLength="100" d="M 171.0 196 L 171.0 250.0 A 59.5 59.5 0 0 0 230.5 309.5 L 440.0 309.5 C 565 309.5, 615 271.5, 762 271.5 L 818 271.5" fill="none" stroke="var(--g3)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="271.5" r="3.6" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+    <path d="M 182.5 196 L 182.5 250.0 A 48.0 48.0 0 0 0 230.5 298.0 L 440.0 298.0 C 565 298.0, 615 238.0, 762 238.0 L 818 238.0" fill="none" stroke="var(--track)" stroke-width="1.7" stroke-linecap="round" />
+    <path class="sc-draw" style="animation-delay:0.0s" pathLength="100" d="M 182.5 196 L 182.5 250.0 A 48.0 48.0 0 0 0 230.5 298.0 L 440.0 298.0 C 565 298.0, 615 238.0, 762 238.0 L 818 238.0" fill="none" stroke="var(--g3)" stroke-width="1.7" stroke-linecap="round" />
+    <circle cx="818" cy="238.0" r="3.6" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+  </g>
+
+  <rect x="64" y="492" width="308" height="78" rx="8" fill="url(#sheen-grad)" stroke="url(#accent-grad)" stroke-width="1.3" />
+  <text class="mono" x="84" y="516" font-size="8.8" font-weight="700" letter-spacing="0.09em" fill="var(--accent)">SPEC GATE</text>
+  <text class="sans" x="84" y="537" font-size="14" font-weight="800" fill="var(--ink)">validate_spec.py</text>
+  <text class="mono" x="84" y="555" font-size="9" fill="var(--muted)">Exits non-zero on missing REQ→SYS</text>
+
+  <g>
+    <text class="mono" x="834" y="609.7" font-size="9" font-weight="500" fill="var(--g2)">EV</text><text class="sans" x="858" y="609.9" font-size="11.2" font-weight="600" fill="var(--ink)">eval_triggers.py</text><text class="mono" x="1172" y="609.7" text-anchor="end" font-size="8.6" fill="var(--muted)">Evals</text><line x1="834" y1="622.0" x2="1172" y2="622.0" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="576.2" font-size="9" font-weight="500" fill="var(--g2)">09</text><text class="sans" x="858" y="576.4" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-handoff</text><text class="mono" x="1172" y="576.2" text-anchor="end" font-size="8.6" fill="var(--muted)">HANDOFF.md</text><line x1="834" y1="588.5" x2="1172" y2="588.5" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="542.7" font-size="9" font-weight="500" fill="var(--g2)">08</text><text class="sans" x="858" y="542.9" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-verify</text><text class="mono" x="1172" y="542.7" text-anchor="end" font-size="8.6" fill="var(--muted)">VERIFICATION.md</text><line x1="834" y1="555.0" x2="1172" y2="555.0" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="509.2" font-size="9" font-weight="500" fill="var(--g1)">07</text><text class="sans" x="858" y="509.4" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-mvp</text><text class="mono" x="1172" y="509.2" text-anchor="end" font-size="8.6" fill="var(--muted)">mvp/</text><line x1="834" y1="521.5" x2="1172" y2="521.5" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="475.7" font-size="9" font-weight="700" fill="var(--accent)">GV</text><text class="sans" x="858" y="475.9" font-size="11.2" font-weight="700" fill="var(--accent)">validate_spec.py</text><text class="mono" x="1172" y="475.7" text-anchor="end" font-size="8.6" fill="var(--muted)">Spec Gate</text><line x1="834" y1="488.0" x2="1172" y2="488.0" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="442.2" font-size="9" font-weight="500" fill="var(--g2)">06</text><text class="sans" x="858" y="442.4" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-plan</text><text class="mono" x="1172" y="442.2" text-anchor="end" font-size="8.6" fill="var(--muted)">PLAN.md</text><line x1="834" y1="454.5" x2="1172" y2="454.5" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="408.7" font-size="9" font-weight="500" fill="var(--g2)">05</text><text class="sans" x="858" y="408.9" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-uml</text><text class="mono" x="1172" y="408.7" text-anchor="end" font-size="8.6" fill="var(--muted)">uml/*.mmd</text><line x1="834" y1="421.0" x2="1172" y2="421.0" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="375.2" font-size="9" font-weight="500" fill="var(--g2)">04</text><text class="sans" x="858" y="375.4" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-srd</text><text class="mono" x="1172" y="375.2" text-anchor="end" font-size="8.6" fill="var(--muted)">SRD.md</text><line x1="834" y1="387.5" x2="1172" y2="387.5" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="341.7" font-size="9" font-weight="500" fill="var(--g2)">03</text><text class="sans" x="858" y="341.9" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-brd</text><text class="mono" x="1172" y="341.7" text-anchor="end" font-size="8.6" fill="var(--muted)">BRD.md</text><line x1="834" y1="354.0" x2="1172" y2="354.0" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="308.2" font-size="9" font-weight="500" fill="var(--g3)">02</text><text class="sans" x="858" y="308.4" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-recon</text><text class="mono" x="1172" y="308.2" text-anchor="end" font-size="8.6" fill="var(--muted)">RECON.md</text><line x1="834" y1="320.5" x2="1172" y2="320.5" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="274.7" font-size="9" font-weight="500" fill="var(--g3)">01</text><text class="sans" x="858" y="274.9" font-size="11.2" font-weight="600" fill="var(--ink)">senior-fde-discover</text><text class="mono" x="1172" y="274.7" text-anchor="end" font-size="8.6" fill="var(--muted)">DISCOVERY.md</text><line x1="834" y1="287.0" x2="1172" y2="287.0" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+    <text class="mono" x="834" y="241.2" font-size="9" font-weight="500" fill="var(--g3)">00</text><text class="sans" x="858" y="241.4" font-size="11.2" font-weight="600" fill="var(--ink)">using-senior-fde</text><text class="mono" x="1172" y="241.2" text-anchor="end" font-size="8.6" fill="var(--muted)">STATE.md</text><line x1="834" y1="253.5" x2="1172" y2="253.5" stroke="var(--rule)" stroke-width="0.6" opacity="0.55" />
+  </g>
+
+  <line x1="28" y1="686" x2="1172" y2="686" stroke="var(--rule)" stroke-width="1" />
+  <text class="mono" x="28" y="710" font-size="8.8" fill="var(--muted)">Filled dots mark runtime-checked gates · Hollow dots mark spec stages</text>
+  <text class="mono" x="1172" y="710" text-anchor="end" font-size="8.8" fill="var(--muted)">senior-fde v1.2.3</text>
+</svg>

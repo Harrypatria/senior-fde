@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+<title id="t">UI Medic end-to-end lifecycle</title><desc id="d">A connected lifecycle from framing and building through inspecting, diagnosing, repairing, verifying and monitoring.</desc>
+<rect width="1200" height="440" rx="24" fill="#f5f7fb"/>
+<text x="56" y="62" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#14213d">UI Medic · End-to-end application lifecycle</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="45" y="150" width="145" height="118" rx="16" fill="#264653"/><text x="117" y="198" font-size="20" font-weight="700" fill="#fff">FRAME</text><text x="117" y="229" font-size="13" fill="#fff">Problem + users</text><rect x="235" y="150" width="145" height="118" rx="16" fill="#287271"/><text x="307" y="198" font-size="20" font-weight="700" fill="#fff">BUILD</text><text x="307" y="229" font-size="13" fill="#fff">Vibe coding</text><rect x="425" y="150" width="145" height="118" rx="16" fill="#2a6f97"/><text x="497" y="198" font-size="20" font-weight="700" fill="#fff">INSPECT</text><text x="497" y="229" font-size="13" fill="#fff">UI + journeys</text><rect x="615" y="150" width="145" height="118" rx="16" fill="#5b5f97"/><text x="687" y="198" font-size="20" font-weight="700" fill="#fff">DIAGNOSE</text><text x="687" y="229" font-size="13" fill="#fff">Evidence + cause</text><rect x="805" y="150" width="145" height="118" rx="16" fill="#9b5de5"/><text x="877" y="198" font-size="20" font-weight="700" fill="#fff">REPAIR</text><text x="877" y="229" font-size="13" fill="#fff">Fix + tests</text><rect x="995" y="150" width="145" height="118" rx="16" fill="#d97706"/><text x="1067" y="198" font-size="20" font-weight="700" fill="#fff">VERIFY</text><text x="1067" y="229" font-size="13" fill="#fff">Prove + monitor</text>
+</g>
+<g stroke="#52627a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M192 209 H225 l-9 -8 m9 8 -9 8"/><path d="M382 209 H415 l-9 -8 m9 8 -9 8"/><path d="M572 209 H605 l-9 -8 m9 8 -9 8"/><path d="M762 209 H795 l-9 -8 m9 8 -9 8"/><path d="M952 209 H985 l-9 -8 m9 8 -9 8"/>
+<path d="M1068 285 C1068 360 120 360 120 285" stroke-dasharray="9 8"/>
+</g>
+<text x="600" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#34445e">Continuous feedback: learn from outcomes, prevent regressions, re-frame when evidence changes</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "ui-medic-marketplace",
+  "owner": {
+    "name": "Harrypatria",
+    "url": "https://github.com/Harrypatria"
+  },
+  "plugins": [
+    {
+      "name": "ui-medic-skill",
+      "source": "./",
+      "description": "UI Medic skill pack: 25 subskills, JSON schemas, URL scanner, PostHog/Sentry ingest, benchmark corpus."
+    }
+  ]
+}

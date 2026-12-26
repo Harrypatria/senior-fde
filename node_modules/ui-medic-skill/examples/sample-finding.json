@@ -1,0 +1,21 @@
+{
+  "id": "UI-EX-001",
+  "title": "Save action provides no visible pending feedback",
+  "category": "state",
+  "severity": "P2",
+  "confidence": 0.82,
+  "confidence_rationale": "Reproduced in a synthetic staging test; source mapping not yet inspected.",
+  "status": "open",
+  "evidence_type": "synthetic",
+  "summary": "After activating Save under a delayed response, the control remains visually unchanged.",
+  "route": "/settings",
+  "component": "settings-save",
+  "environment": "staging",
+  "evidence": [{"kind": "browser_test", "reference": "test:save-delayed-response", "notes": "Three rapid activations produced one request; no pending state was visible."}],
+  "reproduction_steps": ["Open /settings in staging.", "Change a non-sensitive test preference.", "Throttle network response.", "Activate Save once.", "Observe button and status feedback."],
+  "impact": {"user_impact": "User may believe the action did not register and repeat it.", "business_impact": "Potential duplicate attempts or abandonment.", "scope": "One tested route", "frequency": "One synthetic run; production frequency unknown."},
+  "root_cause": null,
+  "hypotheses": [{"statement": "Pending state is not reflected in the control or live status region.", "confidence": 0.72, "test": "Inspect component state and aria-live behaviour."}],
+  "recommended_fix": "Expose a pending state, prevent duplicate submissions, and announce success or failure accessibly.",
+  "verification": {"status": "NOT_RUN", "tests": ["Delayed response", "Repeated activation", "Failed request", "Successful save and reload"], "result": ""}
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uimedic.dev/schemas/finding.schema.json",
+  "title": "UI Medic Finding",
+  "type": "object",
+  "required": ["id", "title", "category", "severity", "confidence", "status", "evidence_type", "summary", "impact", "verification"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "category": {"enum": ["visual", "responsive", "accessibility", "functional", "state", "network", "runtime", "performance", "security", "privacy", "behaviour", "design_system", "content"]},
+    "severity": {"enum": ["P0", "P1", "P2", "P3"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "confidence_rationale": {"type": "string"},
+    "status": {"enum": ["open", "accepted", "in_progress", "fixed", "verified", "rejected", "blocked"]},
+    "evidence_type": {"enum": ["observed", "synthetic", "telemetry_backed", "inferred", "unknown"]},
+    "summary": {"type": "string"},
+    "route": {"type": ["string", "null"]},
+    "component": {"type": ["string", "null"]},
+    "environment": {"type": ["string", "null"]},
+    "evidence": {"type": "array", "items": {"type": "object", "properties": {"kind": {"type": "string"}, "reference": {"type": "string"}, "timestamp": {"type": ["string", "null"]}, "notes": {"type": "string"}}, "required": ["kind", "notes"]}},
+    "reproduction_steps": {"type": "array", "items": {"type": "string"}},
+    "impact": {"type": "object", "properties": {"user_impact": {"type": "string"}, "business_impact": {"type": "string"}, "scope": {"type": ["string", "null"]}, "frequency": {"type": ["string", "null"]}}, "required": ["user_impact"]},
+    "root_cause": {"type": ["string", "null"]},
+    "hypotheses": {"type": "array", "items": {"type": "object", "properties": {"statement": {"type": "string"}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "test": {"type": "string"}}}},
+    "recommended_fix": {"type": "string"},
+    "verification": {"type": "object", "properties": {"status": {"enum": ["NOT_RUN", "PASS", "FAIL", "BLOCKED", "INCONCLUSIVE"]}, "tests": {"type": "array", "items": {"type": "string"}}, "result": {"type": "string"}}, "required": ["status"]}
+  },
+  "additionalProperties": true
+}

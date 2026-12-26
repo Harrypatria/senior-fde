@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hb-title hb-desc">
+  <title id="hb-title">Senior FDE: Forward Deployed Engineer Skills</title>
+  <desc id="hb-desc">Ultra-modern transparent adaptive hero masthead with concentric orbital reticles and luminous bidirectional arc Sankey.</desc>
+  <defs>
+    <filter id="rb-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="var(--accent)" stop-opacity="1" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="var(--accent-hi)" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="sheen-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent-hi)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02" />
+    </linearGradient>
+  </defs>
+  <style>
+    :root {
+      --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+      --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+      --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+      --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+      --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.13);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+        --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+        --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+        --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+        --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+      }
+    }
+    .sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { text-decoration: none; }
+    .hb-arc {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      animation: hbDraw 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.16s; }
+    .d3 { animation-delay: 0.24s; }
+    .d4 { animation-delay: 0.32s; }
+    .d5 { animation-delay: 0.40s; }
+    @keyframes hbDraw {
+      0% { stroke-dashoffset: 100; opacity: 0.16; }
+      22% { stroke-dashoffset: 0; opacity: 1; }
+      76% { stroke-dashoffset: 0; opacity: 1; }
+      91% { stroke-dashoffset: 100; opacity: 0.2; }
+      100% { stroke-dashoffset: 100; opacity: 0.16; }
+    }
+    .hb-comet {
+      stroke-dasharray: 10 90;
+      stroke-dashoffset: 100;
+      animation: hbComet 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .hb-comet-tail {
+      stroke-dasharray: 22 78;
+      stroke-dashoffset: 100;
+      animation: hbComet 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes hbComet {
+      0% { stroke-dashoffset: 100; opacity: 0; }
+      10% { opacity: 1; }
+      84% { opacity: 1; }
+      100% { stroke-dashoffset: -24; opacity: 0; }
+    }
+    .hb-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hbSpin 22s linear infinite;
+    }
+    @keyframes hbSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hb-breathe {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hbBreathe 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes hbBreathe {
+      0%, 100% { opacity: 0.28; transform: scale(0.95); }
+      50% { opacity: 0.8; transform: scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hb-arc, .hb-comet, .hb-comet-tail, .hb-orbit, .hb-breathe {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+
+  <!-- Subtle architectural corner ticks -->
+  <g stroke="var(--rule)" stroke-width="1" fill="none" opacity="0.65">
+    <path d="M 14 26 V 14 H 26" />
+    <path d="M 1186 26 V 14 H 1174" />
+    <path d="M 14 294 V 306 H 26" />
+    <path d="M 1186 294 V 306 H 1174" />
+  </g>
+
+  <g>
+    <text class="mono" x="26" y="40" font-size="9.6" letter-spacing="0.09em" fill="var(--muted)">v1.2.3 · 11 SKILLS · 10 HARNESSES · 6 SHOWCASES</text>
+    <a href="https://github.com/Harrypatria/senior-fde" target="_blank">
+      <text class="mono" x="752" y="40" text-anchor="end" font-size="9.4" letter-spacing="0.08em" fill="var(--muted)">GITHUB.COM/HARRYPATRIA/SENIOR-FDE ↗</text>
+    </a>
+    <line x1="26" y1="54" x2="752" y2="54" stroke="var(--rule)" stroke-width="1" />
+
+    <text class="sans" x="26" y="114" font-size="52" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">Senior FDE</text>
+    <text class="sans" x="26" y="148" font-size="16" font-weight="600" letter-spacing="-0.01em" fill="var(--ink-2)">No file inside mvp/ exists until the spec passes a deterministic gate.</text>
+    <text class="mono" x="26" y="172" font-size="9.6" letter-spacing="0.04em" fill="var(--muted)">Agent Skills Open Standard · Python 3.11 · MIT License</text>
+
+    <a href="https://github.com/Harrypatria/senior-fde/stargazers" target="_blank">
+      <rect x="26" y="192" width="144" height="34" rx="6" fill="var(--accent-soft)" stroke="url(#accent-grad)" stroke-width="1.4" />
+      <text class="mono" x="98" y="212.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--accent)">★ Star repo</text>
+    </a>
+    <a href="https://github.com/Harrypatria/senior-fde/fork" target="_blank">
+      <rect x="180" y="192" width="142" height="34" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+      <text class="mono" x="251" y="212.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)">⑂ Fork &amp; PR</text>
+    </a>
+    <a href="https://www.npmjs.com/package/senior-fde" target="_blank">
+      <rect x="332" y="192" width="174" height="34" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1" />
+      <text class="mono" x="419" y="212.5" text-anchor="middle" font-size="10.2" font-weight="500" fill="var(--ink-2)">npx senior-fde ↗</text>
+    </a>
+
+    <line x1="26" y1="246" x2="752" y2="246" stroke="var(--rule)" stroke-width="0.9" />
+    <text class="sans" x="26" y="278" font-size="28" font-weight="800" letter-spacing="-0.02em" fill="var(--accent)">11</text>
+    <text class="mono" x="26" y="295" font-size="9" letter-spacing="0.08em" fill="var(--muted)">AGENT SKILLS</text>
+    <line x1="204" y1="254" x2="204" y2="298" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="222" y="278" font-size="28" font-weight="800" letter-spacing="-0.02em" fill="var(--ink)">10</text>
+    <text class="mono" x="222" y="295" font-size="9" letter-spacing="0.08em" fill="var(--muted)">HARNESSES</text>
+    <line x1="386" y1="254" x2="386" y2="298" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="404" y="278" font-size="28" font-weight="800" letter-spacing="-0.02em" fill="var(--ink)">6</text>
+    <text class="mono" x="404" y="295" font-size="9" letter-spacing="0.08em" fill="var(--muted)">SHOWCASES</text>
+    <line x1="568" y1="254" x2="568" y2="298" stroke="var(--rule)" stroke-width="1" />
+    <text class="sans" x="586" y="278" font-size="28" font-weight="800" letter-spacing="-0.02em" fill="var(--ink)">49</text>
+    <text class="mono" x="586" y="295" font-size="9" letter-spacing="0.08em" fill="var(--muted)">SOURCES</text>
+  </g>
+
+  <g>
+    <!-- Concentric architectural radar guides -->
+    <circle cx="979" cy="156" r="141" fill="none" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="2 6" opacity="0.45" />
+    <line x1="808" y1="156" x2="1150" y2="156" stroke="var(--track)" stroke-width="1" />
+
+    <g fill="none" stroke="var(--track)" stroke-width="0.9">
+      <path d="M 838 156 A 141 141 0 0 1 1120 156" />
+      <path d="M 838 156 A 117.5 117.5 0 0 1 1073 156" />
+      <path d="M 885 156 A 117.5 117.5 0 0 1 1120 156" />
+      <path d="M 838 156 A 94 94 0 0 1 1026 156" />
+      <path d="M 932 156 A 94 94 0 0 1 1120 156" />
+      <path d="M 838 156 A 141 141 0 0 0 1120 156" />
+      <path d="M 885 156 A 117.5 117.5 0 0 0 1120 156" />
+      <path d="M 838 156 A 94 94 0 0 0 1026 156" />
+      <path d="M 932 156 A 94 94 0 0 0 1120 156" />
+    </g>
+
+    <g fill="none" stroke-linecap="round">
+      <path class="hb-arc d1" pathLength="100" d="M 838 156 A 47 47 0 0 1 932 156" stroke="var(--g3)" stroke-width="2" />
+      <path class="hb-arc d2" pathLength="100" d="M 885 156 A 70.5 70.5 0 0 1 1026 156" stroke="var(--g2)" stroke-width="2.6" />
+      <path class="hb-arc d3" pathLength="100" d="M 932 156 A 70.5 70.5 0 0 1 1073 156" stroke="var(--g2)" stroke-width="3" />
+      <path class="hb-arc d4" pathLength="100" d="M 979 156 A 70.5 70.5 0 0 1 1120 156" stroke="var(--g1)" stroke-width="3.8" />
+      <path class="hb-arc d2" pathLength="100" d="M 838 156 A 117.5 117.5 0 0 1 1073 156" stroke="var(--g3)" stroke-width="1.4" />
+      <path class="hb-arc d5" pathLength="100" d="M 885 156 A 117.5 117.5 0 0 1 1120 156" stroke="var(--g2)" stroke-width="2" />
+      <!-- Flagship gradient crown arc + comet head and soft tail -->
+      <path class="hb-arc" pathLength="100" d="M 838 156 A 141 141 0 0 1 1120 156" stroke="url(#accent-grad)" stroke-width="3.5" filter="url(#rb-glow)" />
+      <path class="hb-comet-tail" pathLength="100" d="M 838 156 A 141 141 0 0 1 1120 156" stroke="var(--accent-hi)" stroke-width="4.2" opacity="0.5" filter="url(#soft-bloom)" />
+      <path class="hb-comet" pathLength="100" d="M 838 156 A 141 141 0 0 1 1120 156" stroke="var(--ink)" stroke-width="3.2" />
+    </g>
+
+    <g fill="none" stroke-linecap="round">
+      <path class="hb-arc d2" pathLength="100" d="M 1120 156 A 47 47 0 0 1 1026 156" stroke="var(--g2)" stroke-width="2.4" />
+      <path class="hb-arc d3" pathLength="100" d="M 1073 156 A 70.5 70.5 0 0 1 932 156" stroke="var(--g3)" stroke-width="2" />
+      <path class="hb-arc d4" pathLength="100" d="M 1026 156 A 70.5 70.5 0 0 1 885 156" stroke="var(--g3)" stroke-width="1.6" />
+      <path class="hb-arc d1" pathLength="100" d="M 979 156 A 47 47 0 0 1 885 156" stroke="var(--g4)" stroke-width="1.4" />
+      <path class="hb-arc d5" pathLength="100" d="M 1120 156 A 94 94 0 0 1 932 156" stroke="var(--g1)" stroke-width="2.4" />
+      <path class="hb-arc d4" pathLength="100" d="M 1120 156 A 141 141 0 0 1 838 156" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.72" />
+    </g>
+
+    <!-- Rotating precision reticle ring behind node 07 -->
+    <circle class="hb-breathe" cx="1120" cy="156" r="29" fill="none" stroke="var(--accent-hi)" stroke-width="0.9" />
+    <circle class="hb-orbit" cx="1120" cy="156" r="25" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 5" />
+
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="838" cy="156" r="19.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" /><circle cx="838" cy="156" r="15" fill="var(--sigil-bg)" /><text class="mono" x="838" y="159.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">01</text><text class="mono" x="838" y="190" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">DISC</text></a>
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="885" cy="156" r="19.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" /><circle cx="885" cy="156" r="15" fill="var(--sigil-bg)" /><text class="mono" x="885" y="159.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">02</text><text class="mono" x="885" y="190" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">RECN</text></a>
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="932" cy="156" r="19.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" /><circle cx="932" cy="156" r="15" fill="var(--sigil-bg)" /><text class="mono" x="932" y="159.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">03</text><text class="mono" x="932" y="190" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">BRD</text></a>
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="979" cy="156" r="19.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" /><circle cx="979" cy="156" r="15" fill="var(--sigil-bg)" /><text class="mono" x="979" y="159.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">04</text><text class="mono" x="979" y="190" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">SRD</text></a>
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="1026" cy="156" r="19.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" /><circle cx="1026" cy="156" r="15" fill="var(--sigil-bg)" /><text class="mono" x="1026" y="159.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">05</text><text class="mono" x="1026" y="190" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">UML</text></a>
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="1073" cy="156" r="19.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.2" /><circle cx="1073" cy="156" r="15" fill="var(--sigil-bg)" /><text class="mono" x="1073" y="159.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">06</text><text class="mono" x="1073" y="190" text-anchor="middle" font-size="8" font-weight="600" fill="var(--muted)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">PLAN</text></a>
+    <a href="https://github.com/Harrypatria/senior-fde#how-it-works" target="_blank"><circle cx="1120" cy="156" r="19.5" fill="var(--node-bg)" stroke="url(#accent-grad)" stroke-width="2.1" /><circle cx="1120" cy="156" r="15.5" fill="url(#sheen-grad)" /><text class="mono" x="1120" y="159.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">07</text><text class="mono" x="1120" y="190" text-anchor="middle" font-size="8" font-weight="700" fill="var(--accent)" stroke="var(--node-bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">MVP</text></a>
+
+    <text class="mono" x="979" y="314" text-anchor="middle" font-size="8.2" letter-spacing="0.12em" fill="var(--muted)">SPEC-TO-MVP BIDIRECTIONAL FLOW</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "id": "UI-URL-NO_CSP",
+  "title": "Missing Content-Security-Policy",
+  "category": "security",
+  "severity": "P2",
+  "confidence": 0.9,
+  "confidence_rationale": "Observed by a single passive GET; no field data.",
+  "status": "open",
+  "evidence_type": "synthetic",
+  "summary": "Response has no content-security-policy header.",
+  "route": "https://example.com/",
+  "evidence": [
+    {
+      "kind": "url_scan",
+      "reference": "https://example.com/",
+      "notes": "header absent on initial GET"
+    }
+  ],
+  "impact": {
+    "user_impact": "Users are exposed to classes of attack this header mitigates.",
+    "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+    "frequency": "One synthetic fetch."
+  },
+  "recommended_fix": "Add a content-security-policy response header; review before shipping to avoid breaking existing pages.",
+  "verification": {
+    "status": "PASS",
+    "tests": [
+      "passive url scan"
+    ],
+    "result": ""
+  }
+}
