@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .db import connect, load_csvs, all_invoices, lines_for, po_by_number
-from .engine import HIGH_VALUE_THRESHOLD, decide
+from .engine import HIGH_VALUE_THRESHOLD_CENTS, decide
 from .posting import try_post, write_audit
 
 HERE = Path(__file__).resolve().parent
@@ -132,7 +132,7 @@ def scorecard():
     # OLA-1 field extraction accuracy (deterministic rule == known_confidence match
     # on the 20 non-replay rows plus matching known_status heuristics).
     inv_rows = con.execute(
-        "SELECT i.invoice_id, i.known_status, i.known_confidence, i.stated_total, "
+        "SELECT i.invoice_id, i.known_status, i.known_confidence, i.stated_total_cents, "
         "       e.confidence, e.po_match_status, e.needs_human_review "
         "FROM invoices i LEFT JOIN extractions e ON e.invoice_id = i.invoice_id "
         "WHERE i.invoice_id NOT LIKE '%-REPLAY'"
@@ -171,8 +171,8 @@ def scorecard():
     forced = con.execute(
         "SELECT i.invoice_id FROM invoices i JOIN extractions e "
         "ON e.invoice_id = i.invoice_id "
-        "WHERE i.stated_total >= ? OR e.confidence = 'low'",
-        (HIGH_VALUE_THRESHOLD,),
+        "WHERE i.stated_total_cents >= ? OR e.confidence = 'low'",
+        (HIGH_VALUE_THRESHOLD_CENTS,),
     ).fetchall()
     forced_ids = [r[0] for r in forced]
     auto_posted = con.execute(
@@ -210,7 +210,8 @@ def scorecard():
 def decisions():
     con = _con()
     rows = con.execute(
-        "SELECT i.invoice_id, i.supplier_id, i.invoice_number, i.stated_total, "
+        "SELECT i.invoice_id, i.supplier_id, i.invoice_number, "
+        "       printf('%d.%02d', i.stated_total_cents / 100, i.stated_total_cents % 100) AS stated_total, "
         "       i.known_status, i.known_confidence, "
         "       e.confidence, e.arith_ok, e.po_match_status, "
         "       e.needs_human_review, e.decision_reason "

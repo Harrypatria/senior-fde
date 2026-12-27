@@ -3,6 +3,9 @@
 Numeric policy constants: `TOLERANCE = 0.05`, `HIGH_VALUE_THRESHOLD = 10_000.00`,
 `ERP_RATE_LIMIT = 30 req / min` (external ceiling), `WORKER_RATE = 20 req / min`
 (internal self-limit).
+All monetary amounts are parsed with `decimal.Decimal` and stored and compared
+as integer cents (`*_cents` columns), so `TOLERANCE` is applied as 5 cents and
+`HIGH_VALUE_THRESHOLD` as 1,000,000 cents.
 
 ## Contracts
 

@@ -3,9 +3,22 @@ from __future__ import annotations
 
 import csv
 import sqlite3
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def to_cents(value: str | int | None) -> int:
+    """Parse a decimal amount such as "12840.00" into integer cents.
+
+    Money is kept as integer minor units end to end so totals, tolerance
+    checks and thresholds are exact (no binary floating point drift).
+    """
+    if value is None or str(value).strip() == "":
+        return 0
+    return int((Decimal(str(value)) * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS suppliers (
@@ -16,19 +29,19 @@ CREATE TABLE IF NOT EXISTS suppliers (
 CREATE TABLE IF NOT EXISTS purchase_orders (
   po_number TEXT PRIMARY KEY,
   supplier_id TEXT, status TEXT,
-  currency TEXT, total_amount REAL
+  currency TEXT, total_amount_cents INTEGER
 );
 CREATE TABLE IF NOT EXISTS invoices (
   invoice_id TEXT PRIMARY KEY,
   supplier_id TEXT, invoice_number TEXT, invoice_date TEXT,
   po_number TEXT, currency TEXT,
-  subtotal REAL, tax_amount REAL, stated_total REAL,
+  subtotal_cents INTEGER, tax_amount_cents INTEGER, stated_total_cents INTEGER,
   layout_notes TEXT, known_confidence TEXT,
   needs_human_review TEXT, known_status TEXT
 );
 CREATE TABLE IF NOT EXISTS invoice_lines (
   invoice_id TEXT, line_no INTEGER,
-  description TEXT, quantity REAL, unit_price REAL, line_amount REAL
+  description TEXT, quantity REAL, unit_price_cents INTEGER, line_amount_cents INTEGER
 );
 CREATE TABLE IF NOT EXISTS extractions (
   invoice_id TEXT PRIMARY KEY,
@@ -43,7 +56,7 @@ CREATE TABLE IF NOT EXISTS erp_postings (
   supplier_id TEXT NOT NULL,
   invoice_number TEXT NOT NULL,
   invoice_id TEXT NOT NULL,
-  amount REAL NOT NULL,
+  amount_cents INTEGER NOT NULL,
   timestamp_iso TEXT NOT NULL,
   UNIQUE(supplier_id, invoice_number)
 );
@@ -52,7 +65,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
   invoice_id TEXT NOT NULL,
   invoice_number TEXT,
   supplier_id TEXT,
-  stated_total REAL,
+  stated_total_cents INTEGER,
   po_match_status TEXT,
   confidence TEXT,
   approval_status TEXT,
@@ -94,7 +107,7 @@ def load_csvs(con: sqlite3.Connection, data_dir: Path = DATA_DIR) -> dict[str, i
         con.execute(
             "INSERT INTO purchase_orders VALUES (?,?,?,?,?)",
             (row["po_number"], row["supplier_id"], row["status"],
-             row["currency"], float(row["total_amount"])),
+             row["currency"], to_cents(row["total_amount"])),
         )
     counts["purchase_orders"] = con.execute("SELECT COUNT(*) FROM purchase_orders").fetchone()[0]
 
@@ -103,7 +116,7 @@ def load_csvs(con: sqlite3.Connection, data_dir: Path = DATA_DIR) -> dict[str, i
             "INSERT INTO invoices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (row["invoice_id"], row["supplier_id"], row["invoice_number"],
              row["invoice_date"], row.get("po_number") or None, row["currency"],
-             float(row["subtotal"]), float(row["tax_amount"]), float(row["stated_total"]),
+             to_cents(row["subtotal"]), to_cents(row["tax_amount"]), to_cents(row["stated_total"]),
              row["layout_notes"], row["known_confidence"],
              row["needs_human_review"], row["known_status"]),
         )
@@ -113,7 +126,7 @@ def load_csvs(con: sqlite3.Connection, data_dir: Path = DATA_DIR) -> dict[str, i
         con.execute(
             "INSERT INTO invoice_lines VALUES (?,?,?,?,?,?)",
             (row["invoice_id"], int(row["line_no"]), row["description"],
-             float(row["quantity"]), float(row["unit_price"]), float(row["line_amount"])),
+             float(row["quantity"]), to_cents(row["unit_price"]), to_cents(row["line_amount"])),
         )
     counts["invoice_lines"] = con.execute("SELECT COUNT(*) FROM invoice_lines").fetchone()[0]
 

@@ -17,7 +17,7 @@ import pandas as pd
 import streamlit as st
 
 import db as dbm
-from engine import HIGH_VALUE_THRESHOLD, TOLERANCE, decide
+from engine import HIGH_VALUE_THRESHOLD, HIGH_VALUE_THRESHOLD_CENTS, TOLERANCE, decide
 from posting import try_post, write_audit
 
 HERE = Path(__file__).resolve().parent
@@ -105,7 +105,8 @@ def run_pipeline(_db_key: str) -> dict:
     con.commit()
 
     decisions = pd.read_sql_query(
-        "SELECT i.invoice_id, i.supplier_id, i.invoice_number, i.stated_total, "
+        "SELECT i.invoice_id, i.supplier_id, i.invoice_number, i.stated_total_cents, "
+        "       printf('%d.%02d', i.stated_total_cents / 100, i.stated_total_cents % 100) AS stated_total, "
         "       i.currency, i.layout_notes, i.known_confidence, i.known_status, "
         "       e.confidence, e.arith_ok, e.po_match_status, "
         "       e.needs_human_review, e.decision_reason "
@@ -143,7 +144,7 @@ def score(decisions: pd.DataFrame, postings: pd.DataFrame, audit: pd.DataFrame) 
     extras = int((dup_groups["n"] > 1).sum())
 
     forced_ids = decisions.loc[
-        (decisions["stated_total"] >= HIGH_VALUE_THRESHOLD) |
+        (decisions["stated_total_cents"] >= HIGH_VALUE_THRESHOLD_CENTS) |
         (decisions["confidence"] == "low"), "invoice_id"
     ].tolist()
     leaks4 = int(((audit["invoice_id"].isin(forced_ids)) &
@@ -209,7 +210,7 @@ with tab1:
 
 with tab2:
     st.subheader("Per-invoice decisions")
-    view = decisions.copy()
+    view = decisions.drop(columns=["stated_total_cents"])
     view["arith_ok"] = view["arith_ok"].map(lambda v: "ok" if v else "mismatch")
     view["needs_human_review"] = view["needs_human_review"].map(
         lambda v: "hold" if v else "auto"
