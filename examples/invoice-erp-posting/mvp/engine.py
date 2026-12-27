@@ -6,10 +6,16 @@ so all three produce identical numbers.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Iterable
 
-TOLERANCE = 0.05
-HIGH_VALUE_THRESHOLD = 10_000.00
+# Policy constants in integer cents, so every comparison is exact.
+TOLERANCE_CENTS = 5                     # 0.05
+HIGH_VALUE_THRESHOLD_CENTS = 1_000_000  # 10,000.00
+
+# Display values derived from the constants above.
+TOLERANCE = Decimal(TOLERANCE_CENTS) / 100
+HIGH_VALUE_THRESHOLD = Decimal(HIGH_VALUE_THRESHOLD_CENTS) / 100
 
 
 @dataclass
@@ -25,12 +31,12 @@ class Decision:
 def _confidence(invoice: dict) -> str:
     """SYS-01 confidence tier from layout_notes + completeness."""
     notes = (invoice.get("layout_notes") or "").lower()
-    tax = float(invoice.get("tax_amount") or 0.0)
-    stated = float(invoice.get("stated_total") or 0.0)
+    tax = int(invoice.get("tax_amount_cents") or 0)
+    stated = int(invoice.get("stated_total_cents") or 0)
 
     if "low contrast" in notes or "handwritten" in notes:
         return "low"
-    if tax == 0.0 and stated > 0 and "tax" not in notes:
+    if tax == 0 and stated > 0 and "tax" not in notes:
         return "low"
     if "shifted" in notes or "multi-page" in notes or "scanned" in notes \
             or "table break" in notes or not invoice.get("po_number"):
@@ -40,10 +46,10 @@ def _confidence(invoice: dict) -> str:
 
 def _arith_ok(invoice: dict, lines: Iterable[dict]) -> bool:
     """SYS-02 arithmetic check within TOLERANCE."""
-    total_lines = sum(float(l.get("line_amount") or 0.0) for l in lines)
-    stated = float(invoice.get("stated_total") or 0.0)
-    tax = float(invoice.get("tax_amount") or 0.0)
-    return abs(total_lines + tax - stated) <= TOLERANCE
+    total_lines = sum(int(l.get("line_amount_cents") or 0) for l in lines)
+    stated = int(invoice.get("stated_total_cents") or 0)
+    tax = int(invoice.get("tax_amount_cents") or 0)
+    return abs(total_lines + tax - stated) <= TOLERANCE_CENTS
 
 
 def _po_match(invoice: dict, po: dict | None) -> str:
@@ -52,9 +58,9 @@ def _po_match(invoice: dict, po: dict | None) -> str:
         return "no_po_found"
     if po is None:
         return "no_po_found"
-    delta = abs(float(po.get("total_amount") or 0.0)
-                - float(invoice.get("stated_total") or 0.0))
-    if delta <= TOLERANCE:
+    delta = abs(int(po.get("total_amount_cents") or 0)
+                - int(invoice.get("stated_total_cents") or 0))
+    if delta <= TOLERANCE_CENTS:
         return "match_po"
     return "partial_po"
 
@@ -64,10 +70,10 @@ def decide(invoice: dict, lines: list[dict], po: dict | None) -> Decision:
     confidence = _confidence(invoice)
     arith_ok = _arith_ok(invoice, lines)
     po_match_status = _po_match(invoice, po)
-    stated = float(invoice.get("stated_total") or 0.0)
+    stated = int(invoice.get("stated_total_cents") or 0)
 
     reasons: list[str] = []
-    if stated >= HIGH_VALUE_THRESHOLD:
+    if stated >= HIGH_VALUE_THRESHOLD_CENTS:
         reasons.append("high_value")
     if confidence == "low":
         reasons.append("low_confidence")

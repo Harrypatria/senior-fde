@@ -24,10 +24,10 @@ def try_post(con: sqlite3.Connection, invoice: dict) -> tuple[int, bool]:
 
     cur = con.execute(
         "INSERT OR IGNORE INTO erp_postings "
-        "(supplier_id, invoice_number, invoice_id, amount, timestamp_iso) "
+        "(supplier_id, invoice_number, invoice_id, amount_cents, timestamp_iso) "
         "VALUES (?, ?, ?, ?, ?)",
         (invoice["supplier_id"], invoice["invoice_number"], invoice["invoice_id"],
-         float(invoice["stated_total"]), iso_now()),
+         int(invoice["stated_total_cents"]), iso_now()),
     )
     if cur.rowcount == 0:
         row = con.execute(
@@ -47,12 +47,12 @@ def write_audit(
 ) -> None:
     con.execute(
         "INSERT INTO audit_log "
-        "(invoice_id, invoice_number, supplier_id, stated_total, po_match_status, "
+        "(invoice_id, invoice_number, supplier_id, stated_total_cents, po_match_status, "
         " confidence, approval_status, posting_status, decision_reason, timestamp_iso) "
         "VALUES (?,?,?,?,?,?,?,?,?,?)",
         (
             invoice["invoice_id"], invoice["invoice_number"], invoice["supplier_id"],
-            float(invoice["stated_total"]), decision.po_match_status,
+            int(invoice["stated_total_cents"]), decision.po_match_status,
             decision.confidence, approval_status, posting_status,
             decision.decision_reason, iso_now(),
         ),
