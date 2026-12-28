@@ -25,16 +25,26 @@ def check_url(url: str) -> tuple[bool, str]:
 
 
 def main() -> int:
-    targets = sys.argv[1:] if len(sys.argv) > 1 else DEFAULT_ENDPOINTS
-    passed_any = False
+    explicit = sys.argv[1:]
+    targets = explicit or DEFAULT_ENDPOINTS
+    passed = failed = 0
     for url in targets:
         ok, detail = check_url(url)
-        status = "[PASS]" if ok else "[SKIP]"
-        print(f"{status} {url} -> {detail}")
         if ok:
-            passed_any = True
-    if not passed_any:
+            status = "[PASS]"
+            passed += 1
+        elif not explicit and detail == "HTTP 404":
+            # The defaults are heavy-fleet routes; other MVPs may not have them.
+            status = "[SKIP]"
+        else:
+            status = "[FAIL]"
+            failed += 1
+        print(f"{status} {url} -> {detail}")
+    if not passed:
         print("[FAIL] No active MVP server responded on checked endpoints.")
+        return 1
+    if failed:
+        print(f"[FAIL] {failed} of {len(targets)} checked endpoints failed.")
         return 1
     print("[PASS] MVP runtime smoke test succeeded.")
     return 0

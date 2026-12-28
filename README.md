@@ -122,6 +122,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Unreleased:** the `09-HANDOFF` gate now matches `deferred` / `TBD` / `pending` as whole words in any case.
 
+**Unreleased:** `smoke_test.py` now exits `1` when a checked endpoint is broken. Only a 404 on a built-in default route is skipped.
+
 <details>
 <summary><strong>Showcases (7)</strong></summary>
 

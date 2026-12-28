@@ -7,15 +7,21 @@ Usage:
 """
 from __future__ import annotations
 
+import contextlib
+import importlib.util
+import io
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 VALIDATE = ROOT / "skills" / "senior-fde-mvp" / "scripts" / "validate_spec.py"
+SMOKE = ROOT / "skills" / "senior-fde-verify" / "scripts" / "smoke_test.py"
 SHOWCASE = ROOT / "examples" / "heavy-fleet-ttf"
 
 
@@ -261,6 +267,51 @@ def check_rate_limit_drift_blocked() -> list[str]:
     return errors
 
 
+class _StatusHandler(BaseHTTPRequestHandler):
+    """Answers GET /<code> with that HTTP status."""
+
+    def do_GET(self):
+        self.send_response(int(self.path.strip("/")))
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def check_smoke_test_reports_failures() -> list[str]:
+    """A broken endpoint fails the smoke test; a 404 on a default route is skipped."""
+    spec = importlib.util.spec_from_file_location("smoke_test", SMOKE)
+    smoke = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(smoke)
+
+    errors: list[str] = []
+    server = HTTPServer(("127.0.0.1", 0), _StatusHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    argv = sys.argv
+    try:
+        for codes, explicit, expected in (
+            ((200, 200), True, 0),
+            ((200, 500), True, 1),
+            ((200, 404), True, 1),
+            ((200, 404), False, 0),
+            ((200, 500), False, 1),
+            ((404, 404), False, 1),
+        ):
+            urls = [f"{base}/{code}" for code in codes]
+            smoke.DEFAULT_ENDPOINTS = urls
+            sys.argv = ["smoke_test.py", *(urls if explicit else [])]
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = smoke.main()
+            if got != expected:
+                errors.append(f"{codes} explicit={explicit}: expected exit {expected}, got {got}")
+    finally:
+        sys.argv = argv
+        server.shutdown()
+        server.server_close()
+    return errors
+
+
 CHECKS = [
     ("frontmatter positive (all skills)", check_frontmatter_positive),
     ("frontmatter negative (broken SKILL.md rejected)", check_broken_frontmatter_rejected),
@@ -272,6 +323,7 @@ CHECKS = [
     ("completion gate matches open markers as whole words", check_completion_gate_marker_matching),
     ("SYS-in-PLAN traceability enforced", check_sys_in_plan_enforced),
     ("rate-limit drift (3+ values) blocked", check_rate_limit_drift_blocked),
+    ("smoke test fails on a broken endpoint", check_smoke_test_reports_failures),
 ]
 
 
