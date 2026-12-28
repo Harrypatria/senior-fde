@@ -122,13 +122,12 @@ def check_completion_evidence(docs_dir: Path) -> list[str]:
         return [f"Completion gate: {vfile} is missing or empty."]
     text = vfile.read_text(encoding="utf-8")
     errors: list[str] = []
-    for marker in ("deferred", "TBD", "tbd", "pending"):
-        if marker in text:
-            errors.append(
-                f"Completion gate: VERIFICATION.md still contains '{marker}'. "
-                f"Replace with a [PASS] or [FAIL] row before advancing to 09-HANDOFF."
-            )
-            break
+    marker = re.search(r"\b(?:deferred|tbd|pending)\b", text, re.IGNORECASE)
+    if marker:
+        errors.append(
+            f"Completion gate: VERIFICATION.md still contains '{marker.group()}'. "
+            f"Replace with a [PASS] or [FAIL] row before advancing to 09-HANDOFF."
+        )
     if "[PASS]" not in text:
         errors.append(
             "Completion gate: VERIFICATION.md has no [PASS] rows; "

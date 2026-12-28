@@ -158,6 +158,30 @@ def check_completion_gate_rejects_deferred() -> list[str]:
     return errors
 
 
+def check_completion_gate_marker_matching() -> list[str]:
+    """Open markers are whole words in any case; words that contain one are fine."""
+    errors: list[str] = []
+    cases = (
+        ("Runtime eval: Deferred to next sprint.", 1),
+        ("Runtime eval: PENDING", 1),
+        ("Latency varies depending on load.", 0),
+        ("Supplier spending matches the ledger.", 0),
+    )
+    for line, expected in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "ff"
+            docs.mkdir()
+            _clone_showcase(docs)
+            report = docs / "VERIFICATION.md"
+            report.write_text(
+                report.read_text(encoding="utf-8") + f"\n{line}\n", encoding="utf-8"
+            )
+            proc = _run_validate(docs, target_phase="09-HANDOFF")
+            if proc.returncode != expected:
+                errors.append(f"{line!r}: expected exit {expected}, got {proc.returncode}")
+    return errors
+
+
 def check_sys_in_plan_enforced() -> list[str]:
     """Negative: a SYS-XX declared in SRD but absent from PLAN must fail the gate.
 
@@ -215,6 +239,7 @@ CHECKS = [
     ("spec gate negative (illegal phase jump blocked)", check_illegal_phase_jump_blocked),
     ("spec gate negative (missing PLAN.md blocks 07-MVP)", check_missing_plan_blocks_mvp),
     ("completion gate rejects 'deferred' VERIFICATION", check_completion_gate_rejects_deferred),
+    ("completion gate matches open markers as whole words", check_completion_gate_marker_matching),
     ("SYS-in-PLAN traceability enforced", check_sys_in_plan_enforced),
     ("rate-limit drift (3+ values) blocked", check_rate_limit_drift_blocked),
 ]
