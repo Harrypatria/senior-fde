@@ -25,6 +25,12 @@ Full phase ladder gated by `validate_spec.py`. Every REQ traces to a SYS, every 
 - Confidence band preserved end-to-end into the maintenance report
 - Harness that re-scores the curve on a held-out slice so the number quoted to the fleet manager is the number a third party would compute
 
+**Local viewer** (`streamlit run mvp/app.py`):
+
+![Heavy Fleet TTF Streamlit viewer](mvp/screenshot.png)
+
+Shows the Kaplan-Meier survival curve per duty regime over 24 runs (12 censored), median TTF ≈ 6,800h.
+
 ---
 
 ## Run it

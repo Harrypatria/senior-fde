@@ -29,6 +29,12 @@ Full phase ladder gated by `validate_spec.py`.
 
 **Runtime evidence** (`scripts/verify_triage.py`): 20/20 field extraction, 3 replays → 0 extra CRM writes, 100% approval compliance on the $50k+ bucket.
 
+**Local review UI** (`streamlit run mvp/app.py`):
+
+![CRM Thread Triage Streamlit viewer](mvp/screenshot.png)
+
+Shows the scorecard (28 threads, 24/28 intent match, 20 above $50k high-value gate, 0 unauthorised writes) and the detected-intent distribution.
+
 ---
 
 ## Run it

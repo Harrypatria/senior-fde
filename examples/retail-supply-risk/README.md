@@ -23,6 +23,12 @@ Full phase ladder gated by `validate_spec.py`.
 - Per-supplier curves, with a baseline / promotion split
 - Allocation signal exposed with its confidence interval, not just a point estimate
 
+**Local viewer** (`streamlit run mvp/app.py`):
+
+![Retail Supply Risk Streamlit viewer](mvp/screenshot.png)
+
+Shows the PO lead-time survival curve per supplier lane. 20 POs, p50 = 5.0 days, p90 = n/a (one lane), 35% censored share.
+
 ---
 
 ## Run it
