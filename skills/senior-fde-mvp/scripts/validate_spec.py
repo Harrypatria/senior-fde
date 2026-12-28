@@ -109,11 +109,18 @@ def check_rate_limit_consistency(docs_dir: Path) -> list[str]:
     return []
 
 
+# Matches "[FAIL]", a "| FAIL |" table cell, and "**Status|Overall**: FAIL".
+_FAIL_RE = re.compile(
+    r"\[FAIL\]|\|\s*\**FAIL\**\s*(?=\|)|\*\*(?:Status|Overall)\*\*:\s*FAIL\b"
+)
+
+
 def check_completion_evidence(docs_dir: Path) -> list[str]:
     """Only runs when target phase is 09-HANDOFF or COMPLETED.
 
     VERIFICATION.md must exist and must carry at least one `[PASS]` row AND must
-    not carry any `deferred` / `TBD` / `pending` markers in its acceptance claims.
+    not carry any FAIL verdict or `deferred` / `TBD` / `pending` markers in its
+    acceptance claims.
     Guards against the retail-supply-risk pattern: COMPLETED declared on a
     VERIFICATION.md that only said "Runtime eval: deferred".
     """
@@ -129,6 +136,11 @@ def check_completion_evidence(docs_dir: Path) -> list[str]:
                 f"Replace with a [PASS] or [FAIL] row before advancing to 09-HANDOFF."
             )
             break
+    if _FAIL_RE.search(text):
+        errors.append(
+            "Completion gate: VERIFICATION.md still reports FAIL. "
+            "Fix the requirement and re-run verification before 09-HANDOFF."
+        )
     if "[PASS]" not in text:
         errors.append(
             "Completion gate: VERIFICATION.md has no [PASS] rows; "
