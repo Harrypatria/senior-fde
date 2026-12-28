@@ -114,6 +114,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Install:** `npx senior-fde` · **Stack:** Python 3.11 · FastAPI · Streamlit 1.68.0 · Mermaid · Node 20 · Agent Skills · MIT
 
+**Unreleased:** `smoke_test.py` now exits `1` when a checked endpoint is broken. Only a 404 on a built-in default route is skipped.
+
 <details>
 <summary><strong>Showcases (6)</strong></summary>
 
