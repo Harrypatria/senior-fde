@@ -84,6 +84,25 @@ def check_sys_in_plan(docs_dir: Path) -> list[str]:
     return []
 
 
+def check_req_in_verification(docs_dir: Path) -> list[str]:
+    """Every REQ-XX in BRD.md must appear in VERIFICATION.md.
+
+    Checks that each requirement is reported, not that its verdict is PASS. A
+    missing VERIFICATION.md is reported by check_completion_evidence.
+    """
+    vfile = docs_dir / "VERIFICATION.md"
+    if not vfile.exists():
+        return []
+    brd_reqs = set(re.findall(r"\bREQ-\d+\b", (docs_dir / "BRD.md").read_text(encoding="utf-8")))
+    verified = set(re.findall(r"\bREQ-\d+\b", vfile.read_text(encoding="utf-8")))
+    missing = sorted(brd_reqs - verified)
+    if missing:
+        return [
+            f"Verification gap: {', '.join(missing)} declared in BRD.md but absent from VERIFICATION.md."
+        ]
+    return []
+
+
 _RATE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:req\s*/\s*min|/\s*min|per\s+minute)", re.IGNORECASE)
 
 
@@ -182,6 +201,7 @@ def validate_docs(
 
     if target_phase in ("09-HANDOFF", "COMPLETED"):
         errors.extend(check_completion_evidence(docs_dir))
+        errors.extend(check_req_in_verification(docs_dir))
 
     uml_dir = docs_dir / "uml"
     if uml_dir.is_dir():

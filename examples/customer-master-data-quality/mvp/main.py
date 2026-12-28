@@ -384,40 +384,40 @@ def verification_write() -> dict[str, Any]:
         "",
         "## OLA Scorecard",
         "",
-        "| OLA | Target | Observed | Status |",
-        "|-----|--------|----------|--------|",
+        "| OLA | REQ | Target | Observed | Status |",
+        "|-----|-----|--------|----------|--------|",
     ]
     status = lambda ok: "PASS" if ok else "FAIL"
     o1 = olas["ola_1_precision"]
-    lines.append(f"| OLA-01 | precision >= 0.95 on labeled AUTO_MERGE | "
+    lines.append(f"| OLA-01 | REQ-01, REQ-02 | precision >= 0.95 on labeled AUTO_MERGE | "
                  f"precision={o1['precision']} tp={o1['true_positives']}/"
                  f"auto={o1['auto_merge_count']} recall={o1['recall_reported']} | "
                  f"[{status(o1['pass'])}] |")
     o2 = olas["ola_2_holdout_false_merges"]
-    lines.append(f"| OLA-02 | zero holdout false merges | "
+    lines.append(f"| OLA-02 | REQ-02 | zero holdout false merges | "
                  f"holdout_different={o2['holdout_different_entity_pairs']} "
                  f"false_merges={len(o2['false_merges'])} | [{status(o2['pass'])}] |")
     o3 = olas["ola_3_uncertain_routing"]
-    lines.append(f"| OLA-03 | uncertain -> HUMAN_REVIEW | "
+    lines.append(f"| OLA-03 | REQ-03 | uncertain -> HUMAN_REVIEW | "
                  f"mis_routed={len(o3['mis_routed_uncertain_pairs'])} | "
                  f"[{status(o3['pass'])}] |")
     o4 = olas["ola_4_change_evidence"]
-    lines.append(f"| OLA-04 | change evidence completeness | "
+    lines.append(f"| OLA-04 | REQ-04 | change evidence completeness | "
                  f"total={o4['total']} missing={len(o4['missing_any_field'])} | "
                  f"[{status(o4['pass'])}] |")
     o5 = olas["ola_5_sensitive_approval"]
-    lines.append(f"| OLA-05 | sensitive-field approval | "
+    lines.append(f"| OLA-05 | REQ-05 | sensitive-field approval | "
                  f"sensitive={o5['sensitive_requests']} held={o5['held_for_approval']} | "
                  f"[{status(o5['pass'])}] |")
     o6 = olas["ola_6_audit_completeness"]
-    lines.append(f"| OLA-06 | audit completeness | "
+    lines.append(f"| OLA-06 | REQ-06 | audit completeness | "
                  f"pairs={o6['pairs_covered']} changes={o6['changes_covered']} "
                  f"uncovered={len(o6['uncovered'])} | [{status(o6['pass'])}] |")
     o7 = olas["ola_7_dq_visibility"]
-    lines.append(f"| OLA-07 | DQ visibility | sources={len(o7['report'])} | "
+    lines.append(f"| OLA-07 | REQ-07 | DQ visibility | sources={len(o7['report'])} | "
                  f"[{status(o7['pass'])}] |")
     o8 = olas["ola_8_written_trail"]
-    lines.append(f"| OLA-08 | written trail | missing={len(o8['missing_artefacts'])} | "
+    lines.append(f"| OLA-08 | REQ-08 | written trail | missing={len(o8['missing_artefacts'])} | "
                  f"[{status(o8['pass'])}] |")
     lines += ["", "## Raw payload", "",
               "```json", json.dumps(olas, indent=2, default=str), "```", ""]

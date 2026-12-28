@@ -182,6 +182,29 @@ def check_sys_in_plan_enforced() -> list[str]:
     return errors
 
 
+def check_req_in_verification_enforced() -> list[str]:
+    """Negative: a BRD REQ-XX absent from VERIFICATION.md must block 09-HANDOFF."""
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        docs = Path(tmp) / "ff"
+        docs.mkdir()
+        _clone_showcase(docs)
+        for name in ("BRD.md", "SRD.md"):
+            p = docs / name
+            p.write_text(
+                p.read_text(encoding="utf-8") + "\n- **REQ-99**: Never verified.\n",
+                encoding="utf-8",
+            )
+        if _run_validate(docs, target_phase="07-MVP").returncode != 0:
+            errors.append("REQ-99 blocked 07-MVP; coverage must only apply at handoff.")
+        proc = _run_validate(docs, target_phase="09-HANDOFF")
+        if proc.returncode == 0:
+            errors.append("Unverified REQ-99 not blocked at 09-HANDOFF: exit 0.")
+        if "REQ-99" not in proc.stdout:
+            errors.append(f"Expected REQ-99 to be reported missing: {proc.stdout!r}")
+    return errors
+
+
 def check_rate_limit_drift_blocked() -> list[str]:
     """Negative: three or more distinct '/min' values across BRD/SRD/PLAN must fail.
 
@@ -216,6 +239,7 @@ CHECKS = [
     ("spec gate negative (missing PLAN.md blocks 07-MVP)", check_missing_plan_blocks_mvp),
     ("completion gate rejects 'deferred' VERIFICATION", check_completion_gate_rejects_deferred),
     ("SYS-in-PLAN traceability enforced", check_sys_in_plan_enforced),
+    ("REQ-in-VERIFICATION traceability enforced", check_req_in_verification_enforced),
     ("rate-limit drift (3+ values) blocked", check_rate_limit_drift_blocked),
 ]
 
