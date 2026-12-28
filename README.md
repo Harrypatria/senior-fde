@@ -126,6 +126,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Unreleased:** the `09-HANDOFF` gate now rejects a `VERIFICATION.md` that still reports FAIL.
 
+**Unreleased:** the `09-HANDOFF` gate now requires every `REQ-XX` in `BRD.md` to appear in `VERIFICATION.md`.
+
 <details>
 <summary><strong>Showcases (7)</strong></summary>
 

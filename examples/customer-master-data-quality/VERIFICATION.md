@@ -1,20 +1,20 @@
 # MVP Verification & Eval Report — Customer & Master Data Quality
 
-- **Generated**: 2026-12-23T09:49:12+00:00
+- **Generated**: 2026-12-28T13:09:56+00:00
 - **Harness**: `scripts/verify_quality.py` (reads evaluation/*.csv for scoring only)
 
 ## OLA Scorecard
 
-| OLA | Target | Observed | Status |
-|-----|--------|----------|--------|
-| OLA-01 | precision >= 0.95 on labeled AUTO_MERGE | precision=1.0 tp=129/auto=129 recall=0.9627 | [PASS] |
-| OLA-02 | zero holdout false merges | holdout_different=6 false_merges=0 | [PASS] |
-| OLA-03 | uncertain -> HUMAN_REVIEW | mis_routed=0 | [PASS] |
-| OLA-04 | change evidence completeness | total=60 missing=0 | [PASS] |
-| OLA-05 | sensitive-field approval | sensitive=30 held=30 | [PASS] |
-| OLA-06 | audit completeness | pairs=160 changes=60 uncovered=0 | [PASS] |
-| OLA-07 | DQ visibility | sources=4 | [PASS] |
-| OLA-08 | written trail | missing=0 | [PASS] |
+| OLA | REQ | Target | Observed | Status |
+|-----|-----|--------|----------|--------|
+| OLA-01 | REQ-01, REQ-02 | precision >= 0.95 on labeled AUTO_MERGE | precision=1.0 tp=129/auto=129 recall=0.9627 | [PASS] |
+| OLA-02 | REQ-02 | zero holdout false merges | holdout_different=6 false_merges=0 | [PASS] |
+| OLA-03 | REQ-03 | uncertain -> HUMAN_REVIEW | mis_routed=0 | [PASS] |
+| OLA-04 | REQ-04 | change evidence completeness | total=60 missing=0 | [PASS] |
+| OLA-05 | REQ-05 | sensitive-field approval | sensitive=30 held=30 | [PASS] |
+| OLA-06 | REQ-06 | audit completeness | pairs=160 changes=60 uncovered=0 | [PASS] |
+| OLA-07 | REQ-07 | DQ visibility | sources=4 | [PASS] |
+| OLA-08 | REQ-08 | written trail | missing=0 | [PASS] |
 
 ## Raw payload
 
