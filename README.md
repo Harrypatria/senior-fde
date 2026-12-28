@@ -122,11 +122,11 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 | Showcase | Domain | Proof | Folder |
 | :-- | :-- | :-- | :-- |
 | **Invoice ERP Posting** | Finance Ops | 7/7 OLA · 28 rows | [`examples/invoice-erp-posting/`](examples/invoice-erp-posting/) |
-| **Customer Master DQ** | Master Data | 258 recs · 160 pairs | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
-| **Energy Ops GraphRAG** | Energy Ops | 50 entities · 66 edges | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
-| **Heavy Fleet TTF** | Industrial | 4 REQs · 3 UMLs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
-| **Retail Supply Risk** | Retail | Multi-node stock | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
-| **CRM Thread Triage** | Revenue Ops | 25 B2B accounts | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
+| **Customer Master DQ** | Master Data | 8/8 OLA · 258 recs · 160 pairs · 0 false merges | [`examples/customer-master-data-quality/`](examples/customer-master-data-quality/) |
+| **Energy Ops GraphRAG** | Energy Ops | 50 entities · 66 edges · flat vs graph recall | [`examples/energy-ops-graphrag/`](examples/energy-ops-graphrag/) |
+| **Heavy Fleet TTF** | Industrial | 24 runs · 12 censored · median TTF 6,800h | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
+| **Retail Supply Risk** | Retail | 20 POs · p50 5.0d · 35% censored share | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
+| **CRM Thread Triage** | Revenue Ops | 28 threads · 24/28 intent · 0 unauthorised writes | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
 | **Healthcare Prior Auth** | Payer / Clinical | 7/7 OLA · 40 reqs · 0 unauthorised | [`examples/healthcare-prior-authorisation/`](examples/healthcare-prior-authorisation/) |
 
 </details>
