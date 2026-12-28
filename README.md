@@ -124,6 +124,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Unreleased:** `smoke_test.py` now exits `1` when a checked endpoint is broken. Only a 404 on a built-in default route is skipped.
 
+**Unreleased:** the `09-HANDOFF` gate now rejects a `VERIFICATION.md` that still reports FAIL.
+
 <details>
 <summary><strong>Showcases (7)</strong></summary>
 

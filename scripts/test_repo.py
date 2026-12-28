@@ -217,6 +217,29 @@ def check_completion_gate_marker_matching() -> list[str]:
     return errors
 
 
+def check_completion_gate_rejects_fail_rows() -> list[str]:
+    """Negative: a FAIL verdict must block 09-HANDOFF even if [PASS] rows exist."""
+    errors: list[str] = []
+    reports = (
+        "| REQ-01 | [PASS] |\n| REQ-04 | [FAIL] |\n",
+        "[PASS] smoke\n| REQ-04 | SYS-04 | scenario | FAIL |\n",
+        "[PASS] smoke\n**Overall**: FAIL\n",
+    )
+    for report in reports:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "ff"
+            docs.mkdir()
+            _clone_showcase(docs)
+            (docs / "STATE.md").write_text(
+                "# State\n- **Current Phase**: 08-VERIFY\n", encoding="utf-8"
+            )
+            (docs / "VERIFICATION.md").write_text(report, encoding="utf-8")
+            proc = _run_validate(docs, target_phase="09-HANDOFF")
+            if proc.returncode == 0 or "reports FAIL" not in proc.stdout:
+                errors.append(f"FAIL verdict not blocked for {report!r}: {proc.stdout!r}")
+    return errors
+
+
 def check_sys_in_plan_enforced() -> list[str]:
     """Negative: a SYS-XX declared in SRD but absent from PLAN must fail the gate.
 
@@ -321,6 +344,7 @@ CHECKS = [
     ("spec gate negative (missing PLAN.md blocks 07-MVP)", check_missing_plan_blocks_mvp),
     ("completion gate rejects 'deferred' VERIFICATION", check_completion_gate_rejects_deferred),
     ("completion gate matches open markers as whole words", check_completion_gate_marker_matching),
+    ("completion gate rejects FAIL verdicts", check_completion_gate_rejects_fail_rows),
     ("SYS-in-PLAN traceability enforced", check_sys_in_plan_enforced),
     ("rate-limit drift (3+ values) blocked", check_rate_limit_drift_blocked),
     ("smoke test fails on a broken endpoint", check_smoke_test_reports_failures),
