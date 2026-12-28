@@ -6,7 +6,7 @@
 //   npx github:Harrypatria/senior-fde install    # install (explicit)
 //   npx github:Harrypatria/senior-fde --help
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, symlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, symlinkSync, realpathSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -74,11 +74,15 @@ function countFiles(dir) {
   return n;
 }
 
-function mirror(target, srcSkills) {
+function mirror(target, srcSkills, force) {
   for (const dir of [".claude/skills", ".agents/skills"]) {
     const mirrorPath = join(target, dir);
     mkdirSync(dirname(mirrorPath), { recursive: true });
-    if (existsSync(mirrorPath)) continue;
+    if (existsSync(mirrorPath)) {
+      // Already our symlink: nothing to do. Otherwise it holds the user's own skills: add ours beside them.
+      if (realpathSync(mirrorPath) !== realpathSync(srcSkills)) copyTree(srcSkills, mirrorPath, force);
+      continue;
+    }
     try {
       symlinkSync(srcSkills, mirrorPath, "dir");
     } catch {
@@ -111,7 +115,7 @@ function install(args) {
     const st = statSync(srcPath);
     copied += st.isDirectory() ? countFiles(srcPath) : 1;
   }
-  mirror(target, join(target, "skills"));
+  mirror(target, join(target, "skills"), force);
   console.log(`[OK] senior-fde installed into ${target}`);
   console.log(`     skills=${readdirSync(join(target, "skills")).filter(d => d.startsWith("senior-fde") || d === "using-senior-fde").length}  files_touched=${copied}`);
   console.log(`     mirrors: .claude/skills, .agents/skills`);
