@@ -120,6 +120,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Unreleased:** the installer now adds its skills to an existing `.claude/skills` or `.agents/skills` folder instead of skipping it.
 
+**Unreleased:** the `09-HANDOFF` gate now matches `deferred` / `TBD` / `pending` as whole words in any case.
+
 <details>
 <summary><strong>Showcases (7)</strong></summary>
 
