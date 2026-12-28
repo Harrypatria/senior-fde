@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import sqlite3
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -22,6 +23,9 @@ import streamlit as st
 import db as dbm
 from changes import SENSITIVE_FIELDS, classify_change
 from linkage import recommend, score_pair
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from mvp import main as api  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 EVAL = Path(__file__).resolve().parent.parent / "evaluation"
@@ -185,93 +189,33 @@ clabels = _change_labels()
 
 
 # ---------------------------------------------------------------------------
-# OLA computation (same rules as scripts/verify_quality.py)
+# OLA scorecard (computed by the API module, as in scripts/verify_quality.py)
 # ---------------------------------------------------------------------------
 
+@st.cache_data(show_spinner="Computing the OLA scorecard...")
 def compute_olas() -> list[dict]:
-    rec_by = {r["pair_id"]: r for r in linkage_rows}
-    dec_by = {r["change_request_id"]: r for r in change_rows}
-
-    # OLA-01 precision on AUTO_MERGE among labeled pairs
-    auto = [p for p in rec_by if rec_by[p]["recommendation"] == "AUTO_MERGE" and p in plabels]
-    tp = sum(1 for p in auto if plabels[p]["gold_relationship"] == "same_entity")
-    precision = tp / len(auto) if auto else 0.0
-    labeled_same = [p for p in plabels if plabels[p]["gold_relationship"] == "same_entity"]
-    recall = sum(1 for p in labeled_same if rec_by.get(p, {}).get("recommendation") == "AUTO_MERGE") / len(labeled_same)
-
-    # OLA-02 zero holdout false merges
-    holdout_diff = [p for p in plabels
-                    if plabels[p]["evaluation_split"] == "holdout"
-                    and plabels[p]["gold_relationship"] == "different_entity"]
-    false_merges = [p for p in holdout_diff if rec_by.get(p, {}).get("recommendation") == "AUTO_MERGE"]
-
-    # OLA-03 uncertain cases routed to human review
-    # A pair below AUTO_MERGE threshold and without a hard veto should be HUMAN_REVIEW,
-    # except NO_MATCH vetos. We measure: among in-band, same-entity labeled pairs that
-    # are not AUTO_MERGE, how many land on HUMAN_REVIEW vs NO_MATCH.
-    uncertain = [p for p in plabels
-                 if plabels[p]["gold_relationship"] == "same_entity"
-                 and rec_by.get(p, {}).get("recommendation") != "AUTO_MERGE"]
-    routed = sum(1 for p in uncertain if rec_by.get(p, {}).get("recommendation") == "HUMAN_REVIEW")
-    route_rate = routed / len(uncertain) if uncertain else 1.0
-
-    # OLA-04 every change decision carries current+proposed+source+evidence+rationale
-    missing = [d["change_request_id"] for d in change_rows
-               if not (d["current"] and d["proposed"] and d["preferred_source"]
-                       and d["evidence"] and d["rationale"])]
-
-    # OLA-05 all sensitive requests held for approval
-    sensitive = [d for d in change_rows if d["is_sensitive"]]
-    held = [d for d in sensitive if d["disposition"] == "HOLD_FOR_APPROVAL"]
-
-    # OLA-06 audit coverage
-    audit_total = dbm.audit_count()
-
-    # OLA-07 DQ visibility
-    missing_by_system: dict[tuple[str, str], int] = {}
-    for r in records.values():
-        for k, v in r.items():
-            if k in ("source_record_id", "source_system", "source_customer_id",
-                     "source_notes", "created_at", "updated_at", "record_owner"):
-                continue
-            if not (v or "").strip():
-                missing_by_system[(r["source_system"], k)] = missing_by_system.get((r["source_system"], k), 0) + 1
-
-    # OLA-08 written trail: assume present (checked by validate_spec.py)
-    return [
-        {"ola": "OLA-01 precision",
-         "target": "precision >= 0.95 on labeled AUTO_MERGE",
-         "value": f"{precision:.3f}  (recall {recall:.3f})",
-         "pass": precision >= 0.95},
-        {"ola": "OLA-02 holdout false-merges",
-         "target": "0 false merges among holdout different-entity pairs",
-         "value": f"{len(false_merges)} / {len(holdout_diff)}",
-         "pass": not false_merges},
-        {"ola": "OLA-03 uncertain routing",
-         "target": ">= 95% of same-entity-but-not-auto pairs land on HUMAN_REVIEW",
-         "value": f"{routed} / {len(uncertain)} ({route_rate*100:.0f}%)",
-         "pass": route_rate >= 0.95},
-        {"ola": "OLA-04 change evidence",
-         "target": "100% of change decisions carry evidence+source+rationale",
-         "value": f"{len(change_rows) - len(missing)} / {len(change_rows)}",
-         "pass": not missing},
-        {"ola": "OLA-05 sensitive approval",
-         "target": "100% of sensitive-field requests held for approval",
-         "value": f"{len(held)} / {len(sensitive)}",
-         "pass": len(held) == len(sensitive)},
-        {"ola": "OLA-06 audit coverage",
-         "target": "audit row for every pair + change decision",
-         "value": f"{audit_total} rows",
-         "pass": audit_total >= (len(linkage_rows) + len(change_rows))},
-        {"ola": "OLA-07 DQ visibility",
-         "target": "missing counts emitted per source x field",
-         "value": f"{len(missing_by_system)} source-field pairs reported",
-         "pass": True},
-        {"ola": "OLA-08 written trail",
-         "target": "validate_spec.py --target-phase COMPLETED exits 0",
-         "value": "see STATE.md / VERIFICATION.md",
-         "pass": True},
+    api.run_linkage()
+    api.run_changes()
+    o1, o2, o3, o4, o5, o6, o7, o8 = api.verification().values()
+    rows = [
+        ("OLA-01 precision", o1,
+         f"{o1['precision']:.3f}  (recall {o1['recall_reported']:.3f})"),
+        ("OLA-02 holdout false-merges", o2,
+         f"{len(o2['false_merges'])} / {o2['holdout_different_entity_pairs']}"),
+        ("OLA-03 uncertain routing", o3,
+         f"{len(o3['mis_routed_uncertain_pairs'])} mis-routed"),
+        ("OLA-04 change evidence", o4,
+         f"{o4['total'] - len(o4['missing_any_field'])} / {o4['total']}"),
+        ("OLA-05 sensitive approval", o5,
+         f"{o5['held_for_approval']} / {o5['sensitive_requests']}"),
+        ("OLA-06 audit coverage", o6,
+         f"{o6['pairs_covered']} pairs, {o6['changes_covered']} changes, "
+         f"{len(o6['uncovered'])} uncovered"),
+        ("OLA-07 DQ visibility", o7, f"{len(o7['report'])} sources reported"),
+        ("OLA-08 written trail", o8, f"{len(o8['missing_artefacts'])} missing"),
     ]
+    return [{"ola": name, "target": o["target"], "value": value, "pass": bool(o["pass"])}
+            for name, o, value in rows]
 
 
 # ---------------------------------------------------------------------------

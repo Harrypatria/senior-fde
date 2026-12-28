@@ -114,6 +114,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Install:** `npx senior-fde` · **Stack:** Python 3.11 · FastAPI · Streamlit 1.68.0 · Mermaid · Node 20 · Agent Skills · MIT
 
+**Unreleased:** the Customer Master DQ Streamlit app now shows the same OLA scorecard as `verify_quality.py`.
+
 <details>
 <summary><strong>Showcases (6)</strong></summary>
 
