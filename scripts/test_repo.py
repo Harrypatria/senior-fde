@@ -7,6 +7,7 @@ Usage:
 """
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,34 @@ def check_broken_frontmatter_rejected() -> list[str]:
             errors.append("Negative FM test did not trigger: starts with '---'.")
             return errors
         # expected: scanner would flag missing delimiter → treat as caught.
+    return errors
+
+
+def check_installer_keeps_existing_skills() -> list[str]:
+    """Installing next to the user's own .claude/skills adds ours and keeps theirs."""
+    node = shutil.which("node")
+    if not node:
+        print("[SKIP] node not found, installer check not run")
+        return []
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        mirror = Path(tmp) / ".claude" / "skills"
+        own = mirror / "my-skill" / "SKILL.md"
+        edited = mirror / "senior-fde-brd" / "SKILL.md"
+        for path in (own, edited):
+            path.parent.mkdir(parents=True)
+            path.write_text("mine\n", encoding="utf-8")
+        for _ in range(2):
+            subprocess.run(
+                [node, str(ROOT / "cli" / "index.mjs"), "install", "--target", tmp],
+                capture_output=True, text=True, check=True,
+            )
+        for skill in SKILLS.iterdir():
+            if skill.is_dir() and not (mirror / skill.name / "SKILL.md").exists():
+                errors.append(f"{skill.name} missing from existing .claude/skills")
+        for path in (own, edited):
+            if path.read_text(encoding="utf-8") != "mine\n":
+                errors.append(f"User file overwritten without --force: {path}")
     return errors
 
 
@@ -211,6 +240,7 @@ def check_rate_limit_drift_blocked() -> list[str]:
 CHECKS = [
     ("frontmatter positive (all skills)", check_frontmatter_positive),
     ("frontmatter negative (broken SKILL.md rejected)", check_broken_frontmatter_rejected),
+    ("installer adds skills to an existing .claude/skills", check_installer_keeps_existing_skills),
     ("spec gate positive (heavy-fleet-ttf)", check_spec_gate_positive),
     ("spec gate negative (illegal phase jump blocked)", check_illegal_phase_jump_blocked),
     ("spec gate negative (missing PLAN.md blocks 07-MVP)", check_missing_plan_blocks_mvp),

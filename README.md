@@ -118,6 +118,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Unreleased:** the invoice and customer-master showcases install again (`fastapi` pinned to `0.115.12` to match Streamlit 1.68.0).
 
+**Unreleased:** the installer now adds its skills to an existing `.claude/skills` or `.agents/skills` folder instead of skipping it.
+
 <details>
 <summary><strong>Showcases (7)</strong></summary>
 
