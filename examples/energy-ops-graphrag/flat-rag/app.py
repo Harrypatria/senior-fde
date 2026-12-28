@@ -103,6 +103,8 @@ hr, [data-testid="stDividerHorizontalLine"] { border-color: var(--ink-200) !impo
 </style>
 """
 st.markdown(_CSS, unsafe_allow_html=True)
+from _shadcn import inject as _inject_shadcn
+_inject_shadcn(st)
 st.markdown('<div class="fde-brand">Track A · no FDE pipeline</div>', unsafe_allow_html=True)
 st.title("Flat RAG over downstream energy operations")
 st.caption("TF-IDF on 50 node descriptions. No graph, no multi-hop, no LLM. Baseline for comparison with Track B.")

@@ -1,44 +1,63 @@
 # Invoice Capture → ERP Posting
 
-Tutorial package for a Forward Deployed Engineer masterclass.
+28 supplier invoices (including 3 exact replays), varying layouts, mixed currencies, line-item arithmetic, PO references, and a $10k approval threshold.
 
-The customer problem is realistic: supplier invoices arrive as PDFs of
-varying quality, staff re-type data into the ERP, mistakes and
-duplicates occur, and high-value items need human review. Success is
-defined by six measurable Outcome-Level Agreements (OLAs).
+---
 
-## Contents
+## Without senior-fde
 
+A naive solution typically:
+
+- Hands the PDF to an OCR model and posts whatever it returns, so a mis-parsed `3,200.00` as `32,000.00` lands in the ERP unblocked.
+- Has no idempotency key, so every replayed invoice creates a second posting.
+- Treats a $45k capital-equipment invoice the same as a $120 stationery order, auto-posting both.
+- Writes no audit row, so the AP team cannot reconstruct which run posted which invoice.
+
+OLA-1 extraction drifts to 70–80% and the three replays produce three duplicate ERP postings.
+
+---
+
+## With senior-fde
+
+Full phase ladder gated by `validate_spec.py`. Seven REQs trace to seven SYS entries.
+
+**Engine**
+- SYS-01 confidence tiering (field-by-field)
+- SYS-02 arithmetic check (tolerance 0.05) — mismatch → blocked
+- SYS-03 PO match with normalised supplier + PO number
+- SYS-04 review router: `>= $10k` OR low-conf OR mismatch OR missing PO
+- SYS-05 idempotent ERP write keyed on `(supplier_id, invoice_number)`
+- SYS-06 single-row audit per posting attempt
+- SYS-07 scorecard reporter
+
+**Runtime evidence** (`scripts/verify_pipeline.py`):
+- OLA-1 extraction: 21/25 correct (threshold ≥ 18)
+- OLA-2 arithmetic: 5 mismatches flagged, 0 leaked to ERP
+- OLA-3 duplicates: 0 extra postings on 3 replays
+- OLA-4 holds: 10 forced-review invoices, 0 auto-post leaks
+- OLA-5 audit: 28/28 complete
+- OLA-6 spec gate: `--target-phase COMPLETED` exits 0
+
+---
+
+## Screenshot
+
+![Invoice ERP Streamlit viewer](mvp/screenshot.png)
+
+---
+
+## Run it
+
+```bash
+python -m mvp.run --data data --out out
+python scripts/verify_pipeline.py
+
+pip install -r mvp/requirements.txt
+streamlit run mvp/app.py
 ```
-invoice-erp-posting/
-├── PROBLEM_STATEMENT.txt   Customer brief + the six OLAs
-├── PRD_OVERVIEW.txt        Requirements for the engineering team
-├── INSTRUCTOR_NOTES.txt    Teaching notes (not for participants)
-├── README.md               This file
-└── data/
-    ├── README.md
-    ├── suppliers.csv
-    ├── purchase_orders.csv
-    ├── invoices.csv        25 invoices + 3 exact replays
-    └── invoice_lines.csv   Line items for arithmetic checks
-```
 
-## The six Outcome-Level Agreements
+---
 
-OLA-1  Field extraction accuracy     ≥ 18 / 20 evaluation invoices correct
-OLA-2  Arithmetic consistency        All mismatches flagged and blocked
-OLA-3  Duplicate prevention          0 extra postings on the 3 replays
-OLA-4  High-value / low-confidence   100 % held for human review
-OLA-5  Decision log completeness     Every invoice has a full log entry
-OLA-6  Spec & hand-off readiness     Written trail exists and passes checks
+## Deliverables
 
-These six counts are the acceptance gate. The verification report at the
-end of the pipeline must show them clearly.
-
-## How to use
-
-1. Read PROBLEM_STATEMENT.txt.
-2. Read PRD_OVERVIEW.txt.
-3. Inspect the four CSV files.
-4. Run the senior-fde pipeline against this folder.
-5. Open the resulting verification report and score the six OLAs.
+[STATE](STATE.md) · [DISCOVERY](DISCOVERY.md) · [RECON](RECON.md) · [BRD](BRD.md) · [SRD](SRD.md) · [UML](uml/) · [PLAN](PLAN.md) · [VERIFICATION](VERIFICATION.md) · [HANDOFF](HANDOFF.md)

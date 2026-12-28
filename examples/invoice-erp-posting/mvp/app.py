@@ -69,6 +69,8 @@ hr { border: none; border-top: 1px solid var(--ink-200); }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
+from _shadcn import inject as _inject_shadcn
+_inject_shadcn(st)
 
 
 # ---------- pipeline run (cached per DB file mtime) ----------
