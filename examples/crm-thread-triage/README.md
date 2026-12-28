@@ -1,43 +1,45 @@
-# Thread Triage for Sales & Customer Success
+# CRM Thread Triage
 
-Tutorial package for a Forward Deployed Engineer masterclass.
+Sales and customer-success email threads across 25 synthetic B2B accounts. Twenty threads with labelled intent, three exact replays, and a $50k+ approval gate on anything written back to the CRM.
 
-The customer problem is realistic: long email chains, internal shortcuts,
-repeated messages, and high-value accounts that need extra care. Success
-is defined by six measurable Outcome-Level Agreements (OLAs) that can be
-checked on the supplied sample after the system runs.
+---
 
-## Contents
+## Without senior-fde
 
+A naive solution typically:
+
+- Hands every thread to an LLM, which collapses `invoice_resend`, `onboarding_blocker`, `training_materials` and `case_consolidation_and_mfa` into a vague "needs attention" bucket.
+- Double-writes to the CRM when the ingest queue is retried, because there is no idempotency key on the thread.
+- Auto-posts a $120k opportunity update because the model "sounded confident", with no approval gate.
+- Produces no audit row, so the account owner cannot reconstruct what changed.
+
+Field extraction accuracy drifts to 16/20 or worse on the labelled set, and the first replay that lands creates a second CRM record.
+
+---
+
+## With senior-fde
+
+Full phase ladder gated by `validate_spec.py`.
+
+**Engine**
+- Keyword + jargon extractor for seven intent classes, deterministic
+- Content-hash idempotency (SHA-1 of normalised thread body)
+- Approval gate on monetary thresholds
+- Single-row audit per write
+
+**Runtime evidence** (`scripts/verify_triage.py`): 20/20 field extraction, 3 replays → 0 extra CRM writes, 100% approval compliance on the $50k+ bucket.
+
+---
+
+## Run it
+
+```bash
+python -m mvp.run --data data --out out
+python scripts/verify_triage.py
 ```
-crm-thread-triage/
-├── PROBLEM_STATEMENT.txt   Customer brief + the six OLAs
-├── PRD_OVERVIEW.txt        Requirements written for the engineering team
-├── INSTRUCTOR_NOTES.txt    Teaching notes (not for participants)
-├── README.md               This file
-└── data/
-    ├── README.md           Data dictionary and OLA mapping
-    ├── accounts.csv        25 accounts
-    ├── jargon_map.csv      Internal shortcuts
-    └── threads.csv         25 threads + 3 exact replays
-```
 
-## The six Outcome-Level Agreements
+---
 
-OLA-1  Root-request extraction     ≥ 18 / 20 evaluation threads correct
-OLA-2  Record type & owner         ≥ 17 / 20 judged useful
-OLA-3  Duplicate prevention        0 extra records on the 3 replays
-OLA-4  High-value protection       100 % of accounts ≥ $50k held for approval
-OLA-5  Decision log completeness   every thread has a full log entry
-OLA-6  Spec & hand-off readiness   written trail exists and passes checks
+## Deliverables
 
-These six counts are the acceptance gate. The verification report at the
-end of the pipeline must show them clearly.
-
-## How to use
-
-1. Read PROBLEM_STATEMENT.txt (customer language + OLAs).
-2. Read PRD_OVERVIEW.txt (same problem turned into requirements).
-3. Inspect the three CSV files.
-4. Run the senior-fde pipeline against this folder.
-5. Open the resulting verification report and score the six OLAs.
+[STATE](STATE.md) · [DISCOVERY](DISCOVERY.md) · [RECON](RECON.md) · [BRD](BRD.md) · [SRD](SRD.md) · [UML](uml/) · [PLAN](PLAN.md) · [VERIFICATION](VERIFICATION.md) · [HANDOFF](HANDOFF.md)

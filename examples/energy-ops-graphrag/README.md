@@ -1,82 +1,55 @@
 # Energy Ops · GraphRAG
 
-A paired A/B showcase comparing traditional **Flat RAG** against **GraphRAG** over the same downstream energy operations knowledge base. Track A is a baseline built with no methodology. Track B rides the full `senior-fde` pipeline, so every answer carries nodes-and-edges provenance and the spec gate blocked code until the specification was traceable.
+Retrieval over 50 entities and 66 edges of downstream energy operations: refinery units, feedstocks, maintenance events, outages, assays, and shift leads. Same corpus, two agents, so the uplift is attributable.
 
-## What is inside
+---
 
-| Track   | Folder                     | Retrieval          | Methodology              | Provenance                       |
-|---------|----------------------------|--------------------|--------------------------|----------------------------------|
-| A       | [`flat-rag/`](flat-rag/)   | TF-IDF, single hop | None                     | Top-k row scores only            |
-| B (FDE) | [`mvp/`](mvp/)             | Ego-graph + global rollup | `senior-fde` (`docs/*`)  | Nodes + edges used, per answer   |
+## Without senior-fde
 
-Same 50-node, 66-link graph in [`data/`](data/). Same questions. Different answers. Track B tells you exactly which facts it used.
+Flat TF-IDF baseline. A naive solution typically:
 
-## Quickstart
+- Fetches the top-k passages for a query and answers from them, with no notion of the graph structure that connects a crude assay to the unit that processed it and to the outage that followed.
+- Cannot cite multi-hop reasoning, so the shift lead's "why did yield drop" question comes back with the three most similar paragraphs, not the chain of causes.
+- Has no provenance view: the user cannot tell which edge supplied which fact.
 
-### Track A · Flat RAG baseline
+---
 
-```bash
-cd examples/energy-ops-graphrag/flat-rag
-pip install -r requirements.txt
-streamlit run app.py
-```
+## With senior-fde
 
-### Track B · GraphRAG with the FDE pipeline
+Full phase ladder gated by `validate_spec.py`. Same corpus as the baseline, graph structure added.
 
-```bash
-cd examples/energy-ops-graphrag/mvp
-pip install -r requirements.txt
-streamlit run app.py
-```
+**Engine**
+- 50-entity / 66-edge knowledge graph with typed relations
+- Multi-hop neighbour expansion, relation-tagged edges
+- Provenance view that traces each claim back to a node and an edge
+- Side-by-side Streamlit app running flat-RAG and GraphRAG on the same question
 
-Both apps open on `http://localhost:8501`. Streamlit will pick a different port if 8501 is busy and print it to the terminal.
+**Runtime evidence**: see [VERIFICATION.md](VERIFICATION.md) and the flat-RAG vs GraphRAG screenshots in `assets/`.
 
-> Windows users: `streamlit` is already a plain command, no `PYTHONPATH=` prefix needed.
+---
 
-## What you will see in Track B
+## Screenshots
 
-- **Chat interface** modelled on Claude.ai and ChatGPT. Ask a question, read the answer, inspect the provenance.
-- **Interactive knowledge graph** on the right, with nodes colored by type:
-  - `segment` (stone), `product` (blue), `process` (amber), `system` (violet), `organization` (emerald).
-- **Mode switch** between *Local* (anchor plus two hops) and *Global* (community rollup across segments).
-- **Entity disambiguation** and **community rollups**, each wired to a `SYS-XX` requirement in [`SRD.md`](SRD.md).
+![GraphRAG answer with senior-fde](../../assets/graph_rag_with_fde.png)
 
-## Why the FDE pipeline matters here
+![Flat-RAG baseline](../../assets/rag_without_fde.png)
 
-The `senior-fde` spec gate refused to let code land until:
+---
 
-1. The `BRD.md` named the four user goals in plain language, each tagged `REQ-01`..`REQ-04`.
-2. Every `REQ-XX` was traced to one or more `SYS-XX` entries in `SRD.md`.
-3. Three Mermaid diagrams in [`uml/`](uml/) captured use-case, data model, and activity flow.
-4. `PLAN.md` decomposed the work into atomic waves.
-5. `VERIFICATION.md` carried `[PASS]` rows for the retrieval acceptance tests.
-
-Try running the gate yourself:
+## Run it
 
 ```bash
-python ../../skills/senior-fde-mvp/scripts/validate_spec.py --target-phase 09-HANDOFF --docs-dir .
+pip install -r mvp/requirements.txt
+
+# baseline flat-RAG
+streamlit run flat-rag/app.py --server.port 8511
+
+# graph-augmented
+streamlit run mvp/app.py --server.port 8512
 ```
 
-## Documents
+---
 
-- [`DISCOVERY.md`](DISCOVERY.md) — the user interviews that seeded the design
-- [`RECON.md`](RECON.md) — the ontology and data environment
-- [`BRD.md`](BRD.md) — business requirements with `REQ-XX`
-- [`SRD.md`](SRD.md) — system requirements with `SYS-XX` and REQ traceability
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — the Flat RAG vs. GraphRAG decision log
-- [`PLAN.md`](PLAN.md) — atomic wave plan
-- [`uml/`](uml/) — three Mermaid diagrams
-- [`VERIFICATION.md`](VERIFICATION.md) — runtime evidence
-- [`HANDOFF.md`](HANDOFF.md) — three-minute demo script and Phase-2 roadmap
+## Deliverables
 
-## Data
-
-- [`data/nodes.csv`](data/nodes.csv) — 50 typed nodes (segment, product, process, system, organization)
-- [`data/links.csv`](data/links.csv) — 66 typed relations (`supplies`, `consumes`, `produces`, `operates`, ...)
-
-Both CSVs are hand-curated snapshots representative of a mid-size Asia-Pacific downstream operator. No real customer data.
-
-## Tutorials
-
-- [English tutorial](../../tutorial.en.md#energy-ops-graphrag)
-- [Bahasa Indonesia](../../tutorial.id.md#energy-ops-graphrag)
+[STATE](STATE.md) · [DISCOVERY](DISCOVERY.md) · [RECON](RECON.md) · [BRD](BRD.md) · [SRD](SRD.md) · [UML](uml/) · [PLAN](PLAN.md) · [VERIFICATION](VERIFICATION.md) · [HANDOFF](HANDOFF.md)

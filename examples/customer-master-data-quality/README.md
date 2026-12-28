@@ -1,24 +1,55 @@
-# Customer and Master Data Quality Resolution
+# Customer and Master Data Quality
 
-**Senior FDE masterclass case | Use case 9**
+Four-source B2B customer master: CRM, billing, support, and a CS-owned spreadsheet. 258 records, 160 labelled candidate pairs, sensitive-field changes behind an approval queue.
 
-A B2B company has customer records spread across CRM, billing, support and customer-success spreadsheets. Some records may refer to the same organisation; others only look similar. Staff need evidence-backed recommendations and safe review controls before linking or correcting records.
+---
 
-## Start here
-1. Read `PROBLEM_STATEMENT.txt` as the customer's initial brief.
-2. Read `PRD_OVERVIEW.txt` as preliminary context, not an approved specification.
-3. Inspect `data/README.md` and all source CSVs.
-4. Read `INSTRUCTOR_NOTES.txt` only when teaching.
-5. Use `RUN_WITH_SENIOR_FDE.txt` to run the repository workflow.
+## Without senior-fde
 
-## Contents
-- `data/source_records.csv` — 258 synthetic source records.
-- `data/candidate_pairs.csv` — 160 candidate pairs.
-- `data/change_requests.csv` — 60 proposed field changes.
-- `data/field_source_rules.csv` — proposed source-trust guidance.
-- `evaluation/record_entity_truth.csv` — instructor-only entity mapping.
-- `evaluation/pair_labels.csv` — pair-level expected relationships.
-- `evaluation/change_request_labels.csv` — expected change-request dispositions.
+A naive solution typically:
 
-## Important
-All data is synthetic. Evaluation labels must not be loaded into runtime decision logic. The exercise can demonstrate matching, false-merge safeguards, evidence handling and auditability; it cannot establish production accuracy, legal identity or time savings.
+- Trains an LLM "entity resolver" that collapses `Silverfern UK` into `Silverfern USA` because the common name matches, even though postcodes conflict and no shared tax ID supports the merge.
+- Writes changes to the authoritative record by whichever source arrived last, so a billing address edit silently overwrites what support just corrected.
+- Treats tax ID and legal entity the same as a phone number, with no approval gate.
+- Produces no field-source rationale, so the owner cannot answer "why did this value change".
+
+OLA-1 precision drifts to ~0.985, which sounds high but means false merges are leaking to production master.
+
+---
+
+## With senior-fde
+
+Full phase ladder gated by `validate_spec.py`. Eight REQs trace to eight SYS entries.
+
+**Engine**
+- Deterministic trigram-Jaccard pair scoring (`normalize_name` strips legal forms; `domain_root` normalises email domains)
+- Hard veto on tax ID / country / domain conflict; **soft** veto when postcodes conflict without tax-ID support → `HUMAN_REVIEW`
+- Evidence-tier classifier for change proposals (STRONG / WEAK / sensitive)
+- Approval queue for sensitive fields (tax ID, legal entity, bank)
+- Append-only audit across every merge and every field change
+
+**Runtime evidence** (`scripts/verify_quality.py`): precision 1.000, recall 0.963, 0 holdout false merges, 30/30 sensitive fields held for approval, 100% audit coverage.
+
+---
+
+## Screenshot
+
+![CMDQ Streamlit viewer](mvp/screenshot.png)
+
+---
+
+## Run it
+
+```bash
+python -m mvp.run --data data --out out
+python scripts/verify_quality.py
+
+pip install -r mvp/requirements.txt
+streamlit run mvp/app.py
+```
+
+---
+
+## Deliverables
+
+[STATE](STATE.md) · [DISCOVERY](DISCOVERY.md) · [RECON](RECON.md) · [BRD](BRD.md) · [SRD](SRD.md) · [UML](uml/) · [PLAN](PLAN.md) · [VERIFICATION](VERIFICATION.md) · [HANDOFF](HANDOFF.md)

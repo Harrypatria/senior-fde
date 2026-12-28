@@ -1,0 +1,7 @@
+user_id,role,can_view_clinical,can_approve,can_submit,active
+USR-01,intake_coordinator,no,no,no,yes
+USR-02,utilisation_nurse,yes,yes,no,yes
+USR-03,physician_reviewer,yes,yes,no,yes
+USR-04,submission_specialist,no,no,yes,yes
+USR-05,billing_clerk,no,no,no,yes
+USR-06,utilisation_nurse,yes,yes,no,no

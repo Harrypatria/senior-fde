@@ -1,0 +1,17 @@
+PRODUCT REQUIREMENTS OVERVIEW (preliminary, not approved)
+
+Users: intake coordinator, utilisation nurse, physician reviewer, submission specialist, billing clerk.
+
+REQ-01 Import the CSV sources and report schema and reference errors.
+REQ-02 Match patient to payer eligibility and explain any failure.
+REQ-03 Select the policy version by plan, procedure and service date.
+REQ-04 Extract criterion values from document text, keeping the source document.
+REQ-05 Evaluate rules deterministically and record the result of each.
+REQ-06 List missing, out-of-date and conflicting evidence.
+REQ-07 Detect duplicate requests.
+REQ-08 Enforce role permissions for viewing, approving and submitting.
+REQ-09 Keep an append-only audit trail.
+REQ-10 Provide a case review screen and the outputs in OUTPUT_CONTRACT.md.
+
+Non-functional: runs locally without an API key; no real patient data; each role sees only what it needs.
+Any use of a language model must be optional, labelled, and unable to change a rule result or approve anything.

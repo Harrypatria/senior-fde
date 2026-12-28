@@ -1,0 +1,11 @@
+INSTRUCTOR NOTES. Never give these, or evaluation/, to either build.
+
+Case mix (40): 8 complete; 4 not required; 6 missing or out-of-date document; 4 coverage (ended, terminated, suspended, not yet started); 4 identity (date of birth, last name, another member, unknown member); 4 version boundary (2 threshold change, 2 new document); 4 conflicting evidence; 3 duplicates; 3 complete cases with unauthorised attempts.
+
+Traps: the provider coverage record says ACTIVE when the payer does not; payer last names are sometimes upper case; old documents hold contradicting values and must be ignored; notes contain unrelated numbers ("Follow-up in 6 weeks"); negated imaging statements; a submit attempted before any approval.
+
+Demo: show one complete case, one version-boundary case, one conflict case and one refused action, side by side. Then show the score tables.
+
+Scoring: python3 evaluation/score.py --data data --out <run output folder>
+Holdout (new cases, new note wording): add the flag --expected evaluation/holdout and use --data evaluation/holdout/data
+The scorer measures agreement with synthetic rules, not clinical or regulatory correctness.
