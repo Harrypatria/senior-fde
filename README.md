@@ -18,7 +18,7 @@
   <a href="https://github.com/Harrypatria/senior-fde/stargazers"><strong>Star</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/fork"><strong>Fork</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/blob/main/CONTRIBUTING.md"><strong>Contribute</strong></a> ·
-  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.3"><strong>v1.2.3</strong></a>
+  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.8"><strong>v1.2.8</strong></a>
 </p>
 
 <p align="center">
@@ -26,6 +26,8 @@
     <img src="assets/repo-timeline-scurve.svg" alt="Senior FDE Pipeline Chronicle" width="100%" />
   </a>
 </p>
+
+> **Release — v1.2.8 (2026-12-28).** Every showcase now embeds its live Streamlit viewer screenshot in its README, with a caption summarising the measured numbers. Completes parity across all seven cases (CRM, Heavy Fleet, Retail join Customer Master DQ, Invoice ERP, Healthcare, GraphRAG). Shadcn-inspired theme shared across all viewers via a small `_shadcn.py` injector. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.8) · `npx senior-fde@1.2.8 install`
 
 ## Same question. Two agents. One spec gate.
 
