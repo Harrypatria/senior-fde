@@ -115,7 +115,7 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 **Install:** `npx senior-fde` · **Stack:** Python 3.11 · FastAPI · Streamlit 1.68.0 · Mermaid · Node 20 · Agent Skills · MIT
 
 <details>
-<summary><strong>Showcases (6)</strong></summary>
+<summary><strong>Showcases (7)</strong></summary>
 
 <br/>
 
@@ -127,6 +127,7 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 | **Heavy Fleet TTF** | Industrial | 4 REQs · 3 UMLs | [`examples/heavy-fleet-ttf/`](examples/heavy-fleet-ttf/) |
 | **Retail Supply Risk** | Retail | Multi-node stock | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **CRM Thread Triage** | Revenue Ops | 25 B2B accounts | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
+| **Healthcare Prior Auth** | Payer / Clinical | 7/7 OLA · 40 reqs · 0 unauthorised | [`examples/healthcare-prior-authorisation/`](examples/healthcare-prior-authorisation/) |
 
 </details>
 

@@ -1,0 +1,32 @@
+flowchart TD
+  A[Load CSVs] --> B{R1 Duplicate?}
+  B -- yes --> Z1[DUPLICATE]
+  B -- no --> C{R2 Identity ok?}
+  C -- no --> Z2[CANNOT_DETERMINE identity]
+  C -- yes --> D{R3 Coverage ok?}
+  D -- no --> Z3[CANNOT_DETERMINE coverage]
+  D -- yes --> E[R4 Pick policy version]
+  E --> F{PA required?}
+  F -- no --> Z4[NOT_REQUIRED]
+  F -- yes --> G[R5 Document gate]
+  G --> H{Missing or stale docs?}
+  H -- yes --> Z5[NEEDS_INFORMATION doc types]
+  H -- no --> I[Extract criterion values]
+  I --> J{R6 In-date docs conflict?}
+  J -- yes --> Z6[NEEDS_INFORMATION conflict fields]
+  J -- no --> K{R7 All criteria met?}
+  K -- no --> Z7[NEEDS_INFORMATION unmet fields]
+  K -- yes --> Z8[READY_FOR_REVIEW]
+
+  Z1 --> AU[Audit write]
+  Z2 --> AU
+  Z3 --> AU
+  Z4 --> AU
+  Z5 --> AU
+  Z6 --> AU
+  Z7 --> AU
+  Z8 --> AU
+
+  ACT[Process actions.csv] --> AG{Role allowed?}
+  AG -- yes --> AU
+  AG -- no --> AU

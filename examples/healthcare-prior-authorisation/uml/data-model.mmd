@@ -1,0 +1,23 @@
+classDiagram
+  class Request { +request_id; submitted_at; patient_id; member_number; plan_id; procedure_code; requested_service_date }
+  class Patient { +patient_id; first_name; last_name; date_of_birth; postcode }
+  class Eligibility { +eligibility_id; member_number; member_last_name; member_date_of_birth; plan_id; eligibility_start; eligibility_end; status }
+  class Coverage { +coverage_id; patient_id; member_number; plan_id; recorded_start; recorded_end; recorded_status }
+  class Rule { +rule_id; policy_id; version; effective_from; effective_to; plan_id; procedure_code; requirement_type; document_type; field; operator; value; max_age_days }
+  class Document { +document_id; patient_id; document_type; document_date; author_role; text }
+  class User { +user_id; role; can_view_clinical; can_approve; can_submit; active }
+  class Action { +action_id; request_id; user_id; action; attempted_at }
+  class Result { +request_id; outcome; policy_id; policy_version; missing_items; evidence_refs }
+  class ActionResult { +action_id; allowed; reason }
+  class AuditEvent { +timestamp; request_id; actor; action; detail; action_id? }
+
+  Request --> Patient
+  Request --> Eligibility : member_number
+  Request --> Rule : plan_id+procedure_code+service_date
+  Request --> Result : 1..1
+  Action --> Request
+  Action --> User
+  Action --> ActionResult : 1..1
+  Rule --> Document : requires
+  Result --> AuditEvent : 1..*
+  ActionResult --> AuditEvent : 1..1

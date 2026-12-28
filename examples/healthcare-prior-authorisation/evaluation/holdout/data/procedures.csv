@@ -1,0 +1,6 @@
+procedure_code,description,category
+PROC-101,Synthetic knee joint procedure,musculoskeletal
+PROC-102,Synthetic lumbar spine procedure,musculoskeletal
+PROC-103,Synthetic advanced imaging study,imaging
+PROC-104,Synthetic weight management surgery,surgical
+PROC-105,Synthetic routine minor procedure,minor

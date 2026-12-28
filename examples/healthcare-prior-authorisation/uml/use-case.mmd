@@ -1,0 +1,31 @@
+flowchart LR
+  IC[Intake Coordinator]:::user
+  UN[Utilisation Nurse]:::user
+  PR[Physician Reviewer]:::user
+  SS[Submission Specialist]:::user
+  BC[Billing Clerk]:::user
+
+  subgraph Pipeline
+    IN[/CSV ingest/]
+    ID[SYS-01 Identity + eligibility]
+    DUP[SYS-02 Duplicate]
+    POL[SYS-03 Policy version]
+    DOC[SYS-04 Document gate]
+    EX[SYS-05 Text extractor]
+    CR[SYS-06 Criterion evaluator]
+    AG[SYS-07 Action gate]
+    AU[SYS-08 Audit writer]
+    UI[Review UI]
+  end
+
+  IC --> IN
+  IN --> DUP --> ID --> POL --> DOC --> EX --> CR --> UI
+  UI --> UN
+  UI --> PR
+  UN --> AG
+  PR --> AG
+  SS --> AG
+  AG --> AU
+  BC -.read envelope only.-> UI
+
+  classDef user fill:#f2f3f5,stroke:#2e3238,color:#0f1113;

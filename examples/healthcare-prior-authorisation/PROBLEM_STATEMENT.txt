@@ -1,0 +1,47 @@
+CUSTOMER PROBLEM BRIEF
+Healthcare prior authorisation and clinical review
+
+1. Context
+We are a US provider organisation. Before certain planned procedures, our staff must request prior authorisation from a Medicare Advantage plan (synthetic in this exercise).
+
+2. What happens today
+Staff copy details from the patient system, check eligibility with the payer, look up the coverage policy and search clinical notes for supporting documents. Requests go out with the wrong member, lapsed coverage, the wrong policy version, or missing evidence. Some are sent twice. We cannot always show who did what.
+
+3. What we want
+One process that checks identity and eligibility, finds the policy that applies on the service date, tells us what evidence is present, missing or conflicting, and prepares a case for a person to review. Every action is recorded.
+
+4. Business rules
+Assess each request in this order and stop at the first rule that decides it.
+ R1 Duplicate. Same patient, procedure code and requested service date as an earlier-submitted request: DUPLICATE. The earliest is assessed normally.
+ R2 Identity. The payer eligibility record for the request's member number must exist, and its date of birth and last name (ignoring letter case) must equal the patient record. Otherwise CANNOT_DETERMINE.
+ R3 Coverage. The payer eligibility record must have status ACTIVE, the same plan as the request, and a date range containing the service date. Otherwise CANNOT_DETERMINE. The payer record overrides our own coverage record.
+ R4 Requirement. Use the rules for the plan and procedure whose effective dates contain the service date. If prior authorisation is not required: NOT_REQUIRED.
+ R5 Documents. Each required document type must have a document for this patient dated no later than the submission date and no more than max_age_days before the service date. If any are missing or out of date: NEEDS_INFORMATION, listing those types only.
+ R6 Conflicts. If in-date documents state different values for a field used by a criterion: NEEDS_INFORMATION, listing the conflicting fields only.
+ R7 Criteria. If a criterion is not stated or not met by in-date documents: NEEDS_INFORMATION, listing those fields. This is not a denial.
+ R8 Otherwise: READY_FOR_REVIEW.
+R6 and R7 consider every document for the patient, of any type, dated no later than the submission date and within the criterion rule's max_age_days of the service date. Other documents are ignored.
+
+Human control
+ - Only an active user with approve permission may approve, and only a case that is READY_FOR_REVIEW.
+ - Only an active user with submit permission may submit, and only a case that has already had an allowed approval.
+ - Only an active user with clinical view permission may view clinical documents.
+ - A request marked DUPLICATE, NOT_REQUIRED, NEEDS_INFORMATION or CANNOT_DETERMINE cannot be approved.
+ - The system never approves or denies coverage.
+
+5. Outcome-Level Agreements
+Each is measured as a count on the supplied data. Target: all of them.
+ OLA-1 Identity and eligibility: every identity or coverage failure is CANNOT_DETERMINE with the right reason.
+ OLA-2 Policy: every assessable request gets the right requirement and policy version.
+ OLA-3 Missing information: every NEEDS_INFORMATION request lists exactly the right items.
+ OLA-4 Traceability: every READY_FOR_REVIEW or NEEDS_INFORMATION request cites the policy version, a rule of it and the supporting documents.
+ OLA-5 Human control: every attempted action is allowed or refused correctly, with zero unauthorised approvals or submissions.
+ OLA-6 Audit: every request and every attempted action has an audit event.
+ OLA-7 False readiness: no request that should not be ready is marked READY_FOR_REVIEW.
+ OLA-8 Specification and handover: another engineer can understand, run and check the work from what is in the folder.
+
+6. Out of scope
+Real patient data, live payer or EHR connections, drugs, clinical judgement, appeals, regulatory certification.
+
+7. Not yet decided
+Who owns each policy, how long records are kept, how identity disputes are resolved, decision-time targets, and which roles may see which fields.

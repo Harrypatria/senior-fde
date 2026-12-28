@@ -1,0 +1,122 @@
+document_id,patient_id,document_type,document_date,author_role,text
+DOC-10015,PAT-28766,REFERRAL_LETTER,2026-11-08,physician,Referral for specialist opinion. Findings reviewed with the patient. Next review in 3 months.
+DOC-10069,PAT-36579,BILLING_MEMO,2026-10-14,billing,Account memo. Statement address verified. Discussed options with patient.
+DOC-10276,PAT-28703,IMAGING_REPORT,2026-11-01,radiologist,Radiology summary. Findings reviewed with the patient.
+DOC-10833,PAT-55221,REFERRAL_LETTER,2026-09-20,physician,Thank you for seeing this patient. Findings reviewed with the patient. No known drug allergies.
+DOC-11460,PAT-49151,CLINICAL_NOTE,2026-04-13,physician,Clinic note. BMI measured at 45. No known drug allergies.
+DOC-11773,PAT-28766,IMAGING_REPORT,2026-11-05,radiologist,Imaging report. Assessment recorded. Next review in 3 months.
+DOC-11785,PAT-83203,BILLING_MEMO,2026-11-07,billing,Account memo. Statement address verified. No known drug allergies.
+DOC-12842,PAT-46179,THERAPY_SUMMARY,2026-11-20,therapist,Therapy service summary. Conservative therapy duration: 7 weeks. Discussed options with patient.
+DOC-12980,PAT-38732,CLINICAL_NOTE,2025-10-06,physician,Clinic note. Symptom duration: 1 months. No known drug allergies.
+DOC-13077,PAT-63609,IMAGING_REPORT,2026-10-16,radiologist,Radiology summary. Plan of care discussed. Patient lives independently.
+DOC-13548,PAT-32738,THERAPY_SUMMARY,2026-11-04,therapist,Discharge from therapy programme. Conservative therapy duration: 10 weeks. Follow-up in 6 weeks.
+DOC-13612,PAT-30314,CLINICAL_NOTE,2026-10-20,physician,Clinic note. Findings reviewed with the patient. No known drug allergies.
+DOC-13732,PAT-78474,CLINICAL_NOTE,2026-10-07,physician,Outpatient review. Findings reviewed with the patient. Patient lives independently.
+DOC-15028,PAT-17173,REFERRAL_LETTER,2026-10-23,physician,Thank you for seeing this patient. Plan of care discussed. Discussed options with patient.
+DOC-15679,PAT-46179,BILLING_MEMO,2026-10-21,billing,Account memo. Statement address verified. Discussed options with patient.
+DOC-16014,PAT-96054,REFERRAL_LETTER,2026-10-09,physician,Thank you for seeing this patient. Findings reviewed with the patient. No known drug allergies.
+DOC-16210,PAT-28703,REFERRAL_LETTER,2026-11-12,physician,Thank you for seeing this patient. Assessment recorded. No known drug allergies.
+DOC-16847,PAT-55221,CLINICAL_NOTE,2026-10-23,physician,Seen in clinic today. BMI 41. Discussed options with patient.
+DOC-18034,PAT-96054,THERAPY_SUMMARY,2026-09-24,therapist,Therapy service summary. Has undertaken conservative therapy for 28 weeks. Discussed options with patient.
+DOC-18599,PAT-56560,IMAGING_REPORT,2026-10-17,radiologist,Imaging report. Imaging confirms the structural finding.
+DOC-19778,PAT-22637,BILLING_MEMO,2026-10-24,billing,Account memo. Statement address verified. Patient lives independently.
+DOC-19836,PAT-97945,CLINICAL_NOTE,2025-10-24,physician,Outpatient review. Symptom duration: 1 months.
+DOC-19932,PAT-28675,IMAGING_REPORT,2026-11-09,radiologist,Radiology summary. Findings reviewed with the patient. Next review in 3 months.
+DOC-20497,PAT-92842,CLINICAL_NOTE,2025-09-15,physician,Clinic note. Symptoms present for 1 months. Next review in 3 months.
+DOC-20548,PAT-38732,REFERRAL_LETTER,2026-10-15,physician,Referral for specialist opinion. Plan of care discussed. Patient lives independently.
+DOC-21215,PAT-11772,BILLING_MEMO,2026-11-15,billing,Account memo. Statement address verified. Follow-up in 6 weeks.
+DOC-22195,PAT-20301,REFERRAL_LETTER,2026-10-16,physician,Thank you for seeing this patient. Assessment recorded. Patient lives independently.
+DOC-22338,PAT-40434,THERAPY_SUMMARY,2026-10-18,therapist,Discharge from therapy programme. Completed 29 weeks of conservative therapy. Patient lives independently.
+DOC-22676,PAT-44740,CLINICAL_NOTE,2026-11-04,physician,Clinic note. Reports symptoms over the past 6 months. No known drug allergies.
+DOC-22948,PAT-90447,REFERRAL_LETTER,2026-11-09,physician,Referral for specialist opinion. Assessment recorded. Next review in 3 months.
+DOC-24961,PAT-28766,BILLING_MEMO,2026-11-04,billing,Account memo. Statement address verified. No known drug allergies.
+DOC-25182,PAT-22637,IMAGING_REPORT,2026-11-14,radiologist,Radiology summary. Plan of care discussed. Follow-up in 6 weeks.
+DOC-25915,PAT-36579,REFERRAL_LETTER,2026-09-15,physician,Thank you for seeing this patient. Assessment recorded. Follow-up in 6 weeks.
+DOC-26355,PAT-57476,REFERRAL_LETTER,2026-10-30,physician,Thank you for seeing this patient. Assessment recorded. Follow-up in 6 weeks.
+DOC-27198,PAT-92842,BILLING_MEMO,2026-10-03,billing,Account memo. Statement address verified. Discussed options with patient.
+DOC-27739,PAT-42081,CLINICAL_NOTE,2026-09-26,physician,Clinic note. BMI measured at 45. No known drug allergies.
+DOC-30291,PAT-23429,BILLING_MEMO,2026-11-24,billing,Account memo. Statement address verified.
+DOC-31387,PAT-32738,IMAGING_REPORT,2026-11-03,radiologist,Imaging report. Imaging confirms the structural finding. Discussed options with patient.
+DOC-31559,PAT-28703,CLINICAL_NOTE,2026-11-15,physician,Clinic note. Symptom duration: 8 months. No known drug allergies.
+DOC-32075,PAT-92826,IMAGING_REPORT,2026-11-07,radiologist,Radiology summary. Structural finding confirmed on imaging. Discussed options with patient.
+DOC-32853,PAT-28766,CLINICAL_NOTE,2026-11-06,physician,Outpatient review. Reports symptoms over the past 6 months.
+DOC-34558,PAT-93121,CLINICAL_NOTE,2026-10-18,physician,Clinic note. Plan of care discussed.
+DOC-35185,PAT-75578,THERAPY_SUMMARY,2026-11-06,therapist,Discharge from therapy programme. Completed 6 weeks of conservative therapy. Patient lives independently.
+DOC-35896,PAT-49151,THERAPY_SUMMARY,2026-09-24,therapist,Therapy service summary. Conservative therapy duration: 28 weeks.
+DOC-36376,PAT-96054,CLINICAL_NOTE,2026-11-02,physician,Seen in clinic today. BMI 44.
+DOC-36419,PAT-30314,IMAGING_REPORT,2026-10-20,radiologist,Imaging report. Structural finding confirmed on imaging. Discussed options with patient.
+DOC-37956,PAT-22637,CLINICAL_NOTE,2026-10-09,physician,Outpatient review. Symptom duration: 8 months. Patient lives independently.
+DOC-38104,PAT-40434,CLINICAL_NOTE,2026-09-21,physician,Clinic note. BMI 45. Follow-up in 6 weeks.
+DOC-38271,PAT-93121,BILLING_MEMO,2026-09-23,billing,Account memo. Statement address verified. Discussed options with patient.
+DOC-39952,PAT-75578,IMAGING_REPORT,2026-11-08,radiologist,Radiology summary. Structural finding confirmed on imaging. Follow-up in 6 weeks.
+DOC-40739,PAT-28675,CLINICAL_NOTE,2026-11-13,physician,Seen in clinic today. Symptom duration: 8 months.
+DOC-40756,PAT-39719,BILLING_MEMO,2026-11-12,billing,Account memo. Statement address verified. No known drug allergies.
+DOC-41601,PAT-97945,CLINICAL_NOTE,2026-10-29,physician,Outpatient review. Symptom duration: 7 months. Follow-up in 6 weeks.
+DOC-43219,PAT-20301,CLINICAL_NOTE,2026-11-06,physician,Clinic note. Symptom duration: 8 months. No known drug allergies.
+DOC-44559,PAT-92842,REFERRAL_LETTER,2026-10-04,physician,Referral for specialist opinion. Assessment recorded. Next review in 3 months.
+DOC-46458,PAT-20301,IMAGING_REPORT,2026-10-09,radiologist,Radiology summary. Findings reviewed with the patient. Follow-up in 6 weeks.
+DOC-47032,PAT-24591,CLINICAL_NOTE,2026-11-02,physician,Outpatient review. BMI measured at 41. Next review in 3 months.
+DOC-47603,PAT-87916,BILLING_MEMO,2026-10-12,billing,Account memo. Statement address verified. Next review in 3 months.
+DOC-47947,PAT-90447,BILLING_MEMO,2026-11-25,billing,Account memo. Statement address verified. Follow-up in 6 weeks.
+DOC-48009,PAT-90447,CLINICAL_NOTE,2026-10-30,physician,Seen in clinic today. Symptoms present for 5 months. No known drug allergies.
+DOC-49033,PAT-23429,CLINICAL_NOTE,2026-09-18,physician,Outpatient review. Reports symptoms over the past 3 months.
+DOC-50350,PAT-63609,CLINICAL_NOTE,2026-10-09,physician,Outpatient review. Reports symptoms over the past 5 months. No known drug allergies.
+DOC-51694,PAT-63609,REFERRAL_LETTER,2026-10-07,physician,Referral for specialist opinion. Assessment recorded. Follow-up in 6 weeks.
+DOC-52241,PAT-17173,CLINICAL_NOTE,2026-09-22,physician,Seen in clinic today. Symptom duration: 6 months.
+DOC-52433,PAT-22637,REFERRAL_LETTER,2026-10-28,physician,Thank you for seeing this patient. Assessment recorded. No known drug allergies.
+DOC-53256,PAT-29923,THERAPY_SUMMARY,2026-11-10,therapist,Discharge from therapy programme. Completed 16 weeks of conservative therapy. Next review in 3 months.
+DOC-54416,PAT-30314,THERAPY_SUMMARY,2026-10-03,therapist,Therapy service summary. Conservative therapy duration: 11 weeks. Patient lives independently.
+DOC-54881,PAT-92826,THERAPY_SUMMARY,2026-11-03,therapist,Therapy service summary. Completed 9 weeks of conservative therapy. Discussed options with patient.
+DOC-55811,PAT-87916,IMAGING_REPORT,2026-11-20,radiologist,Imaging report. Structural finding confirmed on imaging. Discussed options with patient.
+DOC-56378,PAT-46179,THERAPY_SUMMARY,2025-09-08,therapist,Discharge from therapy programme. Has undertaken conservative therapy for 3 weeks. Follow-up in 6 weeks.
+DOC-58066,PAT-56560,THERAPY_SUMMARY,2026-09-28,therapist,Discharge from therapy programme. Completed 13 weeks of conservative therapy. Next review in 3 months.
+DOC-58474,PAT-75578,THERAPY_SUMMARY,2025-07-04,therapist,Therapy service summary. Completed 5 weeks of conservative therapy. Patient lives independently.
+DOC-60442,PAT-57476,IMAGING_REPORT,2026-10-13,radiologist,Imaging report. Assessment recorded. Next review in 3 months.
+DOC-62487,PAT-56560,BILLING_MEMO,2026-09-21,billing,Account memo. Statement address verified. Patient lives independently.
+DOC-62809,PAT-83203,IMAGING_REPORT,2026-10-09,radiologist,Radiology summary. Findings reviewed with the patient. Patient lives independently.
+DOC-64312,PAT-46179,CLINICAL_NOTE,2026-11-17,physician,Outpatient review. Findings reviewed with the patient.
+DOC-64929,PAT-28675,BILLING_MEMO,2026-09-08,billing,Account memo. Statement address verified. Follow-up in 6 weeks.
+DOC-65422,PAT-29923,CLINICAL_NOTE,2026-09-15,physician,Clinic note. Assessment recorded.
+DOC-65457,PAT-40071,CLINICAL_NOTE,2026-10-21,physician,Outpatient review. Assessment recorded. No known drug allergies.
+DOC-65808,PAT-44740,IMAGING_REPORT,2026-11-08,radiologist,Imaging report. Findings reviewed with the patient. No known drug allergies.
+DOC-66217,PAT-46179,IMAGING_REPORT,2026-10-09,radiologist,Radiology summary. Imaging confirms the structural finding. Next review in 3 months.
+DOC-66229,PAT-49151,REFERRAL_LETTER,2026-10-09,physician,Thank you for seeing this patient. Assessment recorded. Follow-up in 6 weeks.
+DOC-66388,PAT-63609,BILLING_MEMO,2026-10-18,billing,Account memo. Statement address verified.
+DOC-67517,PAT-97945,REFERRAL_LETTER,2026-09-23,physician,Thank you for seeing this patient. Findings reviewed with the patient. Follow-up in 6 weeks.
+DOC-69079,PAT-30314,THERAPY_SUMMARY,2025-09-14,therapist,Discharge from therapy programme. Completed 5 weeks of conservative therapy. Follow-up in 6 weeks.
+DOC-69487,PAT-11772,IMAGING_REPORT,2026-09-25,radiologist,Radiology summary. Imaging confirms the structural finding. Patient lives independently.
+DOC-69710,PAT-92826,CLINICAL_NOTE,2026-11-20,physician,Outpatient review. Completed 4 weeks of conservative therapy. Patient lives independently.
+DOC-70580,PAT-39719,REFERRAL_LETTER,2026-09-21,physician,Referral for specialist opinion. Findings reviewed with the patient. No known drug allergies.
+DOC-72220,PAT-87916,CLINICAL_NOTE,2026-10-03,physician,Outpatient review. Assessment recorded.
+DOC-72938,PAT-40071,BILLING_MEMO,2026-10-24,billing,Account memo. Statement address verified. Follow-up in 6 weeks.
+DOC-73488,PAT-55221,REFERRAL_LETTER,2026-09-19,physician,Referral for specialist opinion. Body mass index recorded as 39. Patient lives independently.
+DOC-74755,PAT-11772,CLINICAL_NOTE,2026-02-15,physician,Clinic note. Plan of care discussed. No known drug allergies.
+DOC-74837,PAT-28703,BILLING_MEMO,2026-10-13,billing,Account memo. Statement address verified. Patient lives independently.
+DOC-75585,PAT-79712,CLINICAL_NOTE,2026-10-11,physician,Seen in clinic today. Assessment recorded. No known drug allergies.
+DOC-75784,PAT-40434,REFERRAL_LETTER,2026-09-26,physician,Referral for specialist opinion. Findings reviewed with the patient. Next review in 3 months.
+DOC-75958,PAT-87916,THERAPY_SUMMARY,2026-11-10,therapist,Discharge from therapy programme. Conservative therapy duration: 9 weeks. Follow-up in 6 weeks.
+DOC-77194,PAT-28766,REFERRAL_LETTER,2026-11-11,physician,Referral for specialist opinion. Symptom duration: 1 months.
+DOC-78600,PAT-38732,CLINICAL_NOTE,2026-09-27,physician,Seen in clinic today. Symptom duration: 3 months. Discussed options with patient.
+DOC-83635,PAT-91790,BILLING_MEMO,2026-11-18,billing,Account memo. Statement address verified. Follow-up in 6 weeks.
+DOC-84073,PAT-56560,CLINICAL_NOTE,2026-11-03,physician,Seen in clinic today. Plan of care discussed.
+DOC-86213,PAT-24591,REFERRAL_LETTER,2026-10-23,physician,Thank you for seeing this patient. Findings reviewed with the patient. Discussed options with patient.
+DOC-87757,PAT-11772,THERAPY_SUMMARY,2026-09-29,therapist,Discharge from therapy programme. Completed 14 weeks of conservative therapy. Discussed options with patient.
+DOC-87885,PAT-78474,BILLING_MEMO,2026-09-11,billing,Account memo. Statement address verified. Discussed options with patient.
+DOC-88854,PAT-17173,IMAGING_REPORT,2026-09-26,radiologist,Imaging report. Findings reviewed with the patient. Next review in 3 months.
+DOC-88939,PAT-90447,IMAGING_REPORT,2026-10-24,radiologist,Imaging report. Assessment recorded. Patient lives independently.
+DOC-89449,PAT-39719,REFERRAL_LETTER,2026-11-19,physician,Thank you for seeing this patient. Symptoms present for 1 months. Next review in 3 months.
+DOC-91672,PAT-91790,IMAGING_REPORT,2026-10-03,radiologist,Radiology summary. Structural finding confirmed on imaging. Next review in 3 months.
+DOC-92525,PAT-83203,CLINICAL_NOTE,2026-11-05,physician,Clinic note. Symptoms present for 3 months. Next review in 3 months.
+DOC-93648,PAT-75578,CLINICAL_NOTE,2026-10-15,physician,Clinic note. Findings reviewed with the patient. No known drug allergies.
+DOC-93867,PAT-92842,CLINICAL_NOTE,2026-10-04,physician,Clinic note. Reports symptoms over the past 4 months.
+DOC-95470,PAT-24591,THERAPY_SUMMARY,2026-11-14,therapist,Therapy service summary. Conservative therapy duration: 27 weeks. Follow-up in 6 weeks.
+DOC-95931,PAT-55221,THERAPY_SUMMARY,2026-11-15,therapist,Therapy service summary. Completed 24 weeks of conservative therapy. Patient lives independently.
+DOC-95939,PAT-23429,IMAGING_REPORT,2026-11-11,radiologist,Radiology summary. Assessment recorded. Follow-up in 6 weeks.
+DOC-97118,PAT-92826,CLINICAL_NOTE,2026-09-26,physician,Seen in clinic today. Assessment recorded. Next review in 3 months.
+DOC-97387,PAT-39719,CLINICAL_NOTE,2026-11-11,physician,Seen in clinic today. Reports symptoms over the past 7 months. Discussed options with patient.
+DOC-97638,PAT-91790,THERAPY_SUMMARY,2026-11-15,therapist,Therapy service summary. Conservative therapy duration: 8 weeks.
+DOC-98140,PAT-28675,REFERRAL_LETTER,2026-10-06,physician,Referral for specialist opinion. Findings reviewed with the patient. Discussed options with patient.
+DOC-98554,PAT-79712,BILLING_MEMO,2026-09-08,billing,Account memo. Statement address verified. Next review in 3 months.
+DOC-99280,PAT-91790,CLINICAL_NOTE,2026-10-24,physician,Clinic note. Findings reviewed with the patient. Discussed options with patient.
+DOC-99319,PAT-32738,CLINICAL_NOTE,2026-10-13,physician,Seen in clinic today. Assessment recorded. Patient lives independently.
+DOC-99356,PAT-97945,BILLING_MEMO,2026-09-03,billing,Account memo. Statement address verified. Follow-up in 6 weeks.
