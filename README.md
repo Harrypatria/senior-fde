@@ -18,7 +18,7 @@
   <a href="https://github.com/Harrypatria/senior-fde/stargazers"><strong>Star</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/fork"><strong>Fork</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/blob/main/CONTRIBUTING.md"><strong>Contribute</strong></a> ·
-  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.8"><strong>v1.2.8</strong></a>
+  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.10"><strong>v1.2.10</strong></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
   </a>
 </p>
 
-> **Release — v1.2.8 (2026-12-28).** Every showcase now embeds its live Streamlit viewer screenshot in its README, with a caption summarising the measured numbers. Completes parity across all seven cases (CRM, Heavy Fleet, Retail join Customer Master DQ, Invoice ERP, Healthcare, GraphRAG). Shadcn-inspired theme shared across all viewers via a small `_shadcn.py` injector. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.8) · `npx senior-fde@1.2.8 install`
+> **Release — v1.2.10 (2026-12-29).** Backlog-clearing release. The invoice showcase now compares amounts as integer cents (invoices exactly 5¢ off no longer misfire); the Customer Master DQ Streamlit scorecard now sources its OLAs from `mvp.main`, so the app can't drift from `verify_quality.py`; the `09-HANDOFF` gate now requires every `REQ-XX` in `BRD.md` to appear in `VERIFICATION.md`; contributors list added for every author plus Claude. All seven showcases pass the stricter gate; 13/13 repo tests green; 0 open PRs, 0 open issues. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.10) · `npx senior-fde@1.2.10 install`
 
 ## Same question. Two agents. One spec gate.
 
