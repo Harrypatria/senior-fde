@@ -7,7 +7,6 @@ Thanks to everyone who has shaped `senior-fde`.
 - **basstian20** — [@basstian20](https://github.com/basstian20)
 - **Hasban Fardani** — [@Hasban-Fardani](https://github.com/Hasban-Fardani)
 - **valanggara** — [@valanggara](https://github.com/valanggara)
-- **Harry Patria** — <harry.patria1@gmail.com>
 - **Claude** — generated co-authoring via Claude Code
 
 The authoritative, auto-updated list lives at
