@@ -46,6 +46,15 @@
     "url": "https://github.com/Harrypatria/senior-fde/issues"
   },
   "author": "Harry Patria <hpatria85@gmail.com> (https://github.com/Harrypatria)",
+  "contributors": [
+    "Harry Patria <hpatria85@gmail.com> (https://github.com/Harrypatria)",
+    "Arief Fitranto <fitranto.arief@gmail.com> (https://github.com/YourWisemaker)",
+    "basstian20 <74039795+basstian20@users.noreply.github.com> (https://github.com/basstian20)",
+    "Hasban Fardani (https://github.com/Hasban-Fardani)",
+    "Harry Patria <harry.patria@i-vigilant.com>",
+    "valanggara <revaldianggars@gmail.com>",
+    "Harry Patria <harry.patria1@gmail.com>"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=18"
