@@ -234,3 +234,33 @@ Full roster, including contributors whose commit email isn't linked to a GitHub
 account, is in [`CONTRIBUTORS.md`](CONTRIBUTORS.md). The image above is generated
 by [contrib.rocks](https://contrib.rocks) from the GitHub contributor graph and
 refreshes automatically.
+
+## Star history
+
+<p align="center">
+  <a href="https://star-history.com/#Harrypatria/senior-fde&Date">
+    <picture>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset="https://api.star-history.com/svg?repos=Harrypatria/senior-fde&type=Date&theme=dark"
+      />
+      <source
+        media="(prefers-color-scheme: light)"
+        srcset="https://api.star-history.com/svg?repos=Harrypatria/senior-fde&type=Date"
+      />
+      <img
+        alt="Star history of Harrypatria/senior-fde"
+        src="https://api.star-history.com/svg?repos=Harrypatria/senior-fde&type=Date"
+        width="100%"
+      />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <sub>
+    Live chart from <a href="https://star-history.com/#Harrypatria/senior-fde&Date">star-history.com</a>.
+    If this chart helps you decide, consider
+    <a href="https://github.com/Harrypatria/senior-fde/stargazers">leaving a star</a>. Thank you.
+  </sub>
+</p>
