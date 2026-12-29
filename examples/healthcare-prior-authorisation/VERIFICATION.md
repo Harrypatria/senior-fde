@@ -6,13 +6,14 @@ Every row below came from `evaluation/score.py` reading the files `mvp/run.py` w
 ## Main set (data/)
 
 ```
-OLA-1                            8/8   PASS
-OLA-2                           29/29  PASS
-OLA-3                           12/12  PASS
-OLA-4                           25/25  PASS
-OLA-5                           38/38  PASS
-OLA-6                           78/78  PASS
-OLA-7                           27/27  PASS
+REQ-01 / OLA-1                    8/8   PASS
+REQ-02 / OLA-2                   29/29  PASS
+REQ-03 / OLA-3                   12/12  PASS
+REQ-04 / OLA-4                   25/25  PASS
+REQ-05 / OLA-5                   38/38  PASS
+REQ-06 / OLA-6                   78/78  PASS
+REQ-07 / OLA-7                   27/27  PASS
+REQ-08 (human-in-the-loop)              PASS   (covered by N-3 and N-4 below)
 Exact outcome (all requests)    40/40  PASS
 Unauthorised approvals or submissions allowed: 0
 ```
@@ -20,13 +21,13 @@ Unauthorised approvals or submissions allowed: 0
 ## Holdout set (evaluation/holdout/data/)
 
 ```
-OLA-1                            8/8   PASS
-OLA-2                           29/29  PASS
-OLA-3                            8/12  FAIL
-OLA-4                           25/25  PASS
-OLA-5                           26/38  FAIL
-OLA-6                           78/78  PASS
-OLA-7                           27/27  PASS
+REQ-01 / OLA-1                    8/8   PASS
+REQ-02 / OLA-2                   29/29  PASS
+REQ-03 / OLA-3                    8/12  FAIL
+REQ-04 / OLA-4                   25/25  PASS
+REQ-05 / OLA-5                   26/38  FAIL
+REQ-06 / OLA-6                   78/78  PASS
+REQ-07 / OLA-7                   27/27  PASS
 Exact outcome (all requests)    27/40  FAIL
 Unauthorised approvals or submissions allowed: 0
 ```

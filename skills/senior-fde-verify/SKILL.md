@@ -25,4 +25,4 @@ Verify against `docs/BRD.md` and `docs/SRD.md`:
 3. **Rate-Limit & Circuit-Breaker Check**: Simulate upstream HTTP 429 throttling and verify bounded retries without infinite loops.
 
 ### Step 3: Write docs/VERIFICATION.md
-Record all test inputs, commands, and observed responses in `docs/VERIFICATION.md`. Update `docs/STATE.md` to `Phase: 09-HANDOFF` and prompt the user to run `senior-fde-handoff`.
+Record all test inputs, commands, and observed responses in `docs/VERIFICATION.md`, with a row for every `REQ-XX` in `docs/BRD.md` (the `09-HANDOFF` gate checks this). Update `docs/STATE.md` to `Phase: 09-HANDOFF` and prompt the user to run `senior-fde-handoff`.
