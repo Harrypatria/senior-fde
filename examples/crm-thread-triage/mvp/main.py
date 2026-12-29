@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import threading
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -20,6 +21,11 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 VERIFICATION_PATH = Path(__file__).resolve().parent.parent / "VERIFICATION.md"
 HIGH_VALUE_THRESHOLD = 50000
+
+# A sample run resets and refills shared tables, so only one may run at a time.
+# FastAPI serves sync endpoints from a thread pool: without this, the dashboard
+# page load and the "Re-run full sample" button can wipe each other's rows.
+_SAMPLE_RUN_LOCK = threading.Lock()
 
 
 @asynccontextmanager
@@ -305,13 +311,15 @@ def _run_full_sample() -> dict[str, Any]:
 
 @app.get("/api/v1/verification")
 def verification() -> dict[str, Any]:
-    return _run_full_sample()
+    with _SAMPLE_RUN_LOCK:
+        return _run_full_sample()
 
 
 @app.post("/api/v1/verification/write")
 def verification_write() -> dict[str, Any]:
-    result = _run_full_sample()
-    VERIFICATION_PATH.write_text(_render_markdown(result), encoding="utf-8")
+    with _SAMPLE_RUN_LOCK:
+        result = _run_full_sample()
+        VERIFICATION_PATH.write_text(_render_markdown(result), encoding="utf-8")
     return {"written": str(VERIFICATION_PATH), "overall_pass": result["overall_pass"]}
 
 

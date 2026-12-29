@@ -126,6 +126,7 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 - Installer adds its skills to an existing `.claude/skills` or `.agents/skills` folder instead of skipping it.
 - Invoice and customer-master showcases install again (`fastapi` pinned to `0.115.12` to match Streamlit 1.68.0).
 - Customer Master DQ Streamlit app shows the same OLA scorecard as `verify_quality.py`.
+- CRM Thread Triage runs one sample verification at a time, so two overlapping dashboard calls no longer mix their OLA counts.
 
 </details>
 
