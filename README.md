@@ -116,6 +116,8 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 
 **Install:** `npx senior-fde` · **Stack:** Python 3.11 · FastAPI · Streamlit 1.68.0 · Mermaid · Node 20 · Agent Skills · MIT
 
+**Unreleased:** the invoice and customer-master showcases install again (`fastapi` pinned to `0.115.12` to match Streamlit 1.68.0).
+
 <details>
 <summary><strong>Showcases (7)</strong></summary>
 
