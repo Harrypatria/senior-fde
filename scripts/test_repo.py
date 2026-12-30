@@ -287,6 +287,24 @@ def check_req_in_verification_enforced() -> list[str]:
     return errors
 
 
+def check_req_needs_pass_verdict() -> list[str]:
+    """Negative: a REQ row that says FAIL, FAILED, SKIPPED or NOT RUN must block 09-HANDOFF."""
+    errors: list[str] = []
+    for verdict in ("FAIL", "FAILED", "SKIPPED", "NOT RUN"):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "ff"
+            docs.mkdir()
+            _clone_showcase(docs)
+            report = docs / "VERIFICATION.md"
+            text = report.read_text(encoding="utf-8")
+            row = next(ln for ln in text.splitlines() if ln.startswith("| REQ-04 "))
+            report.write_text(text.replace(row, row.replace("PASS", verdict)), encoding="utf-8")
+            proc = _run_validate(docs, target_phase="09-HANDOFF")
+            if proc.returncode == 0 or "REQ-04 in VERIFICATION.md without a PASS" not in proc.stdout:
+                errors.append(f"REQ-04 {verdict} not reported as missing a PASS verdict: {proc.stdout!r}")
+    return errors
+
+
 def check_rate_limit_drift_blocked() -> list[str]:
     """Negative: three or more distinct '/min' values across BRD/SRD/PLAN must fail.
 
@@ -370,6 +388,7 @@ CHECKS = [
     ("completion gate rejects FAIL verdicts", check_completion_gate_rejects_fail_rows),
     ("SYS-in-PLAN traceability enforced", check_sys_in_plan_enforced),
     ("REQ-in-VERIFICATION traceability enforced", check_req_in_verification_enforced),
+    ("spec gate negative (REQ without a PASS verdict)", check_req_needs_pass_verdict),
     ("rate-limit drift (3+ values) blocked", check_rate_limit_drift_blocked),
     ("smoke test fails on a broken endpoint", check_smoke_test_reports_failures),
 ]

@@ -84,23 +84,37 @@ def check_sys_in_plan(docs_dir: Path) -> list[str]:
     return []
 
 
-def check_req_in_verification(docs_dir: Path) -> list[str]:
-    """Every REQ-XX in BRD.md must appear in VERIFICATION.md.
+_PASS_RE = re.compile(r"\bPASS(?:ED)?\b")
 
-    Checks that each requirement is reported, not that its verdict is PASS. A
-    missing VERIFICATION.md is reported by check_completion_evidence.
+
+def check_req_in_verification(docs_dir: Path) -> list[str]:
+    """Every REQ-XX in BRD.md must appear in VERIFICATION.md on a line that says PASS.
+
+    A missing VERIFICATION.md is reported by check_completion_evidence.
     """
     vfile = docs_dir / "VERIFICATION.md"
     if not vfile.exists():
         return []
+    text = vfile.read_text(encoding="utf-8")
     brd_reqs = set(re.findall(r"\bREQ-\d+\b", (docs_dir / "BRD.md").read_text(encoding="utf-8")))
-    verified = set(re.findall(r"\bREQ-\d+\b", vfile.read_text(encoding="utf-8")))
+    verified = set(re.findall(r"\bREQ-\d+\b", text))
+    errors: list[str] = []
     missing = sorted(brd_reqs - verified)
     if missing:
-        return [
+        errors.append(
             f"Verification gap: {', '.join(missing)} declared in BRD.md but absent from VERIFICATION.md."
-        ]
-    return []
+        )
+    lines = text.splitlines()
+    no_pass = [
+        req
+        for req in sorted(brd_reqs & verified)
+        if not any(re.search(rf"\b{req}\b", ln) and _PASS_RE.search(ln) for ln in lines)
+    ]
+    if no_pass:
+        errors.append(
+            f"Verification gap: {', '.join(no_pass)} in VERIFICATION.md without a PASS verdict."
+        )
+    return errors
 
 
 _RATE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:req\s*/\s*min|/\s*min|per\s+minute)", re.IGNORECASE)
