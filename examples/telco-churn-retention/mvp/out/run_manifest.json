@@ -1,0 +1,30 @@
+{
+  "budget_myr": 18000.0,
+  "contact_cost_myr": 3.0,
+  "input_hashes": {
+    "historical_offer_experiment.csv": "deaa8676529c6185507f5dd2576cc8b49dbf92975a207189db76bc6095881fe0",
+    "historical_training.csv": "a79dfef49fdeb0ff0a7fef9075c8deddf6b93c6584a70027a98324b714953408",
+    "offer_catalogue.csv": "ee5f7a08f92cbe9cde884307478d553015867b229ca929fe33c59e7b73c17a99",
+    "scoring_snapshot.csv": "4a3570586847e4fef16a7da829d4662288f0d862f79079d9a84d4a8da10ad38e"
+  },
+  "metrics": {
+    "auc": 0.5644352977743987,
+    "brier": 0.07041202173493405,
+    "n_test": 10000,
+    "n_train": 45000
+  },
+  "model": "GradientBoostingClassifier(n_estimators=120, max_depth=3, learning_rate=0.08, random_state=42)",
+  "network_outage_threshold_min": 100,
+  "output_hashes": {
+    "call_list.csv": "b5be5b7d0ec03fa2711cdd793b4eba3db3995426bb997e0d3c84feba77dc144e",
+    "decision_report.html": "5374677335ab3910480db4a0089a0b9896e7aaaf4cd8d02823165b349dad0334",
+    "excluded_customers.csv": "30900a38ef6b0755791a97788b89df8d6ffb4589304f3bb2a180399342e6436b",
+    "model_card.md": "87a0f2b0a12fb219bb7a687fcc7b1e872e217f7c2cf3a59985fa1580d804c737",
+    "service_action_queue.csv": "d22ec31c11621b157034a70ae3bebd64551b01aa499ab043d163f88f484a15fa"
+  },
+  "random_seed": 42,
+  "retention_horizon_months": 3,
+  "scoring_date": "2026-01-31",
+  "sklearn_version": "1.9.1",
+  "target_month": "2026-02"
+}

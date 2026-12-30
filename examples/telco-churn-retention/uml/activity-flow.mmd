@@ -1,0 +1,18 @@
+%% Telco churn retention - end-to-end activity
+flowchart TD
+    A[Read scoring_snapshot.csv] --> B["SYS-08 normalise usage to MB"]
+    B --> C{"SYS-01 consent/vuln/open_complaint?"}
+    C -->|excluded| X[excluded_customers.csv]
+    C -->|eligible| D{"SYS-02 network_outage >= 100?"}
+    D -->|yes| Q[service_action_queue.csv]
+    D -->|no| E["SYS-03 baseline churn classifier"]
+    E --> F["SYS-04 segment uplift with 95% CI"]
+    F --> G{"inconclusive uplift?"}
+    G -->|yes| H["no offer candidate"]
+    G -->|no| I["expected_net > 0 ?"]
+    I -->|no| H
+    I -->|yes| J["SYS-05 greedy under MYR 18,000 budget"]
+    J --> K["SYS-06 replay_key hash"]
+    K --> L[call_list.csv]
+    L --> M["SYS-07 run_manifest.json"]
+    M --> N[model_card.md + decision_report.html]

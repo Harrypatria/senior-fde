@@ -1,0 +1,4 @@
+offer_id,offer_name,discount_pct,duration_months,operator_cost_myr,eligibility
+O10,10% bill credit,10,3,18.0,standard
+O15,15% bill credit,15,3,29.0,standard
+O25,25% bill credit,25,3,51.0,standard
