@@ -3,23 +3,23 @@
   "contact_cost_myr": 3.0,
   "input_hashes": {
     "historical_offer_experiment.csv": "fc938cb2d45b9bac57b9d737e91c50bac250dcc4c95d03765d745fb046220bba",
-    "historical_training.csv": "ec555c1e11b494d9bf35d8f40d280f5605d5dec572668d30e81ea586fe4bcc2f",
+    "historical_training.csv": "f4b636e60b794324d4189a24b3c9fd4c320373487ab153b1a33d36e1f5900be1",
     "offer_catalogue.csv": "10b3c34df999e9d6b1b68476dfce7279ec871b074ca0bd1f382dd2e755852056",
     "scoring_snapshot.csv": "f12c1a4afad30c96257c8165ca7a99787ae6ffadcbd6c30a5b86e2ed70106351"
   },
   "metrics": {
-    "auc": 0.5699916299161457,
-    "brier": 0.07004593966772348,
+    "auc": 0.7561823099116589,
+    "brier": 0.08571821499968411,
     "n_test": 10000,
     "n_train": 45000
   },
   "model": "LogisticRegression(max_iter=1000, C=1.0, random_state=42)",
   "network_outage_threshold_min": 100,
   "output_hashes": {
-    "call_list.csv": "b5be5b7d0ec03fa2711cdd793b4eba3db3995426bb997e0d3c84feba77dc144e",
-    "decision_report.html": "8a7a9f06056c182cdeed24ed9c755a50ca366f9ba98a2a25ca653827c4274cb7",
+    "call_list.csv": "99afd7e3257308ed98720bcc9e1017c86889f78c2cb17982bc15e3c872a292f0",
+    "decision_report.html": "c63e6ffbaa15a8c694058dcaad671c139ffec00edeb9034db54944e373c6e8e2",
     "excluded_customers.csv": "30900a38ef6b0755791a97788b89df8d6ffb4589304f3bb2a180399342e6436b",
-    "model_card.md": "0e364b0e8377df279e8c6dab8eb817ff9a7aec788fab99450876438552943970",
+    "model_card.md": "a71321590902f4f2c9c8373b549d24c9556736293332daecb8cf7dad2457a95f",
     "service_action_queue.csv": "d22ec31c11621b157034a70ae3bebd64551b01aa499ab043d163f88f484a15fa"
   },
   "random_seed": 42,
