@@ -18,7 +18,7 @@
   <a href="https://github.com/Harrypatria/senior-fde/stargazers"><strong>Star</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/fork"><strong>Fork</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/blob/main/CONTRIBUTING.md"><strong>Contribute</strong></a> ·
-  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.10"><strong>v1.2.10</strong></a>
+  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.12"><strong>v1.2.12</strong></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
   </a>
 </p>
 
-> **Release — v1.2.10 (2026-12-29).** Backlog-clearing release. The invoice showcase now compares amounts as integer cents (invoices exactly 5¢ off no longer misfire); the Customer Master DQ Streamlit scorecard now sources its OLAs from `mvp.main`, so the app can't drift from `verify_quality.py`; the `09-HANDOFF` gate now requires every `REQ-XX` in `BRD.md` to appear in `VERIFICATION.md`; contributors list added for every author plus Claude. All seven showcases pass the stricter gate; 13/13 repo tests green; 0 open PRs, 0 open issues. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.10) · `npx senior-fde@1.2.10 install`
+> **Release — v1.2.12 (2026-12-29).** CRM Thread Triage now runs one sample verification at a time: a shared `threading.Lock` on the two `/api/v1/verification*` endpoints stops a dashboard page load and the "Re-run full sample" button from mixing their rows. Reproducer in [#28](https://github.com/Harrypatria/senior-fde/pull/28) went from 20/20 corrupted scorecards to 0/20. All seven showcases pass `09-HANDOFF`; 13/13 repo tests green; 0 open PRs, 0 open issues. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.12) · `npx senior-fde@1.2.12 install`
 
 ## Same question. Two agents. One spec gate.
 
@@ -117,7 +117,7 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 **Install:** `npx senior-fde` · **Stack:** Python 3.11 · FastAPI · Streamlit 1.68.0 · Mermaid · Node 20 · MIT
 
 <details>
-<summary><strong>Unreleased (post v1.2.10)</strong></summary>
+<summary><strong>Unreleased (post v1.2.12)</strong></summary>
 
 <br/>
 
@@ -126,6 +126,7 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 - Installer adds its skills to an existing `.claude/skills` or `.agents/skills` folder instead of skipping it.
 - Invoice and customer-master showcases install again (`fastapi` pinned to `0.115.12` to match Streamlit 1.68.0).
 - Customer Master DQ Streamlit app shows the same OLA scorecard as `verify_quality.py`.
+- CRM Thread Triage runs one sample verification at a time, so two overlapping dashboard calls no longer mix their OLA counts.
 
 </details>
 
@@ -188,7 +189,7 @@ pip install -r requirements.txt && streamlit run app.py
 ```
 
 <details>
-<summary><strong>Showcases (7)</strong></summary>
+<summary><strong>Showcases (8)</strong></summary>
 
 <br/>
 
@@ -201,6 +202,7 @@ pip install -r requirements.txt && streamlit run app.py
 | **Retail Supply Risk** | Retail | 20 POs · p50 5.0d · 35% censored share | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **CRM Thread Triage** | Revenue Ops | 28 threads · 24/28 intent · 0 unauthorised writes | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
 | **Healthcare Prior Auth** | Payer / Clinical | 7/7 OLA · 40 reqs · 0 unauthorised | [`examples/healthcare-prior-authorisation/`](examples/healthcare-prior-authorisation/) |
+| **Telco Churn Retention** | Telecom / Growth | 8/8 OLA · 1605 excluded · 113 routed · 0 budget overspend | [`examples/telco-churn-retention/`](examples/telco-churn-retention/) |
 
 </details>
 

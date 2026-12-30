@@ -1,0 +1,65 @@
+%% Telco churn retention - data model
+classDiagram
+    class Account {
+      +string customer_id
+      +string region_code
+      +string service_type
+      +string contract_type
+      +int tenure_months_at_start
+      +decimal monthly_revenue_myr
+      +decimal monthly_contribution_margin_myr
+      +bool marketing_consent
+      +bool vulnerability_flag
+      +date account_start_date
+    }
+    class CustomerMonth {
+      +string customer_id
+      +date month
+      +int tenure_months
+      +bool open_complaint_flag
+      +int network_outage_minutes_30d
+      +decimal usage_value_raw
+      +string usage_unit  "GB or MB"
+      +decimal usage_value_mb  "post SYS-08"
+    }
+    class ExperimentRow {
+      +string customer_id
+      +date month
+      +bool randomised_assignment
+      +string offer_id  "CONTROL | O10 | O15 | O25"
+      +string service_type_segment
+      +int observed_churn_next_30d
+    }
+    class ScoringSnapshot {
+      +string customer_id
+      +date scoring_date  "2026-01-31"
+      +date target_month  "2026-02"
+      +int network_outage_minutes_30d
+      +bool marketing_consent
+      +bool vulnerability_flag
+      +bool open_complaint_flag
+    }
+    class CallListRow {
+      +string customer_id
+      +string offer_id
+      +decimal p_baseline
+      +decimal uplift
+      +decimal expected_net_myr
+      +string decision_reason
+      +string replay_key
+    }
+    class ServiceQueueRow {
+      +string customer_id
+      +string routing_reason  "network_driven"
+      +int network_outage_minutes_30d
+    }
+    class ExcludedRow {
+      +string customer_id
+      +string reason_code
+    }
+    ScoringSnapshot --> CallListRow : SYS-05
+    ScoringSnapshot --> ServiceQueueRow : SYS-02
+    ScoringSnapshot --> ExcludedRow : SYS-01
+    Account --> CustomerMonth : customer_id
+    CustomerMonth --> ScoringSnapshot : latest
+    ExperimentRow --> CallListRow : SYS-04 uplift

@@ -1,0 +1,13 @@
+%% Telco churn retention - use case
+flowchart LR
+    operator([Retention operations]) -->|"orders scoring"| run["mvp/run.py"]
+    reviewer([Marketing reviewer]) -->|"audits call list"| app["mvp/app.py"]
+    service_desk([Service desk]) -->|"consumes queue"| queue[[service_action_queue.csv]]
+    run --> excluded[[excluded_customers.csv]]
+    run --> queue
+    run --> calls[[call_list.csv]]
+    run --> card[[model_card.md]]
+    run --> report[[decision_report.html]]
+    run --> manifest[[run_manifest.json]]
+    verify["scripts/verify_ola.py"] -->|"reads only"| truth[(evaluation/hidden/)]
+    verify --> verification[[VERIFICATION.md]]
