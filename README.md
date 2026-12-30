@@ -189,7 +189,7 @@ pip install -r requirements.txt && streamlit run app.py
 ```
 
 <details>
-<summary><strong>Showcases (7)</strong></summary>
+<summary><strong>Showcases (8)</strong></summary>
 
 <br/>
 
@@ -202,6 +202,7 @@ pip install -r requirements.txt && streamlit run app.py
 | **Retail Supply Risk** | Retail | 20 POs · p50 5.0d · 35% censored share | [`examples/retail-supply-risk/`](examples/retail-supply-risk/) |
 | **CRM Thread Triage** | Revenue Ops | 28 threads · 24/28 intent · 0 unauthorised writes | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
 | **Healthcare Prior Auth** | Payer / Clinical | 7/7 OLA · 40 reqs · 0 unauthorised | [`examples/healthcare-prior-authorisation/`](examples/healthcare-prior-authorisation/) |
+| **Telco Churn Retention** | Telecom / Growth | 8/8 OLA · 1605 excluded · 113 routed · 0 budget overspend | [`examples/telco-churn-retention/`](examples/telco-churn-retention/) |
 
 </details>
 

@@ -1,0 +1,82 @@
+{
+  "case_id": "telecom-churn-retention",
+  "data_version": "2.0.0",
+  "files": {
+    "DATA_QUALITY_REPORT.md": {
+      "bytes": 3608,
+      "sha256": "bc6e2746ded1e3bab64d9e3aec1862db23ab003350060bca5490fdf9c93e4f47"
+    },
+    "README.md": {
+      "bytes": 2658,
+      "sha256": "1a21066b6efbb91ce352b1fddcc1df90a652c0aadd5a5448070ae02b6a962dd0"
+    },
+    "accounts.csv": {
+      "bytes": 431328,
+      "sha256": "8f24276cd103bc3dd13f7c1dd788c7d255de4e9c208c6f58b477f97a158a0bd2"
+    },
+    "answer_card_request.md": {
+      "bytes": 545,
+      "sha256": "45ac6482539b8b78416ac8d8a24560ce0f2795fd3edff3895fed574e88128b90"
+    },
+    "billing.csv": {
+      "bytes": 2509207,
+      "sha256": "43e22d78caa4ba029e334b0514e10ca179789783c81394a1bf9b8f299dce6d06"
+    },
+    "brief.md": {
+      "bytes": 5289,
+      "sha256": "5223071ed008d936405299b46e5f771e89a96660bc7fc7a5ca88b46d48eb90f9"
+    },
+    "customer_month.csv": {
+      "bytes": 8990545,
+      "sha256": "2ea6703600978436b1c36e6b57590ff52103e89e7bb438711ea548a33a9ee011"
+    },
+    "data_dictionary.md": {
+      "bytes": 3488,
+      "sha256": "8269726eaab98a941e1ef911c574c43196982ed5716d5ba51cb1040577fab2e7"
+    },
+    "historical_offer_experiment.csv": {
+      "bytes": 784188,
+      "sha256": "deaa8676529c6185507f5dd2576cc8b49dbf92975a207189db76bc6095881fe0"
+    },
+    "historical_training.csv": {
+      "bytes": 8343499,
+      "sha256": "a79dfef49fdeb0ff0a7fef9075c8deddf6b93c6584a70027a98324b714953408"
+    },
+    "network.csv": {
+      "bytes": 1339836,
+      "sha256": "4919924361f54cb6502576726e5afaf8f1fb57f0469720ef4340366d2a237d2a"
+    },
+    "offer_catalogue.csv": {
+      "bytes": 196,
+      "sha256": "ee5f7a08f92cbe9cde884307478d553015867b229ca929fe33c59e7b73c17a99"
+    },
+    "participant_manifest.json": {
+      "bytes": 583,
+      "sha256": "3f3029ac9b306ad4ee4f9a13b0d551abd8e5a9845d68f17e4259ad9220131c35"
+    },
+    "prompt.md": {
+      "bytes": 11425,
+      "sha256": "b3483a7102c53a86e7ce77c05ba73ac2659294c36c65030cef3ed5d8f386dd79"
+    },
+    "requirements.txt": {
+      "bytes": 42,
+      "sha256": "438e6f1bfe65974afb5bddea802ea019de19dbca972dfa0a59def6ca1b7031e1"
+    },
+    "scoring_snapshot.csv": {
+      "bytes": 852540,
+      "sha256": "4a3570586847e4fef16a7da829d4662288f0d862f79079d9a84d4a8da10ad38e"
+    },
+    "source_notes.md": {
+      "bytes": 2226,
+      "sha256": "cc8422836c32a05fcdc87a6c8b8f34d3f4dcddead9296b726a26e30f4c6bde68"
+    },
+    "support.csv": {
+      "bytes": 1818606,
+      "sha256": "5cf7fe715fc5677594dd9318961c6259680bf18c43a6f59671ef10ce47e6ca5a"
+    },
+    "validate_case.py": {
+      "bytes": 3367,
+      "sha256": "c9a66ed163e242fed802230ddcbe2414d2638f9d5127a947e99954427f3314e2"
+    }
+  }
+}

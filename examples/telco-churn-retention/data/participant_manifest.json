@@ -1,0 +1,18 @@
+{
+  "case_id": "telecom-churn-retention",
+  "synthetic": true,
+  "seed": 20261229,
+  "customers": 5000,
+  "months": 12,
+  "scoring_month": "2026-02",
+  "scoring_date": "2026-01-31",
+  "market_context": "anonymised Asian market; operator unnamed",
+  "currency": "MYR",
+  "model_library": "scikit-learn",
+  "participant_hidden_truth": false,
+  "answer_card_included": false,
+  "historical_experiment_rows": 13571,
+  "historical_experiment_outcome_field": "observed_churn_next_30d",
+  "source_reconciliation": "billing_support_network_exact_customer_month",
+  "data_version": "2.0.0"
+}
