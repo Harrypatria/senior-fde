@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -76,12 +76,7 @@ def train(historical: pd.DataFrame) -> tuple[Pipeline, dict]:
             ("pre", pre),
             (
                 "clf",
-                GradientBoostingClassifier(
-                    n_estimators=120,
-                    max_depth=3,
-                    learning_rate=0.08,
-                    random_state=42,
-                ),
+                LogisticRegression(max_iter=1000, random_state=42, C=1.0),
             ),
         ]
     )

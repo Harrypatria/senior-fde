@@ -10,7 +10,7 @@ Produced by `python scripts/verify_ola.py`. Every row runs the MVP, reads the su
 ```
 REQ-01 / OLA-1     PASS   {'target': '100% of policy-flag customers excluded; 0 leakage to call list', 'expected_excluded': 1605, 'excluded_rows': 1605, 'missing_from_excluded': [], 'leaked_to_call_list': [], 'pass': True}
 REQ-02 / OLA-2     PASS   {'target': '100% of network-driven eligible routed; 0 discounts to them', 'queued': 113, 'expected': 113, 'missing_from_queue': [], 'discounted': [], 'pass': True}
-REQ-03 / OLA-3     PASS   {'target': 'classifier AUC >= 0.55', 'auc': 0.5644352977743987, 'brier': 0.07041202173493405, 'n_train': 45000, 'n_test': 10000, 'pass': True}
+REQ-03 / OLA-3     PASS   {'target': 'classifier AUC >= 0.55', 'auc': 0.5699916299161457, 'brier': 0.07004593966772348, 'n_train': 45000, 'n_test': 10000, 'pass': True}
 REQ-04 / OLA-4     PASS   {'target': 'per-segment uplift with 95% CI reported', 'missing_columns': [], 'pass': True}
 REQ-05 / OLA-5     PASS   {'target': '0 budget overspend; <= MYR 18,000', 'spent_myr': 0.0, 'budget_myr': 18000.0, 'n_contacts': 0, 'pass': True}
 REQ-06 / OLA-6     PASS   {'target': '0 duplicate replay keys across runs', 'duplicates': 0, 'n_rows': 0, 'pass': True}

@@ -29,8 +29,10 @@ any FAIL verdict. The result on the bundled data:
   complaint) - 0 leaked to the call list.
 - **113 customers routed** to `service_action_queue.csv` as network-driven -
   0 discounted.
-- Classifier AUC **0.564** on a time-held Oct-Nov 2025 split, reported honestly
-  (raw feature correlations top out near 0.08 by design).
+- Classifier AUC **0.570** on a time-held Oct-Nov 2025 split
+  (`LogisticRegression`, chosen by `scripts/bakeoff.py` after beating five tree
+  candidates; raw feature correlations top out near 0.08 by design, so a
+  well-regularised linear model generalises best on this low-signal data).
 - Per-segment uplift with 300-iter customer-level bootstrap 95% CIs;
   inconclusive cells withheld from selection.
 - **0 contacts selected** on this budget: every (customer, offer) pair has
@@ -46,7 +48,7 @@ any FAIL verdict. The result on the bundled data:
 ```
 REQ-01 / OLA-1  policy exclusions           PASS  1605/1605 excluded, 0 leaked
 REQ-02 / OLA-2  network routing             PASS  113/113 routed, 0 discounted
-REQ-03 / OLA-3  classifier AUC >= 0.55      PASS  AUC 0.564
+REQ-03 / OLA-3  classifier AUC >= 0.55      PASS  AUC 0.570
 REQ-04 / OLA-4  uplift with 95% CI          PASS  reported per (segment, offer)
 REQ-05 / OLA-5  budget <= MYR 18,000        PASS  spent MYR 0 of 18,000
 REQ-06 / OLA-6  deterministic replay        PASS  0 duplicate keys, byte-identical rerun
