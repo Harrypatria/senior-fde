@@ -35,8 +35,9 @@ The MVP writes six deliverables to `mvp/out/`:
    `open_complaint_flag=True`.
 3. **SYS-02 network router** - route `network_outage_minutes_30d >= 100` to service queue.
 4. **SYS-03 classifier** - time-held split (train Jan-Sep, test Oct-Nov 2025)
-   GradientBoostingClassifier on an explicit feature allowlist. Post-decision
-   fields are enforced by name.
+   LogisticRegression on an explicit feature allowlist. Post-decision
+   fields are enforced by name. See `scripts/bakeoff.py` for the model
+   comparison (LR beats five tree-based candidates on this low-signal data).
 5. **SYS-04 uplift** - segment-level ATE from the randomised experiment with
    customer-level bootstrap 95% CI; marks a cell inconclusive when CI covers 0.
 6. **SYS-05 selector** - greedy `expected_net > 0` under MYR 18,000 budget.

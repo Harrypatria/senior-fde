@@ -8,7 +8,7 @@ See SRD SYS-03 feature allowlist. Post-decision fields explicitly forbidden.
 
 ## Validation
 - Time-held split: train Jan-Sep 2025, test Oct-Nov 2025 (45000 / 10000 rows).
-- AUC: 0.564
+- AUC: 0.570
 - Brier score: 0.070
 
 ## Uplift estimates (randomised experiment)

@@ -30,7 +30,7 @@ def write_manifest(
         "target_month": "2026-02",
         "random_seed": 42,
         "sklearn_version": sklearn.__version__,
-        "model": "GradientBoostingClassifier(n_estimators=120, max_depth=3, learning_rate=0.08, random_state=42)",
+        "model": "LogisticRegression(max_iter=1000, C=1.0, random_state=42)",
         "budget_myr": 18000.0,
         "contact_cost_myr": 3.0,
         "retention_horizon_months": 3,
