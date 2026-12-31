@@ -109,6 +109,37 @@ def check_installer_keeps_existing_skills() -> list[str]:
     return errors
 
 
+def check_installer_link_survives_move() -> list[str]:
+    """.claude/skills must still work after the project folder is moved, and a
+    reinstall must replace a link that a move has broken."""
+    node = shutil.which("node")
+    if not node:
+        print("[SKIP] node not found, installer check not run")
+        return []
+    install = [node, str(ROOT / "cli" / "index.mjs"), "install", "--target"]
+    errors: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        app = Path(tmp) / "app"
+        app.mkdir()
+        subprocess.run(install + [str(app)], capture_output=True, text=True, check=True)
+        moved = Path(tmp) / "moved"
+        app.rename(moved)
+        for mirror in (".claude/skills", ".agents/skills"):
+            if not (moved / mirror / "senior-fde-brd" / "SKILL.md").exists():
+                errors.append(f"{mirror} broken after moving the project folder")
+
+        broken = Path(tmp) / "broken"
+        link = broken / ".claude" / "skills"
+        link.parent.mkdir(parents=True)
+        link.symlink_to(Path(tmp) / "gone" / "skills")
+        proc = subprocess.run(install + [str(broken)], capture_output=True, text=True, check=False)
+        if proc.returncode != 0:
+            errors.append("reinstall over a broken .claude/skills link exited non-zero")
+        elif not (link / "senior-fde-brd" / "SKILL.md").exists():
+            errors.append("reinstall left .claude/skills broken")
+    return errors
+
+
 def check_spec_gate_positive() -> list[str]:
     proc = _run_validate(SHOWCASE)
     if proc.returncode != 0:
@@ -401,6 +432,7 @@ CHECKS = [
     ("frontmatter positive (all skills)", check_frontmatter_positive),
     ("frontmatter negative (broken SKILL.md rejected)", check_broken_frontmatter_rejected),
     ("installer adds skills to an existing .claude/skills", check_installer_keeps_existing_skills),
+    ("installer link survives a moved project", check_installer_link_survives_move),
     ("spec gate positive (heavy-fleet-ttf)", check_spec_gate_positive),
     ("spec gate reads the Phase: lines the skills write", check_skill_phase_lines_parse),
     ("spec gate negative (illegal phase jump blocked)", check_illegal_phase_jump_blocked),

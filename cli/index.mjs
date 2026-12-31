@@ -6,8 +6,8 @@
 //   npx github:Harrypatria/senior-fde install    # install (explicit)
 //   npx github:Harrypatria/senior-fde --help
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, symlinkSync, realpathSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, lstatSync, existsSync, symlinkSync, realpathSync, unlinkSync } from "node:fs";
+import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -83,8 +83,12 @@ function mirror(target, srcSkills, force) {
       if (realpathSync(mirrorPath) !== realpathSync(srcSkills)) copyTree(srcSkills, mirrorPath, force);
       continue;
     }
+    // A broken link left by an install in a folder that was later moved.
     try {
-      symlinkSync(srcSkills, mirrorPath, "dir");
+      if (lstatSync(mirrorPath).isSymbolicLink()) unlinkSync(mirrorPath);
+    } catch {}
+    try {
+      symlinkSync(relative(dirname(mirrorPath), srcSkills), mirrorPath, "dir");
     } catch {
       copyTree(srcSkills, mirrorPath, true);
     }
