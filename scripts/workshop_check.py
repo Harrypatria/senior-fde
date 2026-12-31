@@ -58,6 +58,13 @@ def parse_phase(state_text: str) -> str | None:
             state_text,
         )
     if not match:
+        # SKILL.md files write `Phase: 0X-NAME`
+        match = re.search(
+            r"^\s*(?:[-*]\s*)?Phase:\s*([0-9]{2}-[A-Z]+|COMPLETED)",
+            state_text,
+            re.MULTILINE,
+        )
+    if not match:
         return None
     phase = match.group(1)
     if phase not in PHASE_ORDER:

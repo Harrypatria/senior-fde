@@ -42,6 +42,11 @@ def check_state_transition(docs_dir: Path, target_phase: str) -> list[str]:
     if not match:
         match = re.search(r"Current Phase:\s*([0-9]{2}-[A-Z]+|COMPLETED)", text)
     if not match:
+        # SKILL.md files write `Phase: 0X-NAME`
+        match = re.search(
+            r"^\s*(?:[-*]\s*)?Phase:\s*([0-9]{2}-[A-Z]+|COMPLETED)", text, re.MULTILINE
+        )
+    if not match:
         errors.append(f"State violation: could not parse Current Phase in {state_file}.")
         return errors
 

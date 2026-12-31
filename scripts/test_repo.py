@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import re
 import shutil
 import subprocess
 import sys
@@ -115,6 +116,26 @@ def check_spec_gate_positive() -> list[str]:
     if "[PASS]" not in proc.stdout:
         return [f"Positive spec gate missing [PASS] line: {proc.stdout}"]
     return []
+
+
+def check_skill_phase_lines_parse() -> list[str]:
+    """The `Phase: XX` lines in SKILL.md must parse in validate_spec.py."""
+    errors: list[str] = []
+    literals = set()
+    for skill_md in sorted(SKILLS.glob("*/SKILL.md")):
+        literals |= set(
+            re.findall(r"`(Phase: (?:[0-9]{2}-[A-Z]+|COMPLETED))`", skill_md.read_text(encoding="utf-8"))
+        )
+    if not literals:
+        return ["no `Phase: ...` lines found in skills/*/SKILL.md"]
+    for line in sorted(literals):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp)
+            (docs / "STATE.md").write_text(f"# State\n{line}\n", encoding="utf-8")
+            proc = _run_validate(docs, target_phase="COMPLETED")
+            if "could not parse Current Phase" in proc.stdout:
+                errors.append(f"'{line}' not parsed")
+    return errors
 
 
 def check_illegal_phase_jump_blocked() -> list[str]:
@@ -363,6 +384,7 @@ CHECKS = [
     ("frontmatter negative (broken SKILL.md rejected)", check_broken_frontmatter_rejected),
     ("installer adds skills to an existing .claude/skills", check_installer_keeps_existing_skills),
     ("spec gate positive (heavy-fleet-ttf)", check_spec_gate_positive),
+    ("spec gate reads the Phase: lines the skills write", check_skill_phase_lines_parse),
     ("spec gate negative (illegal phase jump blocked)", check_illegal_phase_jump_blocked),
     ("spec gate negative (missing PLAN.md blocks 07-MVP)", check_missing_plan_blocks_mvp),
     ("completion gate rejects 'deferred' VERIFICATION", check_completion_gate_rejects_deferred),
