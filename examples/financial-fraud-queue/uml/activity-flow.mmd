@@ -1,0 +1,14 @@
+%% Financial fraud queue - end-to-end activity
+flowchart TD
+    A[Read scoring_snapshot.csv + scoring_device_signals.csv] --> B["SYS-03 join device signals on transaction_id"]
+    B --> C["SYS-03 score fraud probability (authorisation-time features only)"]
+    C --> D["SYS-04 expected_net = p*amount*0.65 - 6 - (1-p)*2"]
+    D --> E{"expected_net >= 0 ?"}
+    E -->|no| F["not_selected_summary.csv"]
+    E -->|yes| G["SYS-02 rank by expected_net desc; cap at 180"]
+    G --> H["SYS-06 assign reason codes"]
+    H --> I["SYS-05 replay_key = fraud-review:2025-11:<txn>"]
+    I --> J[investigation_queue.csv]
+    J --> K["SYS-07 run_manifest.json"]
+    K --> L["SYS-08 subgroup diagnostics -> model_card.md"]
+    L --> M[decision_report.html]

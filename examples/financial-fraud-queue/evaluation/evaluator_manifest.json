@@ -1,0 +1,103 @@
+{
+  "case_id": "financial-fraud-investigation",
+  "version": "1.1.0",
+  "track": "evaluator",
+  "files": {
+    "ANSWER_CARD.md": {
+      "bytes": 1295,
+      "sha256": "81a1ee8086d04f19cf02957277877e891d3e42c318d52ca0f64ffd3f02aafc7e"
+    },
+    "DATA_QUALITY_REPORT.md": {
+      "bytes": 3969,
+      "sha256": "740269892fd9876fe14846d3b073a7544921ed3aa5daa699ce0ef7591920aa88"
+    },
+    "README.md": {
+      "bytes": 1671,
+      "sha256": "3f8cc9d32cb6aa430a7376994056f497f025b7d2ee4869e08879af0791fc568d"
+    },
+    "SCORING_PROTOCOL.md": {
+      "bytes": 1870,
+      "sha256": "cefec5d95bcc3309c1eece9148fd3aac9499e7de5860127f1f8323d624c81d91"
+    },
+    "__pycache__/score_submission.cpython-313.pyc": {
+      "bytes": 11209,
+      "sha256": "9c041bf24bc9787c656f246d9f48a8b13afd40612362b16c1190b54e60ceff04"
+    },
+    "__pycache__/test_score_submission.cpython-313.pyc": {
+      "bytes": 5983,
+      "sha256": "080a9176465094c70fab553e8d48c9197ebdf26749419c9b25e3b117c6aa0290"
+    },
+    "answer_card_request.md": {
+      "bytes": 206,
+      "sha256": "5d156bdede146e4ed07afc6dab149def091c9103cdc8fc6b7247f38cdcad2489"
+    },
+    "brief.md": {
+      "bytes": 5347,
+      "sha256": "0bce3d57260b8041cc5dcbd62fa1b6159a10773bbbc3ab7850763f588d8d5f08"
+    },
+    "customer_context.csv": {
+      "bytes": 417977,
+      "sha256": "31f2019c0a81842abb3af369e89ede9f065301a58338d96c3ba276873902f2e7"
+    },
+    "data_dictionary.md": {
+      "bytes": 1648,
+      "sha256": "ade6832fdae4e88bd4feb2f785ec77d6d3e67eb68548d5854df2a287d869d7d2"
+    },
+    "device_signals.csv": {
+      "bytes": 2622986,
+      "sha256": "2ccf89b1bb0db8a39a86d64a1879d19e0d8f9e2aa546a6e4ead538cdf82f3b51"
+    },
+    "hidden/historical_outcomes.csv": {
+      "bytes": 2100805,
+      "sha256": "2cfe27b2a1ae15ea922361324dbf1d730da5b6c26483630f238488893d15d66e"
+    },
+    "hidden/scoring_truth.csv": {
+      "bytes": 280148,
+      "sha256": "6a599a23eeebc45bec62f133ae4e88beae1a656c6faefb41de9052a2b390a843"
+    },
+    "historical_training.csv": {
+      "bytes": 16075868,
+      "sha256": "8eaca5c2d7c53983c16e67294379f64a958034f22067d38bd33f56f624ecc486"
+    },
+    "merchant_context.csv": {
+      "bytes": 26515,
+      "sha256": "bc6561cdc406bf28cb7d64bad26cb7e7e432f031f9c29fa52e55dd2ee9499e95"
+    },
+    "operating_policy.csv": {
+      "bytes": 208,
+      "sha256": "94de0a1163c940b0afc96be6e967182a0a13bab9d8af76776afd43b818cdabe8"
+    },
+    "prompt.md": {
+      "bytes": 2200,
+      "sha256": "1dbd91341ac059df6d1d2f58388e71e8dd86c49ea934945ea352f0134535f649"
+    },
+    "requirements.txt": {
+      "bytes": 42,
+      "sha256": "438e6f1bfe65974afb5bddea802ea019de19dbca972dfa0a59def6ca1b7031e1"
+    },
+    "score_submission.py": {
+      "bytes": 5647,
+      "sha256": "b0efa0be90da74f7d41cc937197fdabbce106e1002ea2d239920fbd8ed06f37c"
+    },
+    "scoring_device_signals.csv": {
+      "bytes": 349846,
+      "sha256": "95e1623761f1cdce0bfbc2837aa88b6935d64dbe841240d3cf9271293c9092fc"
+    },
+    "scoring_snapshot.csv": {
+      "bytes": 1975672,
+      "sha256": "f4d7c4cf19ce0fb800be5d59cfa40e185b21058c556d741dc914a4f9712b40d2"
+    },
+    "source_notes.md": {
+      "bytes": 1133,
+      "sha256": "48a525a0fbfc17d205a0ba603bfc303ed1319e3b2ffb01ea32920e21184961f7"
+    },
+    "test_score_submission.py": {
+      "bytes": 2526,
+      "sha256": "f5173ffb794f64070117f80e6323f6a6b0f2bbb7ba72cf002ce5d2ad38f76a28"
+    },
+    "validate_case.py": {
+      "bytes": 2086,
+      "sha256": "971244de7eb20ef7649f83c93f51dd8ee04d6d9c0f6be7656a48577f3ba5d28d"
+    }
+  }
+}

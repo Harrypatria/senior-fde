@@ -1,0 +1,2 @@
+review_capacity,analyst_cost_per_review_myr,false_positive_customer_friction_myr,fraud_loss_recovery_rate,scoring_window,decision_mode
+180,6.0,2.0,0.65,2025-11-01 to 2025-11-30,human investigation queue only

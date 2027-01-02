@@ -1,0 +1,11 @@
+%% Financial fraud queue - use case
+flowchart LR
+    ops([Fraud operations]) -->|"orders batch"| run["mvp/run.py"]
+    analyst([Fraud analyst]) -->|"reviews queue"| app["mvp/app.py"]
+    run --> queue[[investigation_queue.csv]]
+    run --> unselected[[not_selected_summary.csv]]
+    run --> card[[model_card.md]]
+    run --> report[[decision_report.html]]
+    run --> manifest[[run_manifest.json]]
+    verify["scripts/verify_ola.py"] -->|"reads only"| truth[(evaluation/hidden/)]
+    verify --> verification[[VERIFICATION.md]]

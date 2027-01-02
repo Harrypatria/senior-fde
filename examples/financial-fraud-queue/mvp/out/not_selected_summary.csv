@@ -1,0 +1,6 @@
+metric,value
+scored_total,12000
+expected_net_non_negative,155
+queue_cap,180
+selected,155
+not_selected,11845

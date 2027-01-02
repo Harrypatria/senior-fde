@@ -1,0 +1,5 @@
+# Source notes and lineage
+
+All data is synthetic and generated for this benchmark. Transaction attributes represent fields assumed available at authorisation. Customer and merchant context tables are static synthetic snapshots; their selected attributes are also copied into transaction rows for convenience. They are not point-in-time histories, so do not infer that they capture changes over time. Device extracts are duplicated source views of device/IP fields already present in transaction tables; use them to test reconciliation, not to double-count features.
+
+The historical `confirmed_fraud` label is intentionally supplied for supervised training and validation. Historical `fraud_loss_amount` is an outcome-only field and must be excluded from model features. November scoring labels and loss outcomes are withheld in the participant track and supplied only in the evaluator package. Synthetic labels are not evidence of real fraud prevalence or operational performance. `merchant_baseline_risk` is a precomputed synthetic historical signal; it is not the target and should be checked for calibration/leakage assumptions.

@@ -189,7 +189,7 @@ pip install -r requirements.txt && streamlit run app.py
 ```
 
 <details>
-<summary><strong>Showcases (8)</strong></summary>
+<summary><strong>Showcases (9)</strong></summary>
 
 <br/>
 
@@ -203,6 +203,7 @@ pip install -r requirements.txt && streamlit run app.py
 | **CRM Thread Triage** | Revenue Ops | 28 threads · 24/28 intent · 0 unauthorised writes | [`examples/crm-thread-triage/`](examples/crm-thread-triage/) |
 | **Healthcare Prior Auth** | Payer / Clinical | 7/7 OLA · 40 reqs · 0 unauthorised | [`examples/healthcare-prior-authorisation/`](examples/healthcare-prior-authorisation/) |
 | **Telco Churn Retention** | Telecom / Growth | 8/8 OLA · AUC 0.756 · 20 contacts · MYR 453 / 18,000 · 1605 excluded · 113 routed | [`examples/telco-churn-retention/`](examples/telco-churn-retention/) |
+| **Financial Fraud Queue** | Financial Crime | 8/8 OLA · ROC-AUC 0.736 · PR-AUC 0.114 · 155 / 180 queue · 0 auto-actions | [`examples/financial-fraud-queue/`](examples/financial-fraud-queue/) |
 
 </details>
 
