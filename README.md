@@ -18,7 +18,7 @@
   <a href="https://github.com/Harrypatria/senior-fde/stargazers"><strong>Star</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/fork"><strong>Fork</strong></a> ·
   <a href="https://github.com/Harrypatria/senior-fde/blob/main/CONTRIBUTING.md"><strong>Contribute</strong></a> ·
-  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.12"><strong>v1.2.12</strong></a>
+  <a href="https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.14"><strong>v1.2.14</strong></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
   </a>
 </p>
 
-> **Release — v1.2.12 (2026-12-29).** CRM Thread Triage now runs one sample verification at a time: a shared `threading.Lock` on the two `/api/v1/verification*` endpoints stops a dashboard page load and the "Re-run full sample" button from mixing their rows. Reproducer in [#28](https://github.com/Harrypatria/senior-fde/pull/28) went from 20/20 corrupted scorecards to 0/20. All seven showcases pass `09-HANDOFF`; 13/13 repo tests green; 0 open PRs, 0 open issues. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.12) · `npx senior-fde@1.2.12 install`
+> **Release — v1.2.14 (2027-01-02).** Ninth showcase: **financial-fraud-queue** (card-not-present investigation prioritisation, ROC-AUC 0.736, PR-AUC 0.114, human-review only, 155/180 queue with 0 negative-net rows). Three Tier-3 fixes from [@Hasban-Fardani](https://github.com/Hasban-Fardani): `validate_spec.py` now parses the bare `Phase:` line the skills write ([#36](https://github.com/Harrypatria/senior-fde/pull/36)), `09-HANDOFF` now requires a PASS verdict for every BRD REQ ([#38](https://github.com/Harrypatria/senior-fde/pull/38)), and the installer links `.claude/skills` with a relative path so moves survive ([#40](https://github.com/Harrypatria/senior-fde/pull/40)). 9/9 showcases pass the spec gate; 16/16 repo tests green; 0 open PRs, 0 open issues. [Release notes](https://github.com/Harrypatria/senior-fde/releases/tag/v1.2.14) · `npx senior-fde@1.2.14 install`
 
 ## Same question. Two agents. One spec gate.
 
@@ -117,7 +117,7 @@ Public sources coded across six criteria (21 Dec 2026). Full list: [`research/SO
 **Install:** `npx senior-fde` · **Stack:** Python 3.11 · FastAPI · Streamlit 1.68.0 · Mermaid · Node 20 · MIT
 
 <details>
-<summary><strong>Unreleased (post v1.2.12)</strong></summary>
+<summary><strong>Unreleased (post v1.2.14)</strong></summary>
 
 <br/>
 
