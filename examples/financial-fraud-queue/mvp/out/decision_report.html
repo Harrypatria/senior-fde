@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Fraud investigation queue - 2025-11</title>
+<style>body{font-family:system-ui;margin:2rem;color:#0a0a0a}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid #e5e5e5;text-align:left}
+caption{margin-bottom:8px;text-align:left;color:#525252}
+.note{color:#525252;font-size:0.9rem}</style></head>
+<body><h1>Fraud investigation queue - 2025-11</h1>
+<p class="note">Synthetic benchmark. Human review only. No automatic customer action.</p>
+<h2>Queue</h2>
+<p>155 selected of up to 180.
+ROC-AUC 0.736, PR-AUC 0.114 on Oct 2025.</p>
+<table><caption>Top 20 by expected net value</caption>
+<thead><tr><th>rank</th><th>txn</th><th>amount</th><th>p</th>
+<th>expected net (MYR)</th><th>reason codes</th></tr></thead>
+<tbody><tr><td>1</td><td>T20251100004450</td><td>MYR 2527.33</td><td>1.000</td><td>MYR 1636.70</td><td>avs_fail|amount_high</td></tr><tr><td>2</td><td>T20251100006953</td><td>MYR 697.96</td><td>0.583</td><td>MYR 257.65</td><td>country_mismatch|avs_fail</td></tr><tr><td>3</td><td>T20251100001719</td><td>MYR 733.75</td><td>0.530</td><td>MYR 245.64</td><td>country_mismatch</td></tr><tr><td>4</td><td>T20251100006365</td><td>MYR 722.55</td><td>0.490</td><td>MYR 222.99</td><td>country_mismatch</td></tr><tr><td>5</td><td>T20251100000414</td><td>MYR 658.07</td><td>0.490</td><td>MYR 202.63</td><td>country_mismatch|avs_fail</td></tr><tr><td>6</td><td>T20251100005576</td><td>MYR 699.98</td><td>0.422</td><td>MYR 185.04</td><td>country_mismatch|avs_fail</td></tr><tr><td>7</td><td>T20251100003864</td><td>MYR 639.49</td><td>0.357</td><td>MYR 140.93</td><td>country_mismatch</td></tr><tr><td>8</td><td>T20251100004386</td><td>MYR 395.96</td><td>0.425</td><td>MYR 102.11</td><td>country_mismatch|cvv_fail|merchant_high_risk</td></tr><tr><td>9</td><td>T20251100007489</td><td>MYR 403.10</td><td>0.389</td><td>MYR 94.71</td><td>country_mismatch|cvv_fail</td></tr><tr><td>10</td><td>T20251100010029</td><td>MYR 522.91</td><td>0.267</td><td>MYR 83.20</td><td>country_mismatch</td></tr><tr><td>11</td><td>T20251100010219</td><td>MYR 545.95</td><td>0.244</td><td>MYR 79.23</td><td>model_score_high</td></tr><tr><td>12</td><td>T20251100011855</td><td>MYR 292.90</td><td>0.362</td><td>MYR 61.65</td><td>country_mismatch|cvv_fail|avs_fail</td></tr><tr><td>13</td><td>T20251100003176</td><td>MYR 547.86</td><td>0.194</td><td>MYR 61.59</td><td>country_mismatch</td></tr><tr><td>14</td><td>T20251100011169</td><td>MYR 461.85</td><td>0.208</td><td>MYR 54.78</td><td>avs_fail|merchant_high_risk</td></tr><tr><td>15</td><td>T20251100007662</td><td>MYR 450.45</td><td>0.203</td><td>MYR 51.75</td><td>country_mismatch</td></tr><tr><td>16</td><td>T20251100007155</td><td>MYR 520.11</td><td>0.169</td><td>MYR 49.44</td><td>avs_fail</td></tr><tr><td>17</td><td>T20251100011776</td><td>MYR 532.02</td><td>0.153</td><td>MYR 45.06</td><td>country_mismatch|avs_fail</td></tr><tr><td>18</td><td>T20251100005145</td><td>MYR 435.05</td><td>0.185</td><td>MYR 44.76</td><td>country_mismatch|cvv_fail|avs_fail</td></tr><tr><td>19</td><td>T20251100003074</td><td>MYR 437.50</td><td>0.171</td><td>MYR 40.91</td><td>country_mismatch</td></tr><tr><td>20</td><td>T20251100005657</td><td>MYR 444.75</td><td>0.168</td><td>MYR 40.81</td><td>country_mismatch|avs_fail</td></tr></tbody></table>
+<h2>Unselected volume</h2>
+<table><thead><tr><th>metric</th><th>value</th></tr></thead>
+<tbody><tr><td>scored_total</td><td>12000</td></tr><tr><td>expected_net_non_negative</td><td>155</td></tr><tr><td>queue_cap</td><td>180</td></tr><tr><td>selected</td><td>155</td></tr><tr><td>not_selected</td><td>11845</td></tr></tbody></table>
+</body></html>

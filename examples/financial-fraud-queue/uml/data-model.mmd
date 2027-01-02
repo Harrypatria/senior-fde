@@ -1,0 +1,41 @@
+%% Financial fraud queue - data model
+erDiagram
+    SCORING_SNAPSHOT ||--o{ SCORING_DEVICE_SIGNALS : "transaction_id"
+    HISTORICAL_TRAINING ||--o{ DEVICE_SIGNALS : "transaction_id"
+    SCORING_SNAPSHOT ||--|| CUSTOMER_CONTEXT : "customer_id"
+    SCORING_SNAPSHOT ||--|| MERCHANT_CONTEXT : "merchant_id"
+    SCORING_SNAPSHOT ||--o{ INVESTIGATION_QUEUE : "transaction_id"
+
+    SCORING_SNAPSHOT {
+        string transaction_id PK
+        datetime event_timestamp
+        decimal amount
+        string channel
+        string entry_mode
+        int country_mismatch
+        string cvv_result
+        string avs_result
+        int device_age_days
+        int device_count_30d
+        decimal ip_risk_score
+        int transactions_1h
+        int transactions_24h
+        decimal merchant_baseline_risk
+    }
+    INVESTIGATION_QUEUE {
+        string transaction_id PK
+        int rank
+        decimal fraud_probability
+        decimal amount
+        decimal expected_recoverable_loss_myr
+        decimal review_cost_myr
+        decimal expected_false_positive_friction_myr
+        decimal expected_net_value_myr
+        string reason_codes
+        string replay_key
+    }
+    HISTORICAL_TRAINING {
+        string transaction_id PK
+        int confirmed_fraud "TARGET - forbidden in scoring path"
+        decimal fraud_loss_amount "POST-DECISION - forbidden feature"
+    }

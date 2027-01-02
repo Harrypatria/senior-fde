@@ -1,0 +1,29 @@
+{
+  "classifier": "LogisticRegression(max_iter=1000, C=1.0, random_state=42)",
+  "friction_myr": 2.0,
+  "inputs": {
+    "historical_training.csv": "8eaca5c2d7c53983c16e67294379f64a958034f22067d38bd33f56f624ecc486",
+    "operating_policy.csv": "94de0a1163c940b0afc96be6e967182a0a13bab9d8af76776afd43b818cdabe8",
+    "scoring_device_signals.csv": "95e1623761f1cdce0bfbc2837aa88b6935d64dbe841240d3cf9271293c9092fc",
+    "scoring_snapshot.csv": "f4d7c4cf19ce0fb800be5d59cfa40e185b21058c556d741dc914a4f9712b40d2"
+  },
+  "metrics": {
+    "n_test": 8152,
+    "n_train": 81848,
+    "pr_auc": 0.11379571332775021,
+    "roc_auc": 0.7358546411090734
+  },
+  "outputs": {
+    "decision_report.html": "a31b6f8de0f458a05a1b3de45c0a617633cd5cb1799eade340cf11e72da0d69b",
+    "investigation_queue.csv": "8a6c7aded5624f4a88eb790174600987804c1a9e342818ec316a8e5ce3834b20",
+    "model_card.md": "1cd2199d8b11069a8dd461ad006a65d8a4875bca2107dd09033e163497d4c1c3",
+    "not_selected_summary.csv": "2bc58853ce180a242937d72bdeb424ae5622e4c02db64a6e2d9121c90d1197f4"
+  },
+  "queue_cap": 180,
+  "recovery_rate": 0.65,
+  "review_cost_myr": 6.0,
+  "run_id": "fraud-queue-2025-11",
+  "scoring_window": "2025-11-01 to 2025-11-30",
+  "seed": 42,
+  "sklearn_version": "1.5.2"
+}
